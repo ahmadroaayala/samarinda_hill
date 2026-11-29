@@ -71,6 +71,7 @@ foreach ([$cluster_query, $unit_query, $facility_query] as $query) {
 
 // DATA ASSIGNMENT
 $cluster_items = Normalizer::units_by_cluster($cluster_ids, $unit_ids, 'minimal');
+$unit_items = array_slice(Normalizer::sort_by_price(Normalizer::units($unit_ids), 'card'), 0, 6);
 $facility_items = Normalizer::facilities($facility_ids);
 
 get_header();
@@ -87,20 +88,26 @@ Helpers::module('hero-main', [
 <?php
 Helpers::module('showcase-cluster', [
   'archive_url' => get_post_type_archive_link('cluster'),
-  'archive_url_label' => __('Lihat semua cluster', 'karsa_start'),
-  'title' => __('Cluster Hunian', 'karsa_start'),
   'items' => $cluster_items
 ]);
 ?>
 
-<!-- FACILITY MODULE -->
+<!-- UNIT MODULE -->
 <?php
+Helpers::module('showcase-unit', [
+  'archive_url' => get_post_type_archive_link('unit'),
+  'items' => $unit_items
+]);
+?>
+
+<!-- FACILITY MODULE -->
+<!-- <?php
 Helpers::module('showcase-facility', [
   'archive_url' => get_post_type_archive_link('facility'),
   'archive_url_label' => __('Lihat semua fasilitas', 'karsa_start'),
   'title' => __('Fasilitas', 'karsa_start'),
   'items' => $facility_items
 ]);
-?>
+?> -->
 
 <?php get_footer();

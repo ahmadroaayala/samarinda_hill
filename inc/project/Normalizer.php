@@ -123,8 +123,8 @@ class Normalizer
     }
 
     $unit_id = $post_obj->ID;
-    $cluster_field = get_field('parent_cluster', $unit_id);
-    $cluster_post = Helpers::resolve_post($cluster_field);
+    $cluster_id = get_field('parent_cluster', $unit_id);
+
 
     $unit = [
       'id' => $unit_id,
@@ -132,11 +132,28 @@ class Normalizer
       'permalink' => get_permalink($post_obj),
       'thumbnail_url' => get_the_post_thumbnail_url($post_obj, 'medium_large') ?: self::fallback_image(),
       'price' => get_field('price', $unit_id) ?: 0,
-      'cluster_id' => $cluster_post ? $cluster_post->ID : 0,
+      'cluster_id' => $cluster_id,
     ];
 
     if ($context === 'minimal') {
       return $unit;
+    }
+
+    $cluster_post = $cluster_id > 0 ? Helpers::resolve_post($cluster_id) : null;
+
+    if ($context === 'card') {
+      return [
+        ...$unit,
+        'cluster_title' => $cluster_post ? get_the_title($cluster_post) : '',
+        'cluster_permalink' => $cluster_post ? (string) get_the_permalink($cluster_post) : '',
+        'availability_status' => (string) (get_field('availability_status', $unit_id) ?: 'ready'),
+        'specs' => [
+          'land_area' => (int) (get_field('land_area', $unit_id) ?: 0),
+          'building_area' => (int) (get_field('building_area', $unit_id) ?: 0),
+          'bedrooms' => (int) (get_field('bedrooms', $unit_id) ?: 0),
+          'bathrooms' => (int) (get_field('bathrooms', $unit_id) ?: 0),
+        ],
+      ];
     }
 
     return [
