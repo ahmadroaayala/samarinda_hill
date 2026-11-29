@@ -1,93 +1,80 @@
 @layer components {
-  .btn-transparent {
-    @apply cursor-pointer inline-flex items-center justify-center size-9 rounded-full backdrop-blur-md  transition-colors;
-
-    & > .icon {
-      @apply size-4 stroke-2;
-    }
-
-    &.btn--dark {
-      @apply bg-dark/20 hover:bg-dark/40 border border-light/20 text-light;
-    }
-  }
-
   .btn {
     @apply inline-flex items-center justify-center gap-2
-    px-4 py-2
-    h-9
-    rounded-lg
-    border border-transparent
-    cursor-pointer
-    transition-colors;
+      h-9 px-4 rounded-lg
+      border border-transparent
+      text-sm font-normal leading-none
+      select-none cursor-pointer transition-colors
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+      disabled:opacity-50 disabled:pointer-events-none shadow-sm;
 
-    > .icon {
-      @apply h-4 w-4 stroke-2;
+    & > .icon,
+    & > svg {
+      @apply size-4 stroke-2 shrink-0;
     }
 
-    > .label {
-      @apply text-sm font-normal shrink-0;
+    & > .label {
+      @apply shrink-0;
     }
 
-    &:has(.icon):not(:has(.label)) {
-      @apply p-2 aspect-square;
+    /* Icon-only button */
+    &:has(> .icon, > svg):not(:has(> .label)) {
+      @apply px-0 size-9;
     }
 
+    /* Shape & Size Modifiers */
+    &.btn--pill {
+      @apply rounded-full;
+    }
+
+    /* Variant: Neutral */
     &.btn--neutral {
-      @apply bg-surface-container border-surface-container text-on-surface;
+      @apply bg-surface-container hover:bg-outline-subtle border-surface-container hover:border-outline-subtle text-on-surface;
 
       &.btn--outline {
-        @apply bg-transparent border-outline/40 hover:bg-surface-container text-on-surface;
+        @apply bg-transparent hover:bg-surface-container border-outline-subtle text-on-surface
+          hover:border-surface-container;
       }
     }
 
+    /* Variant: Primary */
     &.btn--primary {
-      @apply bg-primary hover:bg-primary-hover
-      text-on-primary
-      border-primary hover:border-primary-hover;
+      @apply bg-primary border-primary text-on-primary
+        hover:bg-primary-hover hover:border-primary-hover;
+    }
 
-      &.btn--inverse {
-        @apply bg-on-primary
-        text-primary
-        border-on-primary;
-      }
+    /* Variant: Transparent / Glass */
+    &.btn--transparent-dark {
+      @apply bg-dark/40 border-light/40 text-light backdrop-blur-md
+        hover:bg-dark/60;
+    }
 
-      &.btn--outline {
-        @apply bg-transparent hover:bg-primary text-primary hover:text-on-primary;
-      }
+    &.btn--transparent-light {
+      @apply bg-light/60 border-light/40 text-dark backdrop-blur-md
+        hover:bg-light/80;
     }
   }
 
   .badge {
-    @apply self-start inline-flex items-center py-1 px-3 gap-2 rounded-full border border-transparent;
+    @apply self-start inline-flex items-center gap-1.5
+      py-1 px-3 rounded-full
+      border border-transparent
+      text-xs leading-none shrink-0;
 
-    > .label {
-      @apply text-xs;
+    & > .icon,
+    & > svg {
+    }
+
+    & > .label {
+      @apply shrink-0;
     }
 
     &.badge--transparent-dark {
-      @apply bg-dark/40 border border-light/20 backdrop-blur-md;
-      > .label {
-        @apply text-light;
-      }
+      @apply bg-dark/40 border-light/40 text-light backdrop-blur-md;
     }
 
     &.badge--transparent-light {
-      @apply bg-light/20 border border-light/40 backdrop-blur-md;
-      > .label {
-        @apply text-light;
-      }
-    }
-
-    &.badge--neutral {
-      @apply text-on-surface bg-surface-container border-surface-container;
-
-      &.badge--inverse {
-        @apply text-surface-container bg-on-surface border-on-surface;
-      }
-    }
-
-    &.badge--primary {
-      @apply bg-primary-container border-primary-container text-on-primary-container;
+      @apply bg-light/60 border-light/40 text-dark backdrop-blur-md;
     }
   }
 }

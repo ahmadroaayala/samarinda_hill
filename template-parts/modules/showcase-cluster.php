@@ -36,12 +36,16 @@ if (empty($clusters))
             <img class="size-full object-cover"
               src="<?= esc_url($cluster['thumbnail_url']) ?>"
               alt="<?= esc_attr($cluster['title']) ?>">
-            <span class="absolute z-10 bottom-2 left-2 badge badge--transparent-dark">
-              <span
-                class="label">
-                <?= esc_html(count($cluster['units']) . ' ' . __('unit rumah', 'karsa_start')) ?>
+
+            <div class="absolute z-10 bottom-2 left-2">
+              <span class="badge badge--transparent-light">
+                <span
+                  class="label">
+                  <?= esc_html(count($cluster['units']) . ' ' . __('unit rumah', 'karsa_start')) ?>
+                </span>
               </span>
-            </span>
+            </div>
+
           </div>
 
           <div class="px-1 flex gap-4">
@@ -52,7 +56,7 @@ if (empty($clusters))
               </p>
             </div>
             <div class="self-center">
-              <a href="<?= esc_url($cluster['permalink']) ?>" class="btn btn--neutral btn--outline rounded-full">
+              <a href="<?= esc_url($cluster['permalink']) ?>" class="btn btn--pill btn--neutral btn--outline">
                 <i data-lucide="arrow-right" class="icon "></i>
               </a>
             </div>

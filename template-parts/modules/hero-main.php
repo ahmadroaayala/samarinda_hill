@@ -111,7 +111,7 @@ $cluster_map = array_column($slides, 'cluster_id');
                     <?= esc_html($unit['title']) ?>
                   </h2>
 
-                  <p class="text-sm text-light/60">
+                  <p class="text-sm text-light/80">
                     <?= esc_html__('Mulai ', 'karsa_start') . Format::rupiah($unit['price']) ?>
                   </p>
 
@@ -133,7 +133,7 @@ $cluster_map = array_column($slides, 'cluster_id');
             type="button"
             x-on:click="prev()"
             aria-label="<?= esc_attr__('Unit sebelumnya', 'karsa_start') ?>"
-            class="btn-transparent btn--dark">
+            class="btn btn--pill btn--transparent-dark">
 
             <i data-lucide="chevron-left" class="icon"></i>
           </button>
@@ -151,7 +151,7 @@ $cluster_map = array_column($slides, 'cluster_id');
             type="button"
             x-on:click="next()"
             aria-label="<?= esc_attr__('Unit berikutnya', 'karsa_start') ?>"
-            class="btn-transparent btn--dark">
+            class="btn btn--pill btn--transparent-dark">
             <i data-lucide="chevron-right" class="icon"></i>
           </button>
         </div>
