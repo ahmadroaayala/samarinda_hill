@@ -1,23 +1,17 @@
 import {
   ArrowLeft,
   ArrowRight,
+  Building2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Component,
-  Cpu,
   createIcons,
-  Download,
   ExternalLink,
-  Eye,
   FileText,
   Lightbulb,
-  List,
   MapPin,
   Menu,
-  MousePointerClick,
   Phone,
-  UserGroup,
   X,
 } from "lucide";
 import Alpine from "alpinejs";
@@ -38,6 +32,7 @@ const initLucideIcons = () => {
       Phone,
       FileText,
       MapPin,
+      Building2,
     },
   });
 };
