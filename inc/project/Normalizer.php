@@ -143,6 +143,7 @@ class Normalizer
       ...$unit
     ];
   }
+
   public static function units(array $posts, string $context = 'card'): array
   {
     if (empty($posts)) {
@@ -162,6 +163,30 @@ class Normalizer
     return array_values(array_filter($items));
   }
 
+  public static function sort_by_price(array $units, string $order = 'asc'): array
+  {
+    $is_desc = strtolower($order) === 'desc';
+
+    usort($units, static function (array $a, array $b) use ($is_desc): int {
+      $price_a = (int) ($a['price'] ?? 0);
+      $price_b = (int) ($b['price'] ?? 0);
+
+      if ($price_a <= 0 && $price_b <= 0) {
+        return 0;
+      }
+      if ($price_a <= 0) {
+        return 1;
+      }
+      if ($price_b <= 0) {
+        return -1;
+      }
+
+      return $is_desc ? ($price_b <=> $price_a) : ($price_a <=> $price_b);
+    });
+
+    return $units;
+  }
+
   // CLUSTER and UNIT
   public static function units_by_cluster(
     array $cluster_posts,
@@ -174,7 +199,7 @@ class Normalizer
       return [];
     }
 
-    $units = self::units($unit_posts, $context);
+    $units = self::sort_by_price(self::units($unit_posts, $context));
 
     $grouped_units = [];
     foreach ($units as $unit) {
