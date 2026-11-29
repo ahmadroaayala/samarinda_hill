@@ -68,6 +68,45 @@ class Normalizer
   // CLUSTER
   // UNIT
   // CLUSTER and UNIT
+  // FACILITY
+  //  A facility post
+  public static function facility(mixed $post): array
+  {
+    $post_obj = Helpers::resolve_post($post);
+
+    if (!$post_obj) {
+      return [];
+    }
+
+    return [
+      'id' => $post_obj->ID,
+      'title' => get_the_title($post_obj),
+      'permalink' => get_the_permalink($post_obj),
+      'thumbnail_url' => get_the_post_thumbnail_url($post_obj, 'large') ?: self::fallback_image(),
+      'excerpt' => get_the_excerpt($post_obj)
+    ];
+  }
+
+  // List of facilities
+  public static function facilities(mixed $posts): array
+  {
+    if (!\is_array($posts) || empty($posts)) {
+      return [];
+    }
+
+    $ids = array_values(array_filter(array_map([Helpers::class, 'resolve_id'], $posts)));
+    if (!empty($ids)) {
+      _prime_post_caches($ids, false, true);
+    }
+
+    $normalized = array_map(
+      static fn(mixed $item): array => self::facility($item),
+      $posts
+    );
+
+    return array_values(array_filter($normalized));
+  }
+  // 
   public static function units_by_cluster(array $cluster_ids, array $unit_ids): array
   {
     $items = [];
@@ -83,7 +122,7 @@ class Normalizer
           'post_url' => get_the_permalink($cluster_id),
           'thumbnail_url' => get_the_post_thumbnail_url($cluster_id, 'full') ?: self::fallback_image(),
           'excerpt' => get_the_excerpt($cluster_id),
-          'cluster_facility' => self::facility_items($cluster_facility),
+          'cluster_facility' => self::facilities($cluster_facility),
           'location' => implode(
             ', ',
             wp_list_pluck(Taxonomy::sort_terms_by_hierarchy(
@@ -118,23 +157,6 @@ class Normalizer
     return array_values($items);
   }
 
-  public static function facility_items(array $facility_ids): array
-  {
-    $items = [];
-
-
-    foreach ($facility_ids as $facility_id) {
-      $items[] = [
-        'id' => $facility_id,
-        'post_url' => get_the_permalink($facility_id),
-        'thumbnail_url' => get_the_post_thumbnail_url($facility_id, 'large') ?: self::fallback_image(),
-        'title' => get_the_title($facility_id),
-        'excerpt' => get_the_excerpt($facility_id)
-      ];
-    }
-
-    return $items;
-  }
 
   public static function cluster(int $id): array
   {

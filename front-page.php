@@ -7,41 +7,60 @@
 use KarsaStart\Core\Helpers;
 use KarsaStart\Project\Normalizer;
 
+// CLUSTER QUERY
 $cluster_query = new WP_Query([
   'post_type' => 'cluster',
   'post_status' => 'publish',
   'posts_per_page' => 3,
   'orderby' => 'title',
   'order' => 'ASC',
+  'fields' => 'ids',
   'no_found_rows' => true,
 ]);
+$cluster_ids = $cluster_query->posts;
 
-$unit_query = new WP_Query(
-  [
-    'post_type' => 'unit',
-    'post_status' => 'publish',
-    'posts_per_page' => -1,
-    'orderby' => 'title',
-    'order' => 'ASC',
-    'no_found_rows' => true,
-    'meta_query' => [
-      [
-        'key' => 'availability_status',
-        'value' => 'ready',
-        'compare' => '=',
+// UNIT QUERY
+$unit_ids = [];
+if (!empty($cluster_ids)) {
+  $unit_query = new WP_Query(
+    [
+      'post_type' => 'unit',
+      'post_status' => 'publish',
+      'posts_per_page' => -1,
+      'orderby' => 'title',
+      'order' => 'ASC',
+      'fields' => 'ids',
+      'no_found_rows' => true,
+      'update_post_term_cache' => false,
+      'meta_query' => [
+        [
+          'key' => 'availability_status',
+          'value' => 'ready',
+          'compare' => '=',
+        ],
+        [
+          'key' => 'parent_cluster',
+          'value' => $cluster_ids,
+          'compare' => 'IN',
+        ],
       ],
-    ],
-  ]
-);
+    ]
+  );
+  $unit_ids = $unit_query->posts;
+}
 
+// FACILITY QUERY
 $facility_query = new WP_Query([
   'post_type' => 'facility',
   'post_status' => 'publish',
   'posts_per_page' => 3,
   'orderby' => 'title',
   'order' => 'ASC',
+  'fields' => 'ids',
   'no_found_rows' => true,
+  'update_post_term_cache' => false,
 ]);
+$facility_ids = $facility_query->posts;
 
 // SET CACHE
 foreach ([$cluster_query, $unit_query, $facility_query] as $query) {
@@ -51,13 +70,8 @@ foreach ([$cluster_query, $unit_query, $facility_query] as $query) {
 }
 
 // DATA ASSIGNMENT
-// Hero and Cluster
-$unit_ids = wp_list_pluck($unit_query->posts, 'ID');
-$cluster_ids = wp_list_pluck($cluster_query->posts, 'ID');
 $cluster_items = Normalizer::units_by_cluster($cluster_ids, $unit_ids);
-// Facility
-$facility_ids = wp_list_pluck($facility_query->posts, 'ID');
-$facility_items = Normalizer::facility_items($facility_ids);
+$facility_items = Normalizer::facilities($facility_ids);
 
 get_header();
 ?>
