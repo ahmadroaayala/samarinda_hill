@@ -117,7 +117,7 @@ $cluster_map = array_column($slides, 'cluster_id');
 
                 </div>
 
-                <a href="<?= esc_url($unit['post_url']) ?>" class="btn btn--primary w-full">
+                <a href="<?= esc_url($unit['permalink']) ?>" class="btn btn--primary w-full">
                   <span class="label">
                     <?= esc_html__('Lihat Detail Unit', 'karsa_start') ?>
                   </span>

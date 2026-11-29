@@ -66,8 +66,131 @@ class Normalizer
 
   // CPT
   // CLUSTER
+  public static function cluster(mixed $post, string $context = 'card'): array
+  {
+    $post_obj = Helpers::resolve_post($post);
+
+    if (!$post_obj || $post_obj->post_type !== 'cluster') {
+      return [];
+    }
+
+    $cluster_id = $post_obj->ID;
+
+    $cluster = [
+      'id' => $cluster_id,
+      'title' => get_the_title($post_obj),
+      'excerpt' => has_excerpt($post_obj) ? get_the_excerpt($post_obj) : '',
+      'permalink' => get_the_permalink($post_obj),
+      'thumbnail_url' => (string) (get_the_post_thumbnail_url($post_obj, 'large') ?: self::fallback_image()),
+      'units' => []
+    ];
+
+    if ($context === 'minimal') {
+      return $cluster;
+    }
+
+    return [
+      ...$cluster
+    ];
+  }
+
+  public static function clusters(mixed $posts, string $context = 'card'): array
+  {
+    if (empty($posts)) {
+      return [];
+    }
+
+    $cluster_ids = array_values(array_filter(array_map([Helpers::class, 'resolve_id'], $posts)));
+    if (!empty($cluster_ids)) {
+      _prime_post_caches($cluster_ids, false, true);
+      update_object_term_cache($cluster_ids, 'cluster');
+    }
+
+    $items = array_map(
+      static fn(mixed $post): array => self::cluster($post, $context),
+      $posts
+    );
+
+    return array_values(array_filter($items));
+  }
   // UNIT
+  public static function unit(mixed $post, string $context = 'card'): array
+  {
+    $post_obj = Helpers::resolve_post($post);
+
+    if (!$post_obj || $post_obj->post_type !== 'unit') {
+      return [];
+    }
+
+    $unit_id = $post_obj->ID;
+    $cluster_field = get_field('parent_cluster', $unit_id);
+    $cluster_post = Helpers::resolve_post($cluster_field);
+
+    $unit = [
+      'id' => $unit_id,
+      'title' => get_the_title($post_obj),
+      'permalink' => get_permalink($post_obj),
+      'thumbnail_url' => get_the_post_thumbnail_url($post_obj, 'medium_large') ?: self::fallback_image(),
+      'price' => get_field('price', $unit_id) ?: 0,
+      'cluster_id' => $cluster_post ? $cluster_post->ID : 0,
+    ];
+
+    if ($context === 'minimal') {
+      return $unit;
+    }
+
+    return [
+      ...$unit
+    ];
+  }
+  public static function units(array $posts, string $context = 'card'): array
+  {
+    if (empty($posts)) {
+      return [];
+    }
+
+    $unit_ids = array_values(array_filter(array_map([Helpers::class, 'resolve_id'], $posts)));
+    if (!empty($unit_ids)) {
+      _prime_post_caches($unit_ids, false, true);
+    }
+
+    $items = array_map(
+      static fn(mixed $post): array => self::unit($post, $context),
+      $posts
+    );
+
+    return array_values(array_filter($items));
+  }
+
   // CLUSTER and UNIT
+  public static function units_by_cluster(
+    array $cluster_posts,
+    array $unit_posts,
+    string $context = 'card'
+  ): array {
+    $clusters = self::clusters($cluster_posts, $context);
+
+    if (empty($clusters)) {
+      return [];
+    }
+
+    $units = self::units($unit_posts, $context);
+
+    $grouped_units = [];
+    foreach ($units as $unit) {
+      $cid = $unit['cluster_id'] ?? 0;
+      if ($cid > 0) {
+        $grouped_units[$cid][] = $unit;
+      }
+    }
+
+    foreach ($clusters as &$cluster) {
+      $cluster['units'] = $grouped_units[$cluster['id']] ?? [];
+    }
+    unset($cluster);
+
+    return $clusters;
+  }
   // FACILITY
   //  A facility post
   public static function facility(mixed $post): array
@@ -106,112 +229,4 @@ class Normalizer
 
     return array_values(array_filter($normalized));
   }
-  // 
-  public static function units_by_cluster(array $cluster_ids, array $unit_ids): array
-  {
-    $items = [];
-
-    foreach ($cluster_ids as $cluster_id) {
-      $cluster_facility_field = get_field('cluster_facility', $cluster_id);
-      $cluster_facility = wp_list_pluck(array_map(fn($id) => get_post($id), $cluster_facility_field), 'ID');
-
-      if (!isset($items[$cluster_id])) {
-        $items[$cluster_id] = [
-          'id' => $cluster_id,
-          'title' => get_the_title($cluster_id),
-          'post_url' => get_the_permalink($cluster_id),
-          'thumbnail_url' => get_the_post_thumbnail_url($cluster_id, 'full') ?: self::fallback_image(),
-          'excerpt' => get_the_excerpt($cluster_id),
-          'cluster_facility' => self::facilities($cluster_facility),
-          'location' => implode(
-            ', ',
-            wp_list_pluck(Taxonomy::sort_terms_by_hierarchy(
-              get_the_terms($cluster_id, 'location'),
-              'bottom_up'
-            ), 'name'),
-          ),
-          'units' => []
-        ];
-      }
-    }
-
-    usort($unit_ids, static function (int $a, int $b): int {
-      $price_a = (int) (get_field('price', $a) ?: PHP_INT_MAX);
-      $price_b = (int) (get_field('price', $b) ?: PHP_INT_MAX);
-      return $price_a <=> $price_b;
-    });
-
-    foreach ($unit_ids as $unit_id) {
-      $raw_cluster = get_field('parent_cluster', $unit_id);
-      $cluster_id = $raw_cluster instanceof \WP_Post ? $raw_cluster->ID : absint($raw_cluster);
-
-      $items[$cluster_id]['units'][] = [
-        'id' => $unit_id,
-        'title' => get_the_title($unit_id),
-        'post_url' => get_the_permalink($unit_id),
-        'thumbnail_url' => get_the_post_thumbnail_url($unit_id, 'large') ?: self::fallback_image(),
-        'price' => get_field('price', $unit_id)
-      ];
-    }
-
-    return array_values($items);
-  }
-
-
-  public static function cluster(int $id): array
-  {
-    $title = get_the_title($id);
-    $excerpt = get_the_excerpt($id);
-    $content = get_the_content($id);
-    $address = get_field('address', $id);
-
-    $location = implode(
-      ', ',
-      wp_list_pluck(Taxonomy::sort_terms_by_hierarchy(
-        get_the_terms($id, 'location'),
-        'bottom_up'
-      ), 'name'),
-    );
-
-    $thumbnail = [
-      'id' => get_post_thumbnail_id($id),
-      'url' => get_the_post_thumbnail_url($id, 'large') ?: self::fallback_image(),
-      'alt' => $title
-    ];
-
-    $siteplan_field = get_field('cluster_siteplan', $id);
-    $siteplan = [
-      'id' => $siteplan_field['id'],
-      'url' => $siteplan_field['id'] ? wp_get_attachment_url($siteplan_field['id'], 'large') : self::fallback_image(),
-      'alt' => __('Siteplan', 'karsa_start') . ' ' . $title
-    ];
-
-    $gallery = [
-      $thumbnail,
-      $siteplan
-    ];
-
-    $google_maps_url = get_field('google_maps_url') ?: '#';
-
-    $cluster_facility_field = !empty(get_field('cluster_facility')) ? get_field('cluster_facility') : [];
-    $cluster_facility = !empty($cluster_facility_field) ? self::facility_items($cluster_facility_field) : [];
-
-    $cluster = [
-      'id' => $id,
-      'title' => $title,
-      'excerpt' => $excerpt,
-      'content' => $content,
-      'address' => $address,
-      'location' => $location,
-      'full_address' => $address . ', ' . $location,
-      'thumbnail' => $thumbnail,
-      'siteplan' => $siteplan,
-      'gallery' => $gallery,
-      'google_maps_url' => $google_maps_url,
-      'cluster_facility' => $cluster_facility
-    ];
-
-    return $cluster;
-  }
-
 }

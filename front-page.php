@@ -70,7 +70,7 @@ foreach ([$cluster_query, $unit_query, $facility_query] as $query) {
 }
 
 // DATA ASSIGNMENT
-$cluster_items = Normalizer::units_by_cluster($cluster_ids, $unit_ids);
+$cluster_items = Normalizer::units_by_cluster($cluster_ids, $unit_ids, 'minimal');
 $facility_items = Normalizer::facilities($facility_ids);
 
 get_header();
