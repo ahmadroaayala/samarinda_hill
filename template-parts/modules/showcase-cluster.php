@@ -4,10 +4,9 @@
  * @package KarsaStart
  */
 
-use KarsaStart\Core\Format;
-use KarsaStart\Core\Helpers;
-
 $wrapper_class = $args['wrapper_class'] ?? '';
+$archive_url = $args['archive_url'] ?? null;
+$archive_url_label = $args['archive_url_label'] ?? __('Lihat semua cluster', 'karsa_start');
 $clusters = $args['items'] ?? [];
 
 if (empty($clusters))
@@ -48,14 +47,14 @@ if (empty($clusters))
 
           </div>
 
-          <div class="px-1 flex gap-4">
+          <div class="flex gap-4">
             <div class="flex flex-col gap-1">
               <h3><?= esc_html($cluster['title']) ?></h3>
               <p class="text-sm md:text-base text-on-surface-subtle line-clamp-3">
                 <?= esc_html($cluster['excerpt']) ?>
               </p>
             </div>
-            <div class="self-center">
+            <div class="self-center pr-2">
               <a href="<?= esc_url($cluster['permalink']) ?>" class="btn btn--pill btn--neutral btn--outline">
                 <i data-lucide="arrow-right" class="icon "></i>
               </a>
@@ -64,6 +63,15 @@ if (empty($clusters))
         </article>
       <?php endforeach ?>
     </div>
+
+    <?php if (isset($archive_url)): ?>
+      <div class="flex justify-center py-2">
+        <a href="<?= esc_url($archive_url); ?>" class="btn btn--neutral">
+          <span class="label"><?= esc_html($archive_url_label); ?></span>
+          <i data-lucide="arrow-right" class="icon"></i>
+        </a>
+      </div>
+    <?php endif; ?>
 
   </div>
 </section>

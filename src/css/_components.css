@@ -27,20 +27,42 @@
       @apply rounded-full;
     }
 
-    /* Variant: Neutral */
+    /* Variant: Neutral (Low Emphasis) */
     &.btn--neutral {
-      @apply bg-surface-container hover:bg-outline-subtle border-surface-container hover:border-outline-subtle text-on-surface;
+      @apply bg-surface-container border-surface-container text-on-surface
+        hover:bg-outline-subtle hover:border-outline-subtle;
 
       &.btn--outline {
-        @apply bg-transparent hover:bg-surface-container border-outline-subtle text-on-surface
-          hover:border-surface-container;
+        @apply bg-transparent border-outline-subtle text-on-surface
+          hover:bg-surface-container hover:border-surface-container;
       }
     }
 
-    /* Variant: Primary */
+    /* Variant: Inverse (High-Contrast Neutral) */
+    &.btn--neutral-inverse {
+      @apply bg-on-surface border-on-surface text-surface-bright
+        hover:bg-on-surface/80 hover:border-on-surface/80;
+
+      &.btn--outline {
+        @apply bg-transparent border-on-surface text-on-surface
+          hover:bg-on-surface hover:text-surface-bright;
+      }
+    }
+
     &.btn--primary {
+      /* Variant: Primary (Highest Emphasis) */
       @apply bg-primary border-primary text-on-primary
         hover:bg-primary-hover hover:border-primary-hover;
+      &.btn--outline {
+        @apply bg-transparent border-primary text-primary
+          hover:bg-primary hover:text-on-primary;
+      }
+
+      /* Variant: Tonal (Medium Emphasis - Soft Brand) */
+      &.btn--tonal {
+        @apply bg-primary-container border-primary-container text-on-primary-container
+        hover:bg-primary/20 hover:border-primary/20;
+      }
     }
 
     /* Variant: Transparent / Glass */
@@ -59,7 +81,8 @@
     @apply self-start inline-flex items-center gap-1.5
       py-1 px-3 rounded-full
       border border-transparent
-      text-xs leading-none shrink-0;
+      text-xs leading-none shrink-0
+      transition-colors;
 
     & > .icon,
     & > svg {
@@ -70,11 +93,11 @@
     }
 
     &.badge--transparent-dark {
-      @apply bg-dark/40 border-light/40 text-light backdrop-blur-md;
+      @apply bg-dark/40 hover:bg-dark/60 border-light/40 text-light backdrop-blur-md;
     }
 
     &.badge--transparent-light {
-      @apply bg-light/60 border-light/40 text-dark backdrop-blur-md;
+      @apply bg-light/60 hover:bg-light/80 border-light/40 text-dark backdrop-blur-md;
     }
   }
 }
