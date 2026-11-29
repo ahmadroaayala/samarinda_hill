@@ -8,7 +8,7 @@ use KarsaStart\Core\Helpers;
 
 $wrapper_class = $args['wrapper_class'] ?? '';
 $title = $args['title'] ?? 'Card Title';
-$post_url = $args['post_url'] ?? '#';
+$permalink = $args['permalink'] ?? '#';
 
 $thumbnail_url = !empty($args['thumbnail_url']) && is_string($args['thumbnail_url'])
   ? $args['thumbnail_url']
@@ -43,7 +43,7 @@ $excerpt = $args['excerpt'] ?? null;
       <?php endif ?>
     </div>
 
-    <a href="<?= esc_url($post_url) ?>"
+    <a href="<?= esc_url($permalink) ?>"
       class="group inline-flex self-end items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors">
       <span class="text-sm font-medium"><?= __('Selengkapnya', 'karsa_start') ?></span>
       <i data-lucide="arrow-right" class="size-3.5 stroke-[1.5] group-hover:translate-x-1 transition-transform"></i>

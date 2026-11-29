@@ -26,18 +26,17 @@ if (empty($items))
 
     <div
       class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none md:grid md:grid-cols-3">
-      <?php foreach ($items as $item): ?>
 
-        <?php
+      <?php foreach ($items as $item):
         Helpers::component('cards/card-facility', [
           'wrapper_class' => 'w-60 md:w-auto shrink-0 snap-start',
-          'post_url' => $item['post_url'],
+          'permalink' => $item['permalink'],
           'thumbnail_url' => $item['thumbnail_url'],
           'title' => $item['title'],
           'excerpt' => $item['excerpt']
-        ]); ?>
+        ]);
+      endforeach; ?>
 
-      <?php endforeach ?>
     </div>
 
   </div>
