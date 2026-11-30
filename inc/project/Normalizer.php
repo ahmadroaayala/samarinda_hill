@@ -235,7 +235,7 @@ class Normalizer
   }
   // FACILITY
   //  A facility post
-  public static function facility(mixed $post): array
+  public static function facility(mixed $post, string $context = 'card'): array
   {
     $post_obj = Helpers::resolve_post($post);
 
@@ -243,17 +243,23 @@ class Normalizer
       return [];
     }
 
-    return [
+    $facility = [
       'id' => $post_obj->ID,
       'title' => get_the_title($post_obj),
       'permalink' => get_the_permalink($post_obj),
       'thumbnail_url' => get_the_post_thumbnail_url($post_obj, 'large') ?: self::fallback_image(),
       'excerpt' => get_the_excerpt($post_obj)
     ];
+
+    if ($context === 'minimal') {
+      return $facility;
+    }
+
+    return $facility;
   }
 
   // List of facilities
-  public static function facilities(mixed $posts): array
+  public static function facilities(mixed $posts, string $context = 'card'): array
   {
     if (!\is_array($posts) || empty($posts)) {
       return [];
@@ -265,7 +271,7 @@ class Normalizer
     }
 
     $normalized = array_map(
-      static fn(mixed $item): array => self::facility($item),
+      static fn(mixed $item): array => self::facility($item, $context),
       $posts
     );
 
