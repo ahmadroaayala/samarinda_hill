@@ -11,7 +11,7 @@ if (!isset($archive_url))
   return;
 ?>
 
-<div class="flex justify-center py-2">
+<div class="flex justify-center pt-4">
   <a href="<?= esc_url($archive_url); ?>" class="btn btn--neutral">
     <span class="label">
       <?= esc_html($archive_url_label); ?>
