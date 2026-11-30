@@ -1,6 +1,8 @@
 import {
   ArrowLeft,
   ArrowRight,
+  Bath,
+  BedDouble,
   Building2,
   ChevronDown,
   ChevronLeft,
@@ -8,8 +10,10 @@ import {
   createIcons,
   ExternalLink,
   FileText,
+  Home,
   Lightbulb,
   MapPin,
+  Maximize2,
   Menu,
   Phone,
   X,
@@ -33,6 +37,11 @@ const initLucideIcons = () => {
       FileText,
       MapPin,
       Building2,
+      // card-unit-preview
+      Maximize2,
+      Home,
+      BedDouble,
+      Bath,
     },
   });
 };
