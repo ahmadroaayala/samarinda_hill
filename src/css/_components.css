@@ -6,7 +6,7 @@
       text-sm font-normal leading-none
       select-none cursor-pointer transition-colors
       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
-      disabled:opacity-50 disabled:pointer-events-none shadow-sm;
+      disabled:opacity-50 disabled:pointer-events-none;
 
     & > .icon,
     & > svg {
@@ -14,7 +14,7 @@
     }
 
     & > .label {
-      @apply shrink-0;
+      @apply shrink-0 font-medium;
     }
 
     /* Icon-only button */
@@ -49,6 +49,12 @@
       }
     }
 
+    /* Variant: Tonal (Medium Emphasis - Soft Brand) */
+    &.btn--tonal {
+      @apply bg-primary-container border-primary-container text-on-primary-container
+        hover:bg-primary/20 hover:border-primary/20;
+    }
+
     &.btn--primary {
       /* Variant: Primary (Highest Emphasis) */
       @apply bg-primary border-primary text-on-primary
@@ -57,23 +63,11 @@
         @apply bg-transparent border-primary text-primary
           hover:bg-primary hover:text-on-primary;
       }
-
-      /* Variant: Tonal (Medium Emphasis - Soft Brand) */
-      &.btn--tonal {
-        @apply bg-primary-container border-primary-container text-on-primary-container
-        hover:bg-primary/20 hover:border-primary/20;
-      }
     }
 
     /* Variant: Transparent / Glass */
-    &.btn--transparent-dark {
-      @apply bg-dark/40 border-light/40 text-light backdrop-blur-md
-        hover:bg-dark/60;
-    }
-
-    &.btn--transparent-light {
-      @apply bg-light/60 border-light/40 text-dark backdrop-blur-md
-        hover:bg-light/80;
+    &.btn--glass {
+      @apply bg-glass hover:bg-glass-hover border-glass-border text-on-glass backdrop-blur-md;
     }
   }
 
@@ -84,20 +78,12 @@
       text-xs leading-none shrink-0
       transition-colors;
 
-    & > .icon,
-    & > svg {
-    }
-
     & > .label {
-      @apply shrink-0;
+      @apply shrink-0 font-medium;
     }
 
-    &.badge--transparent-dark {
-      @apply bg-dark/40 hover:bg-dark/60 border-light/40 text-light backdrop-blur-md;
-    }
-
-    &.badge--transparent-light {
-      @apply bg-light/60 hover:bg-light/80 border-light/40 text-dark backdrop-blur-md;
+    &.badge--glass {
+      @apply bg-glass hover:bg-glass-hover border-glass-border text-on-glass backdrop-blur-md;
     }
   }
 }

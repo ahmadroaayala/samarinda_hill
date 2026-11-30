@@ -12,9 +12,26 @@
   --font-serif: "Lora", ui-serif, serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
-  /* TRANSPARANT BASE */
-  --color-light: var(--wp--preset--color--neutral-0);
-  --color-dark: var(--wp--preset--color--neutral-1000);
+  /* OVERLAY */
+  --color-overlay: var(--wp--preset--color--neutral-950);
+  --color-on-overlay: var(--wp--preset--color--neutral-50);
+  /* GLASS */
+  --color-glass: color-mix(
+    in srgb,
+    var(--wp--preset--color--neutral-50) 72%,
+    transparent
+  );
+  --color-glass-hover: color-mix(
+    in srgb,
+    var(--wp--preset--color--neutral-50) 88%,
+    transparent
+  );
+  --color-glass-border: color-mix(
+    in srgb,
+    var(--wp--preset--color--neutral-950) 12%,
+    transparent
+  );
+  --color-on-glass: var(--wp--preset--color--neutral-950);
 
   /* SURFACE */
   --color-surface-bright: var(--wp--preset--color--neutral-0);

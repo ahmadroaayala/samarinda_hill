@@ -18,7 +18,7 @@ if (empty($cluster))
       alt="<?= esc_attr($cluster['title']) ?>">
 
     <div class="absolute z-10 bottom-2 left-2">
-      <span class="badge badge--transparent-light">
+      <span class="badge badge--glass">
         <span
           class="label">
           <?= esc_html(count($cluster['units']) . ' ' . __('unit rumah', 'karsa_start')) ?>

@@ -60,15 +60,16 @@ $cluster_map = array_column($slides, 'cluster_id');
 
   <div
     aria-hidden="true"
-    class="absolute inset-0 bg-linear-to-b md:bg-linear-to-r from-dark/80 via-dark/50 to-dark/20 pointer-events-none">
+    class="absolute inset-0 bg-linear-to-b md:bg-linear-to-r from-overlay/80 via-overfrom-overlay/50 to-overfrom-overlay/20 pointer-events-none">
   </div>
 
   <div class="relative z-10 container grid md:grid-cols-12 gap-8">
 
     <div class="md:col-span-7 self-end flex flex-col gap-2">
-      <h1 class="font-serif text-light max-w-lg text-3xl sm:text-4xl lg:text-5xl">Ruang Tumbuh Nyaman untuk Setiap Fase
+      <h1 class="font-serif text-on-overlay max-w-lg">Ruang Tumbuh Nyaman untuk Setiap
+        Fase
         Keluarga</h1>
-      <p class="text-light/80">
+      <p class="text-on-overlay/80">
         Menyatukan hunian tropis kontemporer dengan taman tematik, jalur jogging track, dan sistem keamanan satu pintu
         24 jam dalam satu kawasan terpadu.
       </p>
@@ -83,7 +84,7 @@ $cluster_map = array_column($slides, 'cluster_id');
             <article
               x-show="index === <?= (int) $i ?>"
               <?= $i > 0 ? 'style="display: none;"' : '' ?>
-              class="w-full rounded-2xl max-w-72 grid gap-4 items-center bg-dark/20 backdrop-blur-md border border-light/20 p-4">
+              class="w-full rounded-2xl max-w-72 grid gap-4 items-center bg-glass hover:bg-glass-hover backdrop-blur-md border border-glass-border p-4 transition-colors">
 
               <div
                 x-on:click="next()"
@@ -96,7 +97,7 @@ $cluster_map = array_column($slides, 'cluster_id');
 
                 <?php if ($slide['cluster_title'] !== ''): ?>
                   <div class="absolute top-2 left-2">
-                    <span class="badge badge--transparent-dark">
+                    <span class="badge badge--glass">
                       <span class="label">
                         <?= esc_html($slide['cluster_title']) ?>
                       </span>
@@ -107,12 +108,12 @@ $cluster_map = array_column($slides, 'cluster_id');
 
               <div class="flex flex-col gap-4 ">
                 <div class="flex flex-col gap-1">
-                  <h2 class="text-light text-lg">
+                  <h2 class="text-on-glass text-lg">
                     <?= esc_html($unit['title']) ?>
                   </h2>
 
-                  <p class="text-sm text-light/80">
-                    <?= esc_html__('Mulai ', 'karsa_start') . Format::rupiah($unit['price']) ?>
+                  <p class="text-sm text-on-glass/80">
+                    <?= Format::rupiah($unit['price']) ?>
                   </p>
 
                 </div>
@@ -133,16 +134,16 @@ $cluster_map = array_column($slides, 'cluster_id');
             type="button"
             x-on:click="prev()"
             aria-label="<?= esc_attr__('Unit sebelumnya', 'karsa_start') ?>"
-            class="btn btn--pill btn--transparent-dark">
+            class="btn btn--pill btn--glass">
 
             <i data-lucide="chevron-left" class="icon"></i>
           </button>
 
           <div
             class="min-w-12 inline-flex items-center justify-center gap-2 text-sm font-medium tabular-nums">
-            <span x-text="index + 1" class="text-light">1</span>
-            <span class="text-light/40">/</span>
-            <span class="text-light/60">
+            <span x-text="index + 1" class="text-on-overlay">1</span>
+            <span class="text-on-overlay/40">/</span>
+            <span class="text-on-overlay/60">
               <?= esc_html(count($slides)) ?>
             </span>
           </div>
@@ -151,7 +152,7 @@ $cluster_map = array_column($slides, 'cluster_id');
             type="button"
             x-on:click="next()"
             aria-label="<?= esc_attr__('Unit berikutnya', 'karsa_start') ?>"
-            class="btn btn--pill btn--transparent-dark">
+            class="btn btn--pill btn--glass">
             <i data-lucide="chevron-right" class="icon"></i>
           </button>
         </div>

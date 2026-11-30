@@ -71,7 +71,11 @@ foreach ([$cluster_query, $unit_query, $facility_query] as $query) {
 
 // DATA ASSIGNMENT
 $cluster_items = Normalizer::units_by_cluster($cluster_ids, $unit_ids, 'minimal');
-$unit_items = array_slice(Normalizer::sort_by_price(Normalizer::units($unit_ids), 'card'), 0, 6);
+$unit_items = array_slice(
+  Normalizer::sort_by_price(Normalizer::units($unit_ids, 'card'), 'asc'),
+  0,
+  6
+);
 $facility_items = Normalizer::facilities($facility_ids);
 
 get_header();
@@ -108,6 +112,6 @@ Helpers::module('showcase-facility', [
   'title' => __('Fasilitas', 'karsa_start'),
   'items' => $facility_items
 ]);
-?> -->
+// ?> -->
 
 <?php get_footer();
