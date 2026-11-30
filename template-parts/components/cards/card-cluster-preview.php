@@ -11,9 +11,9 @@ if (empty($cluster))
 
 ?>
 
-<article class="shrink-0 w-60 md:w-auto flex flex-col gap-4">
+<article class="group shrink-0 h-full w-72 md:w-auto flex flex-col gap-4">
   <div class="relative aspect-4/3 object-cover rounded-2xl overflow-hidden">
-    <img class="size-full object-cover"
+    <img class="size-full object-cover transition-transform group-hover:scale-105"
       src="<?= esc_url($cluster['thumbnail_url']) ?>"
       alt="<?= esc_attr($cluster['title']) ?>">
 
