@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Bath,
   BedDouble,
   Building2,
@@ -42,6 +43,8 @@ const initLucideIcons = () => {
       Home,
       BedDouble,
       Bath,
+      // showcase-facility
+      ArrowUpRight,
     },
   });
 };
