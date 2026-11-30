@@ -28,7 +28,9 @@ if (empty($units))
         class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none md:grid md:grid-cols-3">
         <?php if (!empty($units)):
           foreach ($units as $unit): ?>
-            <?php Helpers::component('cards/card-unit-preview', ['unit' => $unit]); ?>
+            <a href="<?= esc_url($unit['permalink']) ?>" class="block">
+              <?php Helpers::component('cards/card-unit-preview', ['unit' => $unit]); ?>
+            </a>
           <?php endforeach; ?>
         <?php else: ?>
           <?php Helpers::component('empty-state'); ?>
