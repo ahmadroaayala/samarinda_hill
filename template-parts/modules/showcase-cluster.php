@@ -16,7 +16,7 @@ if (empty($clusters))
 
 ?>
 
-<section class="py-12 md:py-16 bg-surface-bright">
+<section class="py-12 md:py-16 <?= esc_attr($wrapper_class); ?>">
   <div class="container flex flex-col gap-6">
 
     <?php Helpers::component('showcase-header', [

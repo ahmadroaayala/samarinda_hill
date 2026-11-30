@@ -15,7 +15,7 @@ if (empty($units))
 
 ?>
 
-<section class="py-12 md:py-16 bg-surface <?= esc_attr($wrapper_class); ?>">
+<section class="py-12 md:py-16 <?= esc_attr($wrapper_class); ?>">
   <div class="container">
     <div class="flex flex-col gap-6">
 
@@ -39,7 +39,11 @@ if (empty($units))
 
       <?php Helpers::component(
         'showcase-footer',
-        ['archive_url' => $archive_url, 'archive_url_label' => $archive_url_label]
+        [
+          'archive_url' => $archive_url,
+          'archive_url_label' => $archive_url_label,
+          'button_variant' => 'btn--tonal'
+        ]
       ) ?>
 
     </div>

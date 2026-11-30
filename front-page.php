@@ -76,7 +76,7 @@ $unit_items = array_slice(
   0,
   6
 );
-$facility_items = Normalizer::facilities($facility_ids);
+$facility_items = Normalizer::facilities($facility_ids, 'minimal');
 
 get_header();
 ?>
@@ -91,27 +91,34 @@ Helpers::module('hero-main', [
 <!-- CLUSTER MODULE -->
 <?php
 Helpers::module('showcase-cluster', [
+  'wrapper_class' => 'bg-surface-bright',
   'archive_url' => get_post_type_archive_link('cluster'),
   'items' => $cluster_items
 ]);
 ?>
 
+<!-- VALUE PROPOSITION & ACCESSIBILITY -->
+
 <!-- UNIT MODULE -->
 <?php
 Helpers::module('showcase-unit', [
+  'wrapper_class' => 'bg-surface-bright',
   'archive_url' => get_post_type_archive_link('unit'),
   'items' => $unit_items
 ]);
 ?>
 
+<!-- KPR SIMULATOR -->
+
 <!-- FACILITY MODULE -->
-<!-- <?php
+<?php
 Helpers::module('showcase-facility', [
+  'wrapper_class' => 'bg-surface-bright',
   'archive_url' => get_post_type_archive_link('facility'),
-  'archive_url_label' => __('Lihat semua fasilitas', 'karsa_start'),
-  'title' => __('Fasilitas', 'karsa_start'),
   'items' => $facility_items
 ]);
-// ?> -->
+?>
+
+<!-- CTA VISIT / MARKETING GALLERY -->
 
 <?php get_footer();
