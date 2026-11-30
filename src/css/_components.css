@@ -52,11 +52,11 @@
     /* Variant: Tonal (Medium Emphasis - Soft Brand) */
     &.btn--tonal {
       @apply bg-primary-container border-primary-container text-on-primary-container
-        hover:bg-primary/20 hover:border-primary/20;
+        hover:bg-primary/10 hover:border-primary/10;
     }
 
+    /* Variant: Primary (Highest Emphasis) */
     &.btn--primary {
-      /* Variant: Primary (Highest Emphasis) */
       @apply bg-primary border-primary text-on-primary
         hover:bg-primary-hover hover:border-primary-hover;
       &.btn--outline {
@@ -72,7 +72,7 @@
   }
 
   .badge {
-    @apply self-start inline-flex items-center gap-1.5
+    @apply self-start inline-flex items-center gap-2
       py-1 px-3 rounded-full
       border border-transparent
       text-xs leading-none shrink-0
@@ -80,6 +80,16 @@
 
     & > .label {
       @apply shrink-0 font-medium;
+    }
+
+    & > .icon,
+    & > svg {
+      @apply size-3.5 stroke-2 shrink-0;
+    }
+
+    &.badge--primary {
+      @apply bg-primary-container border-primary/10 text-on-primary-container
+        hover:bg-primary/10 hover:border-primary/10;
     }
 
     &.badge--glass {
