@@ -8,7 +8,7 @@ $title = $args['title'] ?? __('Judul', 'karsa_start');
 $subtitle = $args['subtitle'] ?? '';
 
 ?>
-<div class="flex flex-col gap-2 text-center">
+<div class="flex flex-col gap-3 text-center">
   <h2 class="max-w-xl mx-auto">
     <?= esc_html($title); ?>
   </h2>
