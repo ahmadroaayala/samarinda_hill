@@ -6,7 +6,7 @@
 
 use KarsaStart\Core\Helpers;
 
-$wrapper_class = $args['wrapper_class'] ?? '';
+$wrapper_class = $args['wrapper_class'] ?? 'bg-surface';
 $archive_url = $args['archive_url'] ?? '';
 $archive_url_label = $args['archive_url_label'] ?? __('Lihat semua cluster', 'karsa_start');
 $clusters = $args['items'] ?? [];

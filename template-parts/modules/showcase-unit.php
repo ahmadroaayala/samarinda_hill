@@ -5,7 +5,7 @@
  */
 use KarsaStart\Core\Helpers;
 
-$wrapper_class = $args['wrapper_class'] ?? '';
+$wrapper_class = $args['wrapper_class'] ?? 'bg-surface';
 $archive_url = $args['archive_url'] ?? null;
 $archive_url_label = $args['archive_url_label'] ?? __('Lihat semua unit', 'karsa_start');
 $units = $args['items'] ?? [];
