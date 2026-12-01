@@ -55,7 +55,7 @@ $has_side = !empty($secondary);
                 </h3>
 
                 <?php if (!empty($featured['excerpt'])): ?>
-                  <p class="text-sm text-on-overlay/80 line-clamp-2">
+                  <p class="text-sm md:text-base text-on-overlay/80 line-clamp-2">
                     <?= esc_html($featured['excerpt']); ?>
                   </p>
                 <?php endif; ?>

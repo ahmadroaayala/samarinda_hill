@@ -98,6 +98,12 @@ Helpers::module('showcase-cluster', [
 ?>
 
 <!-- VALUE PROPOSITION & ACCESSIBILITY -->
+<?php
+Helpers::module(
+  'value-proposition',
+  ['img_url' => $cluster_items[1]['thumbnail_url'] ?? $cluster_items[0]['thumbnail_url']]
+);
+?>
 
 <!-- UNIT MODULE -->
 <?php

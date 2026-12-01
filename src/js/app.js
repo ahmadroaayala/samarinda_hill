@@ -10,6 +10,7 @@ import {
   ChevronRight,
   createIcons,
   ExternalLink,
+  FileCheck2,
   FileText,
   Home,
   Lightbulb,
@@ -17,6 +18,9 @@ import {
   Maximize2,
   Menu,
   Phone,
+  Shield,
+  ShieldCheck,
+  Trees,
   X,
 } from "lucide";
 import Alpine from "alpinejs";
@@ -45,6 +49,10 @@ const initLucideIcons = () => {
       Bath,
       // showcase-facility
       ArrowUpRight,
+      // value-proposition
+      ShieldCheck,
+      FileCheck2,
+      Trees,
     },
   });
 };
