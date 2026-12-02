@@ -55,6 +55,11 @@
 
       "fontSizes": [
         {
+          "name": "Extra Extra Small",
+          "slug": "2xs",
+          "size": "0.625rem"
+        },
+        {
           "name": "Extra Small",
           "slug": "xs",
           "size": "0.75rem"
