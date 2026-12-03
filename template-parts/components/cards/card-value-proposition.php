@@ -1,33 +1,32 @@
 <?php
 /**
- * Componet: Card for Value Proposition
+ * Component: Card for Value Proposition
  * @package KarsaStart
  */
-
 $icon = $args['icon'] ?? '';
 $title = $args['title'] ?? __('Card title', 'karsa_start');
-$description = $args['description'] ??
-  __('Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea maiores reiciendis nostrum.', 'karsa_start');
+$description = $args['description'] ?? '';
 ?>
 
 <div
-  class="p-4 flex flex-col gap-4 bg-glass border border-glass rounded-2xl overflow-hidden hover:bg-glass-hover transition-colors">
+  class="p-4 medium:p-6 flex flex-col gap-3 bg-surface-container-lowest/90 hover:bg-surface-container-lowest rounded-2xl hover:-translate-y-1 transition-transform">
 
   <?php if (!empty($icon)): ?>
-    <div class="inline-flex self-start items-center justify-center bg-primary-container size-12 rounded-2xl">
-      <i data-lucide="<?= esc_attr($icon) ?>" class="size-6 text-primary"></i>
+    <div>
+      <i data-lucide="<?= esc_attr($icon) ?>" class="text-primary size-7 stroke-[1.5]"></i>
     </div>
-  <?php endif ?>
+  <?php endif; ?>
 
   <div class="flex flex-col gap-1">
-    <h3 class="text-base sm:text-lg leading-tight text-on-glass">
+    <h3 class="text-base medium:text-lg font-medium leading-snug text-on-surface">
       <?= esc_html($title) ?>
     </h3>
 
-    <?php if (!empty($icon)): ?>
-      <p class="text-sm text-on-glass/80">
+    <?php if (!empty($description)): ?>
+      <p class="text-sm text-on-surface-variant/80 leading-relaxed">
         <?= esc_html($description) ?>
       </p>
-    <?php endif ?>
+    <?php endif; ?>
   </div>
+
 </div>
