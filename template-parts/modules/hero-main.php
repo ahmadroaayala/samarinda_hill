@@ -59,22 +59,24 @@ $cluster_map = array_column($slides, 'cluster_id');
 
   <div
     aria-hidden="true"
-    class="absolute inset-0 bg-linear-to-b md:bg-linear-to-r from-overlay/80 via-overfrom-overlay/50 to-overfrom-overlay/20 pointer-events-none">
+    class="absolute inset-0 bg-linear-to-b medium:bg-linear-to-t from-overlay/80 via-overfrom-overlay/50 to-overfrom-overlay/20 pointer-events-none">
   </div>
 
-  <div class="relative z-10 container grid md:grid-cols-12 gap-8">
+  <div class="relative z-10 container grid medium:grid-cols-12 gap-8">
 
-    <div class="md:col-span-7 self-end flex flex-col gap-2">
-      <h1 class="font-serif text-on-overlay max-w-lg">Ruang Tumbuh Nyaman untuk Setiap
-        Fase
-        Keluarga</h1>
-      <p class="text-on-overlay/80">
-        Menyatukan hunian tropis kontemporer dengan taman tematik, jalur jogging track, dan sistem keamanan satu pintu
-        24 jam dalam satu kawasan terpadu.
-      </p>
+    <div class="medium:col-span-6 expanded:col-span-7 self-end ">
+      <div class="flex flex-col gap-2">
+        <h1 class="font-serif expanded:leading-[1.125] text-on-overlay">Ruang Tumbuh Nyaman untuk Setiap
+          Fase
+          Keluarga</h1>
+        <p class="text-on-overlay/80 ">
+          Menyatukan hunian tropis kontemporer dengan taman tematik, jalur jogging track, dan sistem keamanan satu pintu
+          24 jam dalam satu kawasan terpadu.
+        </p>
+      </div>
     </div>
 
-    <div class="md:col-span-5 items-center flex flex-col gap-4">
+    <div class="medium:col-span-6 expanded:col-span-5 items-center flex flex-col gap-4">
       <?php if (!empty($items)): ?>
         <div>
           <?php foreach ($slides as $i => $slide):
@@ -83,7 +85,7 @@ $cluster_map = array_column($slides, 'cluster_id');
             <article
               x-show="index === <?= (int) $i ?>"
               <?= $i > 0 ? 'style="display: none;"' : '' ?>
-              class="p-4 w-full rounded-2xl max-w-72 grid gap-4 items-center bg-glass backdrop-blur-md border border-glass-border transition-colors">
+              class="p-4 w-full rounded-2xl max-w-72 grid gap-4 items-center bg-glass hover:bg-glass-hover backdrop-blur-md border border-glass-border transition-colors">
 
               <div
                 x-on:click="next()"
