@@ -16,7 +16,7 @@ if (empty($clusters))
 
 ?>
 
-<section class="py-12 md:py-16 <?= esc_attr($wrapper_class); ?>">
+<section class="py-12 medium:py-16 expanded:py-20 <?= esc_attr($wrapper_class); ?>">
   <div class="container flex flex-col gap-6">
 
     <?php Helpers::component('showcase-header', [
@@ -25,7 +25,7 @@ if (empty($clusters))
     ]); ?>
 
     <div
-      class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none md:grid md:grid-cols-3">
+      class="flex gap-4 medium:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none expanded:grid expanded:grid-cols-3">
       <?php if (!empty($clusters)):
         foreach ($clusters as $cluster): ?>
           <?php Helpers::component('cards/card-cluster-preview', ['cluster' => $cluster]); ?>
