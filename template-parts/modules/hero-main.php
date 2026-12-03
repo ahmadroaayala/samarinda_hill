@@ -1,10 +1,10 @@
 <?php
-
-use KarsaStart\Core\Format;
 /**
  * Module: Hero Main
  * @package KarsaStart
  */
+
+use KarsaStart\Core\Format;
 
 $items = $args['items'] ?? [];
 
@@ -27,7 +27,6 @@ if (empty($slides)) {
 }
 
 $cluster_map = array_column($slides, 'cluster_id');
-
 ?>
 
 <section
@@ -84,17 +83,19 @@ $cluster_map = array_column($slides, 'cluster_id');
             <article
               x-show="index === <?= (int) $i ?>"
               <?= $i > 0 ? 'style="display: none;"' : '' ?>
-              class="w-full rounded-2xl max-w-72 grid gap-4 items-center bg-glass hover:bg-glass-hover backdrop-blur-md border border-glass-border p-4 transition-colors">
+              class="p-4 w-full rounded-2xl max-w-72 grid gap-4 items-center bg-glass backdrop-blur-md border border-glass-border transition-colors">
 
               <div
                 x-on:click="next()"
                 title="<?= esc_attr__('Klik untuk unit berikutnya', 'karsa_start') ?>"
-                class="group relative aspect-4/3 rounded-lg overflow-hidden cursor-pointer bg-on-surface">
+                class="group relative aspect-4/3 rounded-lg overflow-hidden cursor-pointer bg-secondary">
+                <!-- Image -->
                 <img
                   class="size-full object-cover transition-transform group-hover:scale-105"
                   src="<?= esc_url($unit['thumbnail_url']) ?>"
                   alt="<?= esc_attr($unit['title']) ?>">
 
+                <!-- Badge -->
                 <?php if ($slide['cluster_title'] !== ''): ?>
                   <div class="absolute top-2 left-2">
                     <span class="badge badge--glass">
@@ -106,9 +107,9 @@ $cluster_map = array_column($slides, 'cluster_id');
                 <?php endif; ?>
               </div>
 
-              <div class="flex flex-col gap-4 ">
+              <div class="flex flex-col gap-4">
                 <div class="flex flex-col gap-1">
-                  <h2 class="text-on-glass text-lg">
+                  <h2 class="text-on-glass text-xl">
                     <?= esc_html($unit['title']) ?>
                   </h2>
 
@@ -128,6 +129,8 @@ $cluster_map = array_column($slides, 'cluster_id');
           <?php endforeach; ?>
           </di>
         </div>
+
+        <!-- Slider Button -->
 
         <div class="flex gap-4 items-center justify-center">
           <button

@@ -34,7 +34,7 @@ $nav_items = [
   <div id="page" class="min-h-screen flex flex-col">
 
     <!-- Header Template Here -->
-    <header class="sticky z-100 top-0 py-4 bg-surface border-b border-b-outline shadow-md">
+    <header class="sticky z-100 top-0 py-4 bg-surface border-b border-b-outline-variant">
       <div class="container flex items-center justify-between">
 
         <div>

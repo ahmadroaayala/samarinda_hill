@@ -10,7 +10,7 @@
 
     & > .icon,
     & > svg {
-      @apply size-4 stroke-2 shrink-0;
+      @apply size-4 stroke-[1.5] shrink-0;
     }
 
     & > .label {
@@ -27,35 +27,7 @@
       @apply rounded-full;
     }
 
-    /* Variant: Neutral (Low Emphasis) */
-    &.btn--neutral {
-      @apply bg-surface-container border-surface-container text-on-surface
-        hover:bg-outline hover:border-outline;
-
-      &.btn--outline {
-        @apply bg-transparent border-outline text-on-surface
-          hover:bg-surface-container hover:border-surface-container;
-      }
-    }
-
-    /* Variant: Inverse (High-Contrast Neutral) */
-    &.btn--neutral-inverse {
-      @apply bg-on-surface border-on-surface text-surface-bright
-        hover:bg-on-surface/80 hover:border-on-surface/80;
-
-      &.btn--outline {
-        @apply bg-transparent border-on-surface text-on-surface
-          hover:bg-on-surface hover:text-surface-bright;
-      }
-    }
-
-    /* Variant: Tonal (Medium Emphasis - Soft Brand) */
-    &.btn--tonal {
-      @apply bg-primary-container border-primary-container text-on-primary-container
-        hover:bg-primary/10 hover:border-primary/10;
-    }
-
-    /* Variant: Primary (Highest Emphasis) */
+    /* Variant: Primary */
     &.btn--primary {
       @apply bg-primary border-primary text-on-primary
         hover:bg-primary-hover hover:border-primary-hover;
@@ -64,6 +36,8 @@
           hover:bg-primary hover:text-on-primary;
       }
     }
+
+    /* Variant: Secondary */
 
     /* Variant: Transparent / Glass */
     &.btn--glass {
@@ -84,12 +58,7 @@
 
     & > .icon,
     & > svg {
-      @apply size-3.5 stroke-2 shrink-0;
-    }
-
-    &.badge--primary {
-      @apply bg-primary-container border-primary/10 text-on-primary-container
-        hover:bg-primary/10 hover:border-primary/10;
+      @apply size-3.5 stroke-[1.5] shrink-0;
     }
 
     &.badge--glass {
