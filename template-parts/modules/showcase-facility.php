@@ -18,7 +18,7 @@ $featured = $facilities[0];
 $secondary = array_slice($facilities, 1, 2);
 $has_side = !empty($secondary);
 ?>
-<section class="py-12 md:py-16 <?= esc_attr($wrapper_class); ?>">
+<section class="py-12 medium:py-16 expanded:py-20 <?= esc_attr($wrapper_class); ?>">
   <div class="container">
     <div class="flex flex-col gap-6">
       <?php Helpers::component('showcase-header', [
@@ -27,19 +27,19 @@ $has_side = !empty($secondary);
       ]); ?>
 
       <!-- Bento Grid Container -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <div class="grid grid-cols-1 medium:grid-cols-12 gap-4">
 
         <!-- Featured Card -->
         <a
           href="<?= esc_url($featured['permalink']); ?>"
-          class="group relative overflow-hidden rounded-2xl bg-surface-container min-h-72 md:min-h-96 flex flex-col justify-end p-4 xs:p-6 <?= $has_side ? 'md:col-span-8' : 'md:col-span-12'; ?>">
+          class="group relative overflow-hidden rounded-2xl bg-surface-container min-h-72 medium:min-h-96 flex flex-col justify-end p-6 medium:col-span-12 <?= $has_side ? 'expanded:col-span-8' : 'expanded:col-span-12'; ?>">
           <img
             src="<?= esc_url($featured['thumbnail_url']); ?>"
             alt="<?= esc_attr($featured['title']); ?>"
             loading="lazy"
             class="absolute inset-0 size-full object-cover transition-transform group-hover:scale-105">
 
-          <div class="absolute inset-0 bg-linear-to-t from-overlay/85 via-overlay/35 to-transparent"></div>
+          <div class="absolute inset-0 bg-linear-to-t from-overlay/80 via-overlay/40 to-transparent"></div>
 
           <div class="relative z-10 flex items-end justify-between gap-4">
             <div class="flex flex-col gap-2 max-w-lg">
@@ -49,13 +49,13 @@ $has_side = !empty($secondary);
                 </span>
               </span>
 
-              <div class="flex flex-col gap-1">
+              <div class="flex flex-col gap-2">
                 <h3 class="text-on-overlay">
                   <?= esc_html($featured['title']); ?>
                 </h3>
 
                 <?php if (!empty($featured['excerpt'])): ?>
-                  <p class="text-sm md:text-base text-on-overlay/80 line-clamp-2">
+                  <p class="text-sm/relaxed text-on-overlay/80 line-clamp-2">
                     <?= esc_html($featured['excerpt']); ?>
                   </p>
                 <?php endif; ?>
@@ -70,11 +70,11 @@ $has_side = !empty($secondary);
 
         <!-- Secondary Card -->
         <?php if ($has_side): ?>
-          <div class="md:col-span-4 grid gap-4 xs:grid-cols-2 md:grid-cols-1">
+          <div class="medium:col-span-12 expanded:col-span-4 grid gap-4 medium:grid-cols-2 expanded:grid-cols-1">
             <?php foreach ($secondary as $item): ?>
               <a
                 href="<?= esc_url($item['permalink']); ?>"
-                class="group relative overflow-hidden rounded-2xl bg-surface-container min-h-48 flex-1 flex flex-col justify-end p-4 ">
+                class="group relative overflow-hidden rounded-2xl bg-surface-container min-h-36 medium:min-h-48 flex-1 flex flex-col justify-end p-4 ">
                 <img
                   src="<?= esc_url($item['thumbnail_url']); ?>"
                   alt="<?= esc_attr($item['title']); ?>"
@@ -90,7 +90,7 @@ $has_side = !empty($secondary);
                     </h3>
 
                     <?php if (!empty($item['excerpt'])): ?>
-                      <p class="text-xs text-on-overlay/80 line-clamp-2">
+                      <p class="text-xs/relaxed text-on-overlay/80 line-clamp-2">
                         <?= esc_html($item['excerpt']); ?>
                       </p>
                     <?php endif; ?>
