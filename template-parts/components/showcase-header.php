@@ -9,7 +9,7 @@ $subtitle = $args['subtitle'] ?? '';
 
 ?>
 <div class="flex flex-col gap-3 text-center">
-  <h2 class="max-w-xl mx-auto">
+  <h2 class="max-w-sm medium:max-w-md expanded:max-w-xl mx-auto">
     <?= esc_html($title); ?>
   </h2>
 

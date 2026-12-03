@@ -7,7 +7,7 @@
 $archive_url = $args['archive_url'] ?? '';
 $archive_url_label = $args['archive_url_label'] ?? __('Lihat lebih banyak', 'karsa_start');
 
-$button_variant = $args['button_variant'] ?? 'btn--neutral';
+$button_variant = $args['button_variant'] ?? 'btn--secondary btn--tonal';
 
 if (!isset($archive_url))
   return;
