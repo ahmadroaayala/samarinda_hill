@@ -1,7 +1,7 @@
 @layer components {
   .btn {
     @apply inline-flex items-center justify-center gap-2
-      h-9 px-4 rounded-lg
+      h-9 px-4.5 rounded-lg
       border border-transparent
       text-sm font-normal leading-none
       select-none cursor-pointer transition-colors
@@ -10,7 +10,7 @@
 
     & > .icon,
     & > svg {
-      @apply size-4 stroke-[1.5] shrink-0;
+      @apply size-4 stroke-[1.75] shrink-0;
     }
 
     & > .label {
@@ -68,7 +68,7 @@
   }
 
   .badge {
-    @apply self-start inline-flex items-center gap-2
+    @apply self-start inline-flex items-center gap-1.5
       py-1 px-3 rounded-full
       border border-transparent
       text-xs leading-none shrink-0
@@ -81,6 +81,14 @@
     & > .icon,
     & > svg {
       @apply size-3.5 stroke-[1.5] shrink-0;
+    }
+
+    &.badge--primary {
+      @apply bg-primary-container hover:bg-primary-container/80 text-on-primary-container border-transparent;
+    }
+
+    &.badge--secondary {
+      @apply bg-secondary-container hover:bg-secondary-container/80 text-on-secondary-container border-transparent;
     }
 
     &.badge--glass {
