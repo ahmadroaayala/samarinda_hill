@@ -10,9 +10,9 @@ $wrapper_class = $args['wrapper_class'] ?? '';
 ?>
 
 <div
-  class="w-full col-span-full flex flex-col gap-2 items-center justify-center text-center px-6 py-12 md:py-16 rounded-2xl border border-outline-subtle shadow-sm bg-surface-container <?= esc_attr($wrapper_class) ?>">
+  class="w-full col-span-full flex flex-col gap-2 items-center justify-center text-center px-6 py-12 md:py-16 rounded-2xl border border-outline shadow-sm bg-surface-container <?= esc_attr($wrapper_class) ?>">
   <?php if (!empty($icon)): ?>
-    <div class="size-12 rounded-full bg-outline-subtle flex items-center justify-center text-on-surface-variant">
+    <div class="size-12 rounded-full flex items-center justify-center text-on-surface-variant">
       <i data-lucide="<?= esc_attr($icon) ?>" class="size-6 stroke-2"></i>
     </div>
   <?php endif; ?>

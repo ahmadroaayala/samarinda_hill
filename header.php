@@ -34,7 +34,7 @@ $nav_items = [
   <div id="page" class="min-h-screen flex flex-col">
 
     <!-- Header Template Here -->
-    <header class="sticky z-100 top-0 py-4 bg-surface border-b border-b-outline-subtle shadow-md">
+    <header class="sticky z-100 top-0 py-4 bg-surface border-b border-b-outline shadow-md">
       <div class="container flex items-center justify-between">
 
         <div>
@@ -65,7 +65,7 @@ $nav_items = [
           </button>
 
           <nav x-show="open" class="absolute top-full right-0 mt-2 w-3xs" x-transition>
-            <div class="p-4 bg-surface rounded-2xl border border-outline-subtle shadow-md">
+            <div class="p-4 bg-surface rounded-2xl border border-outline shadow-md">
               <div class="flex flex-col gap-4">
                 <?php foreach ($nav_items as $item): ?>
                   <a href="<?= esc_url($item['url']) ?>">

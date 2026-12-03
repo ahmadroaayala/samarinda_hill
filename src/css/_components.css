@@ -30,10 +30,10 @@
     /* Variant: Neutral (Low Emphasis) */
     &.btn--neutral {
       @apply bg-surface-container border-surface-container text-on-surface
-        hover:bg-outline-subtle hover:border-outline-subtle;
+        hover:bg-outline hover:border-outline;
 
       &.btn--outline {
-        @apply bg-transparent border-outline-subtle text-on-surface
+        @apply bg-transparent border-outline text-on-surface
           hover:bg-surface-container hover:border-surface-container;
       }
     }
