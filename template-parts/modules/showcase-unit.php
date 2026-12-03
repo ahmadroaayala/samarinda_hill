@@ -15,7 +15,7 @@ if (empty($units))
 
 ?>
 
-<section class="py-12 md:py-16 <?= esc_attr($wrapper_class); ?>">
+<section class="py-12 medium:py-16 expanded:py-20 <?= esc_attr($wrapper_class); ?>">
   <div class="container">
     <div class="flex flex-col gap-6">
 
@@ -25,7 +25,7 @@ if (empty($units))
       ]); ?>
 
       <div
-        class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none md:grid md:grid-cols-3">
+        class="flex gap-4 medium:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none expanded:grid expanded:grid-cols-3">
         <?php if (!empty($units)):
           foreach ($units as $unit): ?>
             <a href="<?= esc_url($unit['permalink']) ?>" class="block">
@@ -42,7 +42,7 @@ if (empty($units))
         [
           'archive_url' => $archive_url,
           'archive_url_label' => $archive_url_label,
-          'button_variant' => 'btn--tonal'
+          'button_variant' => 'btn--primary btn--tonal'
         ]
       ) ?>
 
