@@ -14,7 +14,7 @@
     }
 
     & > .label {
-      @apply shrink-0 font-medium;
+      @apply font-medium;
     }
 
     /* Icon-only button */
