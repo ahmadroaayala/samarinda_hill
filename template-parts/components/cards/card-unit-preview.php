@@ -15,7 +15,7 @@ if (empty($unit))
 ?>
 
 <article
-  class="group shrink-0 h-full w-72 expanded:w-auto flex flex-col rounded-2xl overflow-hidden bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors">
+  class="group shrink-0 h-full min-w-64  w-auto flex flex-col rounded-2xl overflow-hidden bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors">
 
   <div class="aspect-4/3 object-cover rounded-2xl overflow-hidden">
     <img class="size-full object-cover transition-transform group-hover:scale-105"

@@ -25,7 +25,7 @@ if (empty($units))
       ]); ?>
 
       <div
-        class="flex gap-4 medium:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none expanded:grid expanded:grid-cols-3">
+        class="flex gap-4 medium:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none medium:grid medium:grid-cols-2  expanded:grid-cols-3">
         <?php if (!empty($units)):
           foreach ($units as $unit): ?>
             <a href="<?= esc_url($unit['permalink']) ?>" class="block">
