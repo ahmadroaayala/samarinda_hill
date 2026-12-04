@@ -27,12 +27,12 @@ $has_side = !empty($secondary);
       ]); ?>
 
       <!-- Bento Grid Container -->
-      <div class="grid grid-cols-1 medium:grid-cols-12 gap-4">
+      <div class="grid grid-cols-1 medium:grid-cols-12 gap-4 medium:gap-6">
 
         <!-- Featured Card -->
         <a
           href="<?= esc_url($featured['permalink']); ?>"
-          class="group relative overflow-hidden rounded-2xl bg-surface-container min-h-72 medium:min-h-96 flex flex-col justify-end p-6 medium:col-span-12 <?= $has_side ? 'expanded:col-span-8' : 'expanded:col-span-12'; ?>">
+          class="group relative overflow-hidden rounded-2xl bg-surface-container min-h-72 medium:min-h-96 flex flex-col justify-end p-4 medium:p-6 medium:col-span-12 <?= $has_side ? 'expanded:col-span-8' : 'expanded:col-span-12'; ?>">
           <img
             src="<?= esc_url($featured['thumbnail_url']); ?>"
             alt="<?= esc_attr($featured['title']); ?>"
@@ -70,11 +70,12 @@ $has_side = !empty($secondary);
 
         <!-- Secondary Card -->
         <?php if ($has_side): ?>
-          <div class="medium:col-span-12 expanded:col-span-4 grid gap-4 medium:grid-cols-2 expanded:grid-cols-1">
+          <div
+            class="medium:col-span-12 expanded:col-span-4 grid gap-4 medium:gap-6 medium:grid-cols-2 expanded:grid-cols-1">
             <?php foreach ($secondary as $item): ?>
               <a
                 href="<?= esc_url($item['permalink']); ?>"
-                class="group relative overflow-hidden rounded-2xl bg-surface-container min-h-36 medium:min-h-48 flex-1 flex flex-col justify-end p-4 ">
+                class="group relative overflow-hidden rounded-2xl bg-surface-container min-h-36 medium:min-h-48 flex-1 flex flex-col justify-end p-4 medium:p-6">
                 <img
                   src="<?= esc_url($item['thumbnail_url']); ?>"
                   alt="<?= esc_attr($item['title']); ?>"
