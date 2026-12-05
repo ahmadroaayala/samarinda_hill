@@ -25,190 +25,206 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
     ]) ?>
 
     <div
-      class="p-4 medium:p-6 bg-surface-container-lowest border border-outline-variant/40 shadow-sm rounded-4xl flex flex-col expanded:flex-row">
+      class="p-4 medium:p-6 bg-surface-container-lowest border border-outline-variant/40 shadow-sm rounded-4xl flex flex-col expanded:flex-row gap-4 medium:gap-6">
 
       <!-- INPUT -->
       <div
-        class="w-full p-4 medium:p-6 border border-outline-variant flex flex-col gap-6 expanded:max-w-80 rounded-2xl">
+        class="w-full p-4 medium:p-6 border border-outline-variant flex flex-col gap-6 expanded:max-w-88 rounded-2xl">
         <h3 class="text-xl"><?= esc_html(__('Isi Rencana KPR', 'karsa_start')) ?></h3>
 
         <form @submit.prevent class="w-full flex flex-col gap-6">
-          <!-- PRICE -->
-          <div class="group flex flex-row items-center justify-between gap-2">
-            <label for="price" class="font-medium text-sm">
-              <?= esc_html__('Harga properti', 'karsa_start') ?>
-            </label>
 
-            <div
-              class="<?= esc_attr($input_wrapper_class) ?>">
-              <span
-                class="inline-flex py-1.5 px-3 font-medium text-sm text-on-surface-variant">
-                Rp
-              </span>
-              <input
-                id="price"
-                type="text"
-                inputmode="numeric"
-                class="<?= esc_attr($input_text_class) ?> text-right"
-                :value="formattedPrice"
-                @input="onPriceInput($event)">
+          <!-- PRICE AND DP -->
+          <div class="flex flex-col gap-4">
+
+            <span class="font-semibold uppercase tracking-wider text-2xs text-primary">
+              <?= esc_html__('Harga dan Uang Muka', 'karsa_start') ?>
+            </span>
+
+            <div class="flex flex-col gap-6">
+              <!-- PRICE -->
+              <div class="group input-group">
+                <label for="price" class="input-group__label">
+                  <?= esc_html__('Harga properti', 'karsa_start') ?>
+                </label>
+
+                <div class="input-wrapper max-w-48">
+                  <span class="input-wrapper__label">
+                    Rp
+                  </span>
+                  <input
+                    id="price"
+                    type="text"
+                    inputmode="numeric"
+                    class="input-text text-right"
+                    :value="formattedPrice"
+                    @input="onPriceInput($event)">
+                </div>
+              </div>
+
+              <!-- DP -->
+              <div class="flex flex-col gap-2">
+                <!-- INPUT NUMBER -->
+                <div class="group input-group">
+
+                  <label for="dp" class="input-group__label">
+                    <?= esc_html__('Uang muka / DP (%)', 'karsa_start') ?>
+                  </label>
+
+                  <div
+                    class="input-wrapper w-24">
+                    <input
+                      id="dp"
+                      type="number"
+                      x-model.number="dpPercent"
+                      class="input-number text-center">
+                    <span
+                      class="input-wrapper__label">
+                      %
+                    </span>
+                  </div>
+
+                </div>
+
+                <!-- SLIDER -->
+                <div class="flex flex-col gap-2">
+                  <input
+                    type="range"
+                    id="dpSlider"
+                    name="spSlider"
+                    min="5"
+                    max="90"
+                    step="5"
+                    class="input-slider"
+                    x-model.number="dpPercent">
+
+                  <div class="flex items-center justify-between font-medium text-xs text-on-surface-variant/60">
+                    <span>5%</span>
+                    <span x-text="formatRupiah(dpAmount)" class="font-medium text-sm text-on-surface tabular-nums">
+                    </span>
+                    <span>90%</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
           <div class="border-b border-b-outline-variant/60"></div>
 
-          <!-- DP -->
+          <!-- SCHEME AND PRIODE -->
           <div class="flex flex-col gap-4">
-            <!-- INPUT NUMBER -->
-            <div class="group flex flex-row items-center justify-between gap-2">
+            <span class="font-semibold uppercase tracking-wider text-2xs text-primary">
+              <?= esc_html__('Skema bunga dan Tenor Cicilan', 'karsa_start') ?>
+            </span>
 
-              <label for="dp" class="font-medium text-sm">
-                <?= esc_html__('Uang muka / DP (%)', 'karsa_start') ?>
-              </label>
-
-              <div
-                class="w-24 <?= esc_attr($input_wrapper_class) ?>">
-                <input
-                  id="dp"
-                  type="number"
-                  x-model.number="dpPercent"
-                  class="<?= esc_attr($input_number_class) ?> text-center">
-                <span
-                  class="inline-flex py-1.5 px-3 font-medium text-sm text-on-surface-variant">
-                  %
-                </span>
-              </div>
-
-            </div>
-
-            <!-- SLIDER -->
-            <div class="flex flex-col gap-4">
-              <input
-                type="range"
-                id="dpSlider"
-                name="spSlider"
-                min="5"
-                max="90"
-                step="5"
-                class="w-full accent-primary cursor-pointer"
-                x-model.number="dpPercent">
-
-              <div class="flex items-center justify-between">
-                <span class="font-medium text-xs text-on-surface-variant/60">5%</span>
-                <span x-text="formatRupiah(dpAmount)" class="font-medium text-sm text-primary tabular-nums">
-                </span>
-                <span class="font-medium text-xs text-on-surface-variant/60">90%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="border-b border-b-outline-variant/60"></div>
-
-          <!-- INSTALLMENT PERIOD -->
-          <div class="flex flex-col gap-4">
-            <div class="group flex flex-row items-center justify-between gap-4">
-              <label for="period" class="font-medium text-sm">
-                <?= esc_html__('Jangka waktu KPR', 'karsa_start') ?>
-              </label>
-
-              <div
-                class="w-32 <?= esc_attr($input_wrapper_class) ?>">
-                <input
-                  id="period"
-                  type="number"
-                  min="5"
-                  max="30"
-                  x-model.number="tenor"
-                  class="<?= esc_attr($input_number_class) ?> text-center">
-                <span
-                  class="inline-flex py-1.5 px-3 font-medium text-sm text-on-surface-variant select-none">
-                  <?= esc_html__('Tahun', 'karsa_start') ?>
-                </span>
-              </div>
-
-            </div>
-
-            <!-- QUICK PRESETS -->
-            <div class="flex flex-wrap gap-3">
-              <template x-for="year in [10, 15, 20, 25]" :key="year">
-                <button
-                  type="button"
-                  @click="tenor = year"
-                  x-text=" year + ' Tahun'"
-                  :aria-pressed="(tenor === year).toString()"
-                  :class="tenor === year 
-                  ? 'bg-primary text-on-primary border-primary' 
-                  : 'bg-surface-container text-on-surface-variant border-outline-variant/60 hover:text-on-surface hover:border-outline'"
-                  class="py-1 px-2 rounded-lg border font-medium text-xs tabular-nums transition-colors cursor-pointer ">
-                </button>
-              </template>
-            </div>
-          </div>
-
-          <div class="border-b border-b-outline-variant/60"></div>
-
-          <!-- INTEREST TERM -->
-          <div class="flex flex-col gap-4">
-            <div class="group flex flex-col gap-2">
-
-              <div class="flex gap-2 flex-col">
-                <span for="term" class="font-medium text-sm">
+            <div class="flex flex-col gap-6">
+              <!-- SCHEME -->
+              <div class="input-group flex-wrap">
+                <span for="term" class="input-group__label">
                   <?= esc_html__('Skema bunga KPR', 'karsa_start') ?>
                 </span>
 
-                <div
-                  class="flex gap-2">
+                <div class="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    @click="isFixed = true"
+                    @click="scheme = 'fixed'"
                     :aria-pressed="isFixed.toString()"
-                    :class="isFixed ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container text-on-surface-variant border-outline-variant/60 hover:text-on-surface hover:border-outline'"
-                    class="py-1 px-2 rounded-lg border font-medium text-xs tabular-nums transition-colors cursor-pointer">
+                    :class="scheme === 'fixed' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
+                    class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
                     <?= esc_html__('Fix', 'karsa_start') ?>
                   </button>
 
                   <button
                     type="button"
-                    @click="isFixed = false"
+                    @click="scheme = 'fixFloating'"
                     :aria-pressed="(!isFixed).toString()"
-                    :class="!isFixed ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container text-on-surface-variant border-outline-variant/60 hover:text-on-surface hover:border-outline'"
-                    class="py-1 px-2 rounded-lg border font-medium text-xs tabular-nums transition-colors cursor-pointer">
+                    :class="scheme === 'fixFloating' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
+                    class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
+                    <?= esc_html__('Fix dengan floating', 'karsa_start') ?>
+                  </button>
+
+                  <button
+                    type="button"
+                    @click="scheme = 'tiered'"
+                    :aria-pressed="(!isFixed).toString()"
+                    :class="scheme === 'tiered' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
+                    class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
                     <?= esc_html__('Berjenjang', 'karsa_start') ?>
                   </button>
                 </div>
               </div>
 
-              <div x-show="isFixed" class="flex items-center justify-between">
-                <label for="fixedRate" class="font-medium text-sm">
-                  <?= esc_html__('Suku bunga / tahun', 'karsa_start') ?>
-                </label>
+              <div>
+                <!-- IS FIXED -->
+                <div x-show="scheme === 'fixed'" class="flex flex-col gap-2">
+                  <div class="group input-group">
+                    <label for="fixedRate" class="input-group__label">
+                      <?= esc_html__('Bunga fix / tahun', 'karsa_start') ?>
+                    </label>
 
-                <div
-                  class="w-24 <?= esc_attr($input_wrapper_class) ?>">
-                  <input
-                    id="fixedRate"
-                    type="number"
-                    min="0"
-                    max="30"
-                    step="0.1"
-                    x-model.number="fixedRate"
-                    class="<?= esc_attr($input_number_class) ?> text-center">
-                  <span class="inline-flex py-1.5 px-3 font-medium text-sm select-none">
-                    %
-                  </span>
+                    <div class="input-wrapper w-24">
+                      <input
+                        id="fixedRate"
+                        type="number"
+                        min="0"
+                        max="30"
+                        step="0.1"
+                        x-model.number="fixed.rate"
+                        class="input-number text-center">
+                      <span class="input-wrapper__label">
+                        %
+                      </span>
+                    </div>
+                  </div>
                 </div>
+                <!-- IS FIX WITH FLOATING  -->
+                <!-- IS TIERED -->
               </div>
 
-              <div x-show="!isFixed"></div>
+              <!-- PERIOD -->
+              <div class="flex flex-col gap-2">
+                <!-- INPUT -->
+                <div class="group input-group">
+
+                  <label for="period" class="input-group__label">
+                    <?= esc_html__('Tenor KPR', 'karsa_start') ?>
+                  </label>
+
+                  <div
+                    class="input-wrapper w-32">
+                    <input
+                      id="period"
+                      type="number"
+                      x-model.number="period"
+                      class="input-number text-center">
+                    <span
+                      class="input-wrapper__label">
+                      Tahun
+                    </span>
+                  </div>
+
+                </div>
+                <!-- SLIDER -->
+                <div class="flex flex-col gap-2">
+                  <input
+                    type="range"
+                    id="periodSlider"
+                    name="periodSlider"
+                    min="5"
+                    max="30"
+                    step="5"
+                    class="input-slider"
+                    x-model.number="period">
+                </div>
+              </div>
             </div>
-
-
-
-
-
           </div>
 
+          <div class="border-b border-b-outline-variant/60"></div>
 
+          <button class="btn btn--primary">
+            <span class="label">Hitung Cicilan</span>
+          </button>
 
         </form>
       </div>
@@ -216,7 +232,6 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
       <!-- OUTPUT -->
       <div class="flex-1 p-4 medium:p-6 rounded-2xl">
         <h3 class="text-xl text-on-surface text-center">
-
           <?= esc_html(__('Hasil Angsuran/Bulan', 'karsa_start')) ?>
         </h3>
       </div>
@@ -231,14 +246,24 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
     return {
       price: 100_000_000,
       dpPercent: 10,
-      tenor: 15,
+      period: 15,
       isFixed: true,
-      fixedRate: 6.5,
-      stepCount: 2,
-      steps: [
-        { rate: 4.5, years: 3 },
-        { rate: 10.5, years: 12 },
-      ],
+      scheme: 'fixed',
+      fixed: {
+        rate: 10
+      },
+      fixFloating: {
+        rate: 5,
+        years: 5,
+        floatingRate: 12
+      },
+      tiered: {
+        steps: [
+          { rate: 3.5, years: 5 },
+          { rate: 8, years: 5 },
+          { rate: 12, years: 5 }
+        ]
+      },
 
       // PRICE
       get formattedPrice() {
