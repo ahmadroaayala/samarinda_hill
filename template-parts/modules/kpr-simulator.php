@@ -8,10 +8,6 @@ use KarsaStart\Core\Helpers;
 
 $wrapper_class = $args['wrapper_class'] ?? 'bg-surface';
 $units = $args['items'] ?? [];
-
-$input_wrapper_class = 'bg-surface-container flex items-center border border-outline-variant/60 rounded-lg overflow-hidden group-hover:border-outline focus-within:border-primary';
-$input_text_class = 'bg-surface-container-lowest py-1.5 px-3 w-full outline-none font-medium text-sm tabular-nums';
-$input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none bg-surface-container-lowest py-1.5 px-3 w-full outline-none font-medium text-sm tabular-nums';
 ?>
 
 <section
@@ -30,7 +26,7 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
       <!-- INPUT -->
       <div
         class="w-full p-4 medium:p-6 border border-outline-variant flex flex-col gap-6 expanded:max-w-88 rounded-2xl">
-        <h3 class="text-xl"><?= esc_html(__('Isi Rencana KPR', 'karsa_start')) ?></h3>
+        <h3 class="text-xl text-center"><?= esc_html(__('Isi Rencana KPR', 'karsa_start')) ?></h3>
 
         <form @submit.prevent class="w-full flex flex-col gap-6">
 
@@ -71,15 +67,13 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
                     <?= esc_html__('Uang muka / DP (%)', 'karsa_start') ?>
                   </label>
 
-                  <div
-                    class="input-wrapper w-24">
+                  <div class="input-wrapper w-24">
                     <input
                       id="dp"
                       type="number"
                       x-model.number="dpPercent"
                       class="input-number text-center">
-                    <span
-                      class="input-wrapper__label">
+                    <span class="input-wrapper__label">
                       %
                     </span>
                   </div>
@@ -120,7 +114,7 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
             <div class="flex flex-col gap-6">
               <!-- SCHEME -->
               <div class="input-group flex-wrap">
-                <span for="term" class="input-group__label">
+                <span class="input-group__label">
                   <?= esc_html__('Skema bunga KPR', 'karsa_start') ?>
                 </span>
 
@@ -128,7 +122,7 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
                   <button
                     type="button"
                     @click="scheme = 'fixed'"
-                    :aria-pressed="isFixed.toString()"
+                    :aria-pressed="(scheme === 'fixed').toString()"
                     :class="scheme === 'fixed' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
                     class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
                     <?= esc_html__('Fix', 'karsa_start') ?>
@@ -137,7 +131,7 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
                   <button
                     type="button"
                     @click="scheme = 'fixFloating'"
-                    :aria-pressed="(!isFixed).toString()"
+                    :aria-pressed="(scheme === 'fixFloating').toString()"
                     :class="scheme === 'fixFloating' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
                     class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
                     <?= esc_html__('Fix dengan floating', 'karsa_start') ?>
@@ -146,7 +140,7 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
                   <button
                     type="button"
                     @click="scheme = 'tiered'"
-                    :aria-pressed="(!isFixed).toString()"
+                    :aria-pressed="(scheme === 'tiered').toString()"
                     :class="scheme === 'tiered' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
                     class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
                     <?= esc_html__('Berjenjang', 'karsa_start') ?>
@@ -177,7 +171,7 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
                     </div>
                   </div>
                 </div>
-                <!-- IS FIX WITH FLOATING  -->
+                <!-- IS FIX WITH FLOATING -->
                 <!-- IS TIERED -->
               </div>
 
@@ -190,15 +184,13 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
                     <?= esc_html__('Tenor KPR', 'karsa_start') ?>
                   </label>
 
-                  <div
-                    class="input-wrapper w-32">
+                  <div class="input-wrapper w-32">
                     <input
                       id="period"
                       type="number"
                       x-model.number="period"
                       class="input-number text-center">
-                    <span
-                      class="input-wrapper__label">
+                    <span class="input-wrapper__label">
                       Tahun
                     </span>
                   </div>
@@ -220,21 +212,99 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
             </div>
           </div>
 
-          <div class="border-b border-b-outline-variant/60"></div>
-
-          <button class="btn btn--primary">
-            <span class="label">Hitung Cicilan</span>
-          </button>
-
         </form>
       </div>
+      <!-- END INPUT -->
 
       <!-- OUTPUT -->
-      <div class="flex-1 p-4 medium:p-6 rounded-2xl">
-        <h3 class="text-xl text-on-surface text-center">
-          <?= esc_html(__('Hasil Angsuran/Bulan', 'karsa_start')) ?>
+
+      <div class="w-full pt-4 medium:pt-6 flex flex-col gap-6">
+        <h3 class="text-xl text-center">
+          <?= esc_html(__('Hasil Simulasi', 'karsa_start')) ?>
         </h3>
+
+        <!-- Installment -->
+        <div class="bg-primary-container p-4 medium:p-6 flex flex-col gap-3 rounded-2xl">
+          <h4 class="text-base">
+            <?= esc_html__('Simulasi cicilan', 'karsa_start') ?>
+          </h4>
+        </div>
+
+        <!-- Review -->
+        <div
+          class="bg-surface-container-low border border-outline-variant/60 p-4 medium:p-6 flex flex-col gap-3 rounded-2xl">
+          <h4 class="text-base">
+            <?= esc_html__('Ringkasan pembiayaan', 'karsa_start') ?>
+          </h4>
+
+          <ul class="flex flex-col gap-1 text-sm">
+            <!-- Price -->
+            <li class="flex items-center justify-between gap-2">
+              <span class="text-on-surface-variant truncate">
+                <?= esc_html__('Harga properti', 'karsa_start') ?>
+              </span>
+              <span class="font-medium text-on-surface tabular-nums" x-text="formatRupiah(price)">
+              </span>
+            </li>
+            <!-- DP -->
+            <li class="flex items-center justify-between gap-2">
+              <span class="text-on-surface-variant truncate">
+                <?= esc_html__('Uang muka / DP', 'karsa_start') ?>
+                <span class="text-xs" x-text="'(' + dpPercent + '%)'"></span>
+              </span>
+
+              <span class="shrink-0 font-medium text-on-surface tabular-nums"
+                x-text="'- ' + formatRupiah(dpAmount)"></span>
+            </li>
+            <!-- Principal -->
+            <li class="flex items-center justify-between gap-2">
+              <span class="text-on-surface-variant truncate">
+                <?= esc_html__('Pokok Pinjaman', 'karsa_start') ?>
+              </span>
+
+              <span class="shrink-0 font-medium text-on-surface tabular-nums"
+                x-text="formatRupiah(principalAmount)"></span>
+            </li>
+            <!-- Period -->
+            <li class="flex items-center justify-between gap-2">
+              <span class="text-on-surface-variant truncate">
+                <?= esc_html(__('Jangka waktu cicilan', 'karsa_start')) ?>
+              </span>
+              <span
+                class="shrink-0 font-medium text-on-surface text-right tabular-nums"
+                x-text="`${period} tahun (${period * 12} bulan)`">
+              </span>
+            </li>
+            <!-- Scheme -->
+            <li class="flex items-center justify-between gap-2">
+              <span
+                class="text-on-surface-variant truncate">
+                <?= esc_html(__('Skema suku bunga', 'karsa_start')) ?>
+              </span>
+              <span class="shrink-0 font-medium text-on-surface tabular-nums" x-text="schemeLabel"></span>
+            </li>
+          </ul>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/60 text-sm"">
+            <span class=" font-medium text-on-surface">
+            <?= esc_html(__('Total pinjaman', 'karsa_start')) ?>
+            </span>
+            <span class="shrink-0 font-semibold text-primary tabular-nums" x-text="formatRupiah(totalLoan)"></span>
+          </div>
+
+        </div>
+
+        <!-- First payment estimation -->
+        <div
+          class="bg-surface-container-low border border-outline-variant/60 p-4 medium:p-6 flex flex-col gap-3 rounded-2xl">
+          <h4 class="text-base">
+            <?= esc_html__('Estimasi pembayaran cicilan pertama', 'karsa_start') ?>
+          </h4>
+        </div>
+
       </div>
+
+      <!-- END OUTPUT -->
 
     </div>
 
@@ -276,10 +346,38 @@ $input_number_class = '[appearance:textfield] [&::-webkit-outer-spin-button]:app
         event.target.value = this.formattedPrice;
       },
 
+      get schemeLabel() {
+        if (this.scheme === 'fixed') {
+          return `Fix ${this.fixed.rate}% / tahun`;
+        }
+
+        if (this.scheme === 'fixFloating') {
+          const fixYears = Math.min(Math.max(1, Number(this.fixFloating.years) || 1), this.period);
+          return `Fix ${this.fixFloating.rate}% (${fixYears} tahun) + Floating ${this.fixFloating.floatingRate}%`;
+        }
+
+        if (this.scheme === 'tiered') {
+          return `Berjenjang (${this.tiered.steps.length} tahap)`;
+        }
+
+        return '-';
+      },
+
       // DP
       get dpAmount() {
         return Math.round(this.price * (Math.min(100, Math.max(0, this.dpPercent)) / 100));
       },
+
+      // Installment
+      get principalAmount() {
+        return this.price - this.dpAmount;
+      },
+
+      // Total Loan
+      get totalLoan() {
+        return this.principalAmount + (this.principalAmount * (this.fixed.rate / 100));
+      },
+
 
       // Format
       formatRupiah(val) {
