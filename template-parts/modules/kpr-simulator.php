@@ -21,23 +21,23 @@ $units = $args['items'] ?? [];
     ]) ?>
 
     <div
-      class="p-4 medium:p-6 bg-surface-container-lowest border border-outline-variant/40 shadow-sm rounded-4xl flex flex-col expanded:flex-row gap-4 medium:gap-6">
+      class=" p-4 medium:p-6 bg-surface-container-lowest border border-outline-variant/40 shadow-sm rounded-4xl flex flex-col expanded:flex-row gap-4 medium:gap-6">
 
       <!-- INPUT -->
       <div
-        class="w-full p-4 medium:p-6 border border-outline-variant flex flex-col gap-6 expanded:max-w-88 rounded-2xl">
+        class="expanded:sticky expanded:top-20 self-start w-full p-4 medium:p-6 border border-outline-variant flex flex-col gap-6 expanded:max-w-88 rounded-2xl">
         <h3 class="text-xl text-center"><?= esc_html(__('Isi Rencana KPR', 'karsa_start')) ?></h3>
 
         <form @submit.prevent class="w-full flex flex-col gap-6">
 
           <!-- PRICE AND DP -->
-          <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
 
             <span class="font-semibold uppercase tracking-wider text-2xs text-primary">
               <?= esc_html__('Harga dan Uang Muka', 'karsa_start') ?>
             </span>
 
-            <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-4">
               <!-- PRICE -->
               <div class="group input-group">
                 <label for="price" class="input-group__label">
@@ -106,12 +106,12 @@ $units = $args['items'] ?? [];
           <div class="border-b border-b-outline-variant/60"></div>
 
           <!-- SCHEME AND PRIODE -->
-          <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
             <span class="font-semibold uppercase tracking-wider text-2xs text-primary">
               <?= esc_html__('Skema bunga dan Tenor Cicilan', 'karsa_start') ?>
             </span>
 
-            <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-4">
               <!-- SCHEME -->
               <div class="input-group flex-wrap">
                 <span class="input-group__label">
@@ -223,16 +223,9 @@ $units = $args['items'] ?? [];
           <?= esc_html(__('Hasil Simulasi', 'karsa_start')) ?>
         </h3>
 
-        <!-- Installment -->
-        <div class="bg-primary-container p-4 medium:p-6 flex flex-col gap-3 rounded-2xl">
-          <h4 class="text-base">
-            <?= esc_html__('Simulasi cicilan', 'karsa_start') ?>
-          </h4>
-        </div>
-
         <!-- Review -->
         <div
-          class="bg-surface-container-low border border-outline-variant/60 p-4 medium:p-6 flex flex-col gap-3 rounded-2xl">
+          class="border border-outline-variant p-4 medium:p-6 flex flex-col gap-3 rounded-2xl">
           <h4 class="text-base">
             <?= esc_html__('Ringkasan pembiayaan', 'karsa_start') ?>
           </h4>
@@ -285,21 +278,109 @@ $units = $args['items'] ?? [];
             </li>
           </ul>
 
-          <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/60 text-sm"">
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/60 text-sm">
             <span class=" font-medium text-on-surface">
-            <?= esc_html(__('Total pinjaman', 'karsa_start')) ?>
+              <?= esc_html(__('Total pinjaman', 'karsa_start')); ?>
             </span>
-            <span class="shrink-0 font-semibold text-primary tabular-nums" x-text="formatRupiah(totalLoan)"></span>
+            <span
+              class="shrink-0 font-semibold text-primary tabular-nums"
+              x-text="formatRupiah(totalLoan)"></span>
           </div>
 
         </div>
 
+        <!-- Installment -->
+        <div class="bg-primary-container p-4 medium:p-6 flex flex-col gap-3 rounded-2xl">
+          <h4 class="text-base text-on-primary-container">
+            <?= esc_html__('Simulasi cicilan', 'karsa_start') ?>
+          </h4>
+
+
+          <ul x-show="scheme === 'fixed'">
+            <li class="flex gap-3 items-center">
+              <span aria-hidden="true" class="size-1.5 rounded-full bg-on-primary-container shrink-0"></span>
+              <div class="flex-1 flex gap-2 items-center justify-between">
+                <div class="flex flex-col ">
+                  <p class="text-xs text-on-primary-container/60">
+                    <?= esc_html(__('Tahun 1 s/d tahun ke ', 'karsa_start')) ?>
+                    <span x-text="period"></span>
+                  </p>
+                  <p class="font-medium text-sm text-on-primary-container/80">
+                    <?= esc_html(__('Bunga', 'karsa_start')) ?>
+                    <span x-text="fixed.rate + '%'"></span>
+                  </p>
+                </div>
+                <span
+                  x-text="formatRupiah(totalLoan/(period * 12))"
+                  class="font-semibold text-sm text-on-primary-container tabular-nums"></span>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Fix with floating -->
+          <div x-show="scheme === 'fixFloating'">
+            fix floation
+          </div>
+
+          <!-- Tiered -->
+          <div x-show="scheme === 'tiered'">
+            tiered
+          </div>
+        </div>
+
         <!-- First payment estimation -->
         <div
-          class="bg-surface-container-low border border-outline-variant/60 p-4 medium:p-6 flex flex-col gap-3 rounded-2xl">
+          class="border border-outline-variant p-4 medium:p-6 flex flex-col gap-3 rounded-2xl">
           <h4 class="text-base">
             <?= esc_html__('Estimasi pembayaran cicilan pertama', 'karsa_start') ?>
           </h4>
+
+          <ul class="flex flex-col gap-2">
+            <li class="flex gap-3 items-center">
+              <span aria-hidden="true" class="size-1 rounded-full bg-on-surface shrink-0"></span>
+              <div class="flex-1 flex gap-2 items-center justify-between">
+                <p class="text-sm text-on-surface-variant">
+                  <?= esc_html(__('Uang muka', 'karsa_start')) ?>
+                </p>
+                <span
+                  x-text="formatRupiah(dpAmount)"
+                  class="font-medium text-sm text-on-surface tabular-nums"></span>
+              </div>
+            </li>
+
+            <li class="flex gap-3 items-center">
+              <span aria-hidden="true" class="size-1 rounded-full bg-on-surface shrink-0"></span>
+              <div class="flex-1 flex gap-2 items-center justify-between">
+                <p class="text-sm text-on-surface-variant">
+                  <?= esc_html(__('Cicilan pertama', 'karsa_start')) ?>
+                </p>
+                <span
+                  x-text="formatRupiah(totalLoan/(period * 12))"
+                  class="font-medium text-sm text-on-surface tabular-nums"></span>
+              </div>
+            </li>
+
+            <li class="flex gap-3 items-center">
+              <span aria-hidden="true" class="size-1 rounded-full bg-on-surface shrink-0"></span>
+              <div class="flex-1 flex gap-2 items-center justify-between">
+                <p class="text-sm text-on-surface-variant">
+                  <?= esc_html(__('Estimasi biaya lainnya', 'karsa_start')) ?>
+                </p>
+                <span
+                  x-text="formatRupiah(totalLoan*(fixed.rate/100))"
+                  class="font-medium text-sm text-on-surface tabular-nums"></span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/60 text-sm">
+            <span class="font-medium text-on-surface">
+              <?= esc_html(__('Estimasi pembayaran pertama', 'karsa_start')); ?>
+            </span>
+            <span
+              class="shrink-0 font-semibold text-primary tabular-nums"
+              x-text="formatRupiah(dpAmount+(totalLoan/(period * 12))+(totalLoan*(fixed.rate/100)))"></span>
+          </div>
         </div>
 
       </div>
