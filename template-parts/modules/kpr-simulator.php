@@ -22,13 +22,12 @@ $units = $args['items'] ?? [];
 
     <!-- INPUT-OUTPUT CONTAINER -->
     <div
-      class=" p-4 medium:p-6 bg-surface-container-lowest border border-outline-variant/40 shadow-sm rounded-4xl flex flex-col expanded:flex-row gap-4 medium:gap-6">
+      class="p-4 medium:p-6 bg-surface-container-lowest border border-outline-variant/40 shadow-sm rounded-4xl grid expanded:grid-cols-[auto_1fr] gap-4 medium:gap-6">
 
       <!-- INPUT -->
       <div
-        class="expanded:sticky expanded:top-20 self-start w-full p-4 medium:p-6 border border-outline-variant flex flex-col gap-6 expanded:max-w-88 rounded-2xl">
+        class="min-w-0 expanded:sticky expanded:top-20 self-start p-4 medium:p-6 border border-outline-variant flex flex-col gap-6 rounded-2xl">
         <h3 class="text-xl text-center"><?= esc_html(__('Isi Rencana KPR', 'karsa_start')) ?></h3>
-
         <form @submit.prevent class="w-full flex flex-col gap-6">
 
           <!-- PRICE AND DP -->
@@ -54,7 +53,7 @@ $units = $args['items'] ?? [];
                     type="text"
                     inputmode="numeric"
                     class="input-text text-right"
-                    :value="formattedPrice"
+                    :value="formatRupiah(price)"
                     @input="onPriceInput($event)">
                 </div>
               </div>
@@ -96,70 +95,73 @@ $units = $args['items'] ?? [];
             <span class="font-semibold uppercase tracking-wider text-2xs text-primary">
               <?= esc_html__('Skema bunga dan Tenor Cicilan', 'karsa_start') ?>
             </span>
+            <!-- SCHEME -->
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                @click="scheme = 'fixed'"
+                :aria-pressed="(scheme === 'fixed').toString()"
+                :class="scheme === 'fixed' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
+                class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
+                <?= esc_html__('Fix', 'karsa_start') ?>
+              </button>
+
+              <button
+                type="button"
+                @click="scheme = 'tiered'"
+                :aria-pressed="(scheme === 'tiered').toString()"
+                :class="scheme === 'tiered' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
+                class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
+                <?= esc_html__('Berjenjang', 'karsa_start') ?>
+              </button>
+            </div>
 
             <div class="flex flex-col gap-4">
-              <!-- SCHEME -->
-              <div class="input-group flex-wrap">
-                <span class="input-group__label">
-                  <?= esc_html__('Skema bunga KPR', 'karsa_start') ?>
-                </span>
 
-                <div class="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    @click="scheme = 'fixed'"
-                    :aria-pressed="(scheme === 'fixed').toString()"
-                    :class="scheme === 'fixed' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
-                    class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
-                    <?= esc_html__('Fix', 'karsa_start') ?>
-                  </button>
+              <!-- IS FIXED -->
+              <div x-show="scheme === 'fixed'" class="flex flex-col gap-4">
+                <div class="group input-group">
+                  <label for="fixedRate" class="input-group__label">
+                    <?= esc_html__('Bunga fix', 'karsa_start') ?>
+                  </label>
 
-                  <button
-                    type="button"
-                    @click="scheme = 'fixFloating'"
-                    :aria-pressed="(scheme === 'fixFloating').toString()"
-                    :class="scheme === 'fixFloating' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
-                    class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
-                    <?= esc_html__('Fix dengan floating', 'karsa_start') ?>
-                  </button>
-
-                  <button
-                    type="button"
-                    @click="scheme = 'tiered'"
-                    :aria-pressed="(scheme === 'tiered').toString()"
-                    :class="scheme === 'tiered' ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface border-outline-variant/60 hover:text-on-surface hover:border-outline'"
-                    class="py-1 px-2 rounded-lg border text-xs tabular-nums transition-colors cursor-pointer">
-                    <?= esc_html__('Berjenjang', 'karsa_start') ?>
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <!-- IS FIXED -->
-                <div x-show="scheme === 'fixed'" class="flex flex-col gap-2">
-                  <div class="group input-group">
-                    <label for="fixedRate" class="input-group__label">
-                      <?= esc_html__('Bunga fix / tahun', 'karsa_start') ?>
-                    </label>
-
-                    <div class="input-wrapper w-24">
-                      <input
-                        id="fixedRate"
-                        type="number"
-                        min="0"
-                        max="30"
-                        step="0.1"
-                        x-model.number="fixed.rate"
-                        class="input-number text-center">
-                      <span class="input-wrapper__label">
-                        %
-                      </span>
-                    </div>
+                  <div class="input-wrapper w-24">
+                    <input
+                      id="fixedRate" type="number" min="0" max="30" step="0.1"
+                      x-model.number="fixed.rate"
+                      class="input-number text-center">
+                    <span class="input-wrapper__label">%</span>
                   </div>
                 </div>
-                <!-- IS FIX WITH FLOATING -->
-                <!-- IS TIERED -->
+
+                <div class="group input-group">
+                  <label for="fixedRatePeriod" class="input-group__label">
+                    <?= esc_html__('Masa bunga fix', 'karsa_start') ?>
+                  </label>
+                  <div class="input-wrapper w-32">
+                    <input id="fixedRatePeriod" type="number" x-model.number="fixed.years"
+                      class="input-number text-center">
+                    <span class="input-wrapper__label">Tahun</span>
+                  </div>
+                </div>
+
+                <div class="group input-group">
+                  <label for="floatingRate" class="input-group__label">
+                    <?= esc_html__('Bunga floating', 'karsa_start') ?>
+                  </label>
+
+                  <div class="input-wrapper w-24">
+                    <input
+                      id="floatingRate" type="number" min="0" max="30" step="0.1"
+                      x-model.number="fixed.floatingRate"
+                      class="input-number text-center">
+                    <span class="input-wrapper__label">%</span>
+                  </div>
+                </div>
               </div>
+
+              <!-- IS TIERED -->
+
 
               <!-- PERIOD -->
               <div class="flex flex-col gap-2">
@@ -171,14 +173,8 @@ $units = $args['items'] ?? [];
                   </label>
 
                   <div class="input-wrapper w-32">
-                    <input
-                      id="period"
-                      type="number"
-                      x-model.number="period"
-                      class="input-number text-center">
-                    <span class="input-wrapper__label">
-                      Tahun
-                    </span>
+                    <input id="period" type="number" x-model.number="period" class="input-number text-center">
+                    <span class="input-wrapper__label">Tahun</span>
                   </div>
 
                 </div>
@@ -190,12 +186,21 @@ $units = $args['items'] ?? [];
                     name="periodSlider"
                     min="5"
                     max="30"
-                    step="5"
+                    step="1"
                     class="input-slider"
                     x-model.number="period">
                 </div>
+                <div class="flex items-center justify-between font-medium text-xs text-on-surface-variant/60">
+                  <span>5 Tahun</span>
+                  <span x-text="period + ' tahun'"
+                    class="font-medium text-sm text-on-surface tabular-nums"></span>
+                  <span>30 Tahun</span>
+                </div>
               </div>
+
+
             </div>
+
           </div>
 
         </form>
@@ -203,7 +208,7 @@ $units = $args['items'] ?? [];
       <!-- END INPUT -->
 
       <!-- OUTPUT -->
-      <div class="w-full pt-4 medium:pt-6 flex flex-col gap-6">
+      <div class="min-w-0 pt-4 medium:pt-6 flex flex-col gap-6">
         <h3 class="text-xl text-center">
           <?= esc_html(__('Hasil Simulasi', 'karsa_start')) ?>
         </h3>
@@ -231,7 +236,7 @@ $units = $args['items'] ?? [];
 
             <!-- Principal -->
             <li class="list">
-              <span class="label"><?= esc_html__('Pokok Pinjaman', 'karsa_start') ?></span>
+              <span class="label"><?= esc_html__('Pokok pinjaman', 'karsa_start') ?></span>
               <span class="value" x-text="formatRupiah(principalAmount)"></span>
             </li>
 
@@ -244,14 +249,31 @@ $units = $args['items'] ?? [];
             <!-- Scheme -->
             <li class="list">
               <span class="label"><?= esc_html(__('Skema suku bunga', 'karsa_start')) ?></span>
-              <span class="value" x-text="schemeLabel"></span>
+              <span
+                x-show="scheme==='fixed'"
+                class="value"
+                x-text="formatPercent(fixedScheme.rate)+' / tahun'"></span>
+
+              <span
+                x-show="scheme==='fixFloating'"
+                class="value"
+                x-text="
+                `Fix ${formatPercent(fixFloatingScheme.fixPeriod.rate)} (${fixFloatingScheme.fixPeriod.years} tahun) + floating ${formatPercent(fixFloatingScheme.floatingPeriod.rate)}`
+                "></span>
             </li>
           </ul>
 
-          <div class="result">
+          <div x-show="scheme==='fixed'" class="result">
             <span class=" label"><?= esc_html(__('Total pinjaman', 'karsa_start')); ?></span>
-            <span class="value" x-text="formatRupiah(totalLoan)"></span>
+            <span class="value" x-text="formatRupiah(fixedScheme.totalPayment)"></span>
           </div>
+
+          <div x-show="scheme==='fixFloating'" class="result">
+            <span class=" label"><?= esc_html(__('Total pinjaman', 'karsa_start')); ?>
+            </span>
+            <span class="value" x-text="formatRupiah(fixFloatingScheme.totalPayment)"></span>
+          </div>
+
         </div>
 
         <!-- Installment -->
@@ -274,10 +296,6 @@ $units = $args['items'] ?? [];
             </li>
           </ul>
 
-          <!-- Fix with floating -->
-          <div x-show="scheme === 'fixFloating'">
-            fix floation
-          </div>
 
           <!-- Tiered -->
           <div x-show="scheme === 'tiered'">
@@ -338,12 +356,9 @@ $units = $args['items'] ?? [];
       price: 100_000_000,
       dpPercent: 10,
       period: 15,
-      isFixed: true,
       scheme: 'fixed',
+
       fixed: {
-        rate: 10
-      },
-      fixFloating: {
         rate: 5,
         years: 5,
         floatingRate: 12
@@ -354,6 +369,101 @@ $units = $args['items'] ?? [];
           { rate: 8, years: 5 },
           { rate: 12, years: 5 }
         ]
+      },
+
+      get dpAmount() {
+        return Math.round(this.price * (Math.min(100, Math.max(0, this.dpPercent)) / 100));
+      },
+      get principalAmount() { return this.price - this.dpAmount; },
+
+      get fixedScheme() {
+        const rate = Number(this.fixed.rate) || 0;
+        const totalMonths = this.period * 12;
+        const monthlyPayment = this.calculateAnnuity(
+          this.principalAmount,
+          rate,
+          totalMonths
+        );
+
+        return {
+          rate,
+          years: this.period,
+          totalMonth: totalMonths,
+          monthlyPayment,
+          totalPayment: monthlyPayment * totalMonths,
+        };
+      },
+      get fixFloatingScheme() {
+        const fixRate = this.fixFloating.rate || 0;
+        const floatingRate = this.fixFloating.floatingRate || 0;
+
+        const fixYears = this.fixFloating.years;
+        const floatingYears = this.period - fixYears;
+
+        const totalMonths = this.period * 12;
+        const fixMonths = fixYears * 12;
+        const floatingMonths = floatingYears * 12;
+
+        // Fix period monthly payment
+        const fixMonthlyPayment = this.calculateAnnuity(
+          this.principalAmount,
+          fixRate,
+          totalMonths
+        );
+        // Remaning principal after fix period
+        const remainingPrincipal = this.calculateRemainingPrincipal(
+          this.principalAmount,
+          fixRate,
+          totalMonths,
+          fixMonths
+        );
+        // Floating period monthly payment
+        const floatingMonthlyPayment = floatingMonths > 0
+          ? this.calculateAnnuity(remainingPrincipal, floatingRate, floatingMonths)
+          : 0;
+
+        return {
+          fixPeriod: {
+            rate: fixRate,
+            years: fixYears,
+            totalMonth: fixMonths,
+            monthlyPayment: fixMonthlyPayment,
+          },
+          floatingPeriod: {
+            rate: floatingRate,
+            years: floatingYears,
+            totalMonth: floatingMonths,
+            remainingPrincipal,
+            monthlyPayment: floatingMonthlyPayment,
+          },
+          totalPayment: (fixMonthlyPayment * fixMonths) + (floatingMonthlyPayment * floatingMonths)
+        };
+      },
+      get tieredScheme() { },
+
+      calculateAnnuity(principal, annualRate, months) {
+        if (months <= 0 || principal <= 0) return 0;
+
+        const monthlyRate = (annualRate / 100) / 12;
+        if (monthlyRate === 0) return principal / months;
+
+        const factor = Math.pow(1 + monthlyRate, months);
+        return principal * ((monthlyRate * factor) / (factor - 1));
+      },
+
+      calculateRemainingPrincipal(principal, annualRate, totalMonths, paidMonths) {
+        if (paidMonths <= 0) return principal;
+        if (paidMonths >= totalMonths || principal <= 0) return 0;
+
+        const monthlyRate = (annualRate / 100) / 12;
+        if (monthlyRate === 0) {
+          return principal * (1 - paidMonths / totalMonths);
+        }
+
+        const factorTotal = Math.pow(1 + monthlyRate, totalMonths);
+        const factorPaid = Math.pow(1 + monthlyRate, paidMonths);
+
+        return principal * ((factorTotal - factorPaid) / (factorTotal - 1));
       },
 
       // PRICE
@@ -367,38 +477,12 @@ $units = $args['items'] ?? [];
         event.target.value = this.formattedPrice;
       },
 
-      get schemeLabel() {
-        if (this.scheme === 'fixed') {
-          return `Fix ${this.fixed.rate}% / tahun`;
-        }
-
-        if (this.scheme === 'fixFloating') {
-          const fixYears = Math.min(Math.max(1, Number(this.fixFloating.years) || 1), this.period);
-          return `Fix ${this.fixFloating.rate}% (${fixYears} tahun) + Floating ${this.fixFloating.floatingRate}%`;
-        }
-
-        if (this.scheme === 'tiered') {
-          return `Berjenjang (${this.tiered.steps.length} tahap)`;
-        }
-
-        return '-';
-      },
-
-      // DP
-      get dpAmount() {
-        return Math.round(this.price * (Math.min(100, Math.max(0, this.dpPercent)) / 100));
-      },
-
-      // Installment
       get principalAmount() { return this.price - this.dpAmount; },
 
-      // Total Loan
       get totalLoan() { return this.principalAmount + (this.principalAmount * (this.fixed.rate / 100)); },
 
-      // 
       get totalMonth() { return this.period * 12 },
 
-      // Format
       formatPercent(val) { return `${val}%` },
 
       formatRupiah(val) {
