@@ -97,7 +97,6 @@
   }
 
   /* FORM AND INPUT */
-
   .input-group {
     @apply w-full flex flex-row items-center justify-between gap-2;
 
@@ -120,5 +119,37 @@
     > .input-number {
       @apply w-full min-w-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none bg-surface-container-lowest py-2 px-3.5 outline-none font-medium text-on-surface text-sm tabular-nums;
     }
+  }
+
+  .card-simulation-review {
+    @apply border border-outline-variant p-4 medium:p-6 flex flex-col gap-3 rounded-2xl;
+
+    > .lists {
+      @apply flex flex-col gap-2 text-sm;
+
+      > .list {
+        @apply flex items-center justify-between gap-2;
+
+        > .label {
+          @apply text-on-surface-variant truncate;
+        }
+        > .value {
+          @apply shrink-0 font-medium text-on-surface tabular-nums;
+        }
+      }
+    }
+
+    > .result {
+      @apply flex items-center justify-between gap-3 pt-3 border-t border-outline-variant/60 text-sm;
+      > .label {
+        @apply font-medium text-on-surface;
+      }
+      > .value {
+        @apply shrink-0 font-semibold text-primary tabular-nums;
+      }
+    }
+  }
+
+  .card-installment-review {
   }
 }

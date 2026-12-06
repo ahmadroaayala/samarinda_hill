@@ -62,40 +62,25 @@ $units = $args['items'] ?? [];
               <div class="flex flex-col gap-2">
                 <!-- INPUT NUMBER -->
                 <div class="group input-group">
-
                   <label for="dp" class="input-group__label">
                     <?= esc_html__('Uang muka / DP (%)', 'karsa_start') ?>
                   </label>
 
                   <div class="input-wrapper w-24">
-                    <input
-                      id="dp"
-                      type="number"
-                      x-model.number="dpPercent"
-                      class="input-number text-center">
-                    <span class="input-wrapper__label">
-                      %
-                    </span>
+                    <input id="dp" type="number" x-model.number="dpPercent" class="input-number text-center">
+                    <span class="input-wrapper__label">%</span>
                   </div>
-
                 </div>
 
                 <!-- SLIDER -->
                 <div class="flex flex-col gap-2">
-                  <input
-                    type="range"
-                    id="dpSlider"
-                    name="spSlider"
-                    min="5"
-                    max="90"
-                    step="5"
-                    class="input-slider"
+                  <input type="range" id="dpSlider" name="spSlider" min="5" max="90" step="5" class="input-slider"
                     x-model.number="dpPercent">
 
                   <div class="flex items-center justify-between font-medium text-xs text-on-surface-variant/60">
                     <span>5%</span>
-                    <span x-text="formatRupiah(dpAmount)" class="font-medium text-sm text-on-surface tabular-nums">
-                    </span>
+                    <span x-text="formatRupiah(dpAmount)"
+                      class="font-medium text-sm text-on-surface tabular-nums"></span>
                     <span>90%</span>
                   </div>
                 </div>
@@ -217,76 +202,55 @@ $units = $args['items'] ?? [];
       <!-- END INPUT -->
 
       <!-- OUTPUT -->
-
       <div class="w-full pt-4 medium:pt-6 flex flex-col gap-6">
         <h3 class="text-xl text-center">
           <?= esc_html(__('Hasil Simulasi', 'karsa_start')) ?>
         </h3>
 
         <!-- Review -->
-        <div
-          class="border border-outline-variant p-4 medium:p-6 flex flex-col gap-3 rounded-2xl">
+        <div class="card-simulation-review">
           <h4 class="text-base">
             <?= esc_html__('Ringkasan pembiayaan', 'karsa_start') ?>
           </h4>
 
-          <ul class="flex flex-col gap-1 text-sm">
+          <ul class="lists">
             <!-- Price -->
-            <li class="flex items-center justify-between gap-2">
-              <span class="text-on-surface-variant truncate">
-                <?= esc_html__('Harga properti', 'karsa_start') ?>
-              </span>
-              <span class="font-medium text-on-surface tabular-nums" x-text="formatRupiah(price)">
-              </span>
+            <li class="list">
+              <span class="label"><?= esc_html__('Harga properti', 'karsa_start'); ?></span>
+              <span class="value" x-text="formatRupiah(price)"></span>
             </li>
+
             <!-- DP -->
-            <li class="flex items-center justify-between gap-2">
-              <span class="text-on-surface-variant truncate">
-                <?= esc_html__('Uang muka / DP', 'karsa_start') ?>
-                <span class="text-xs" x-text="'(' + dpPercent + '%)'"></span>
+            <li class="list">
+              <span class="label">
+                <?= esc_html__('Uang muka ', 'karsa_start'); ?>(<span x-text="formatPercent(fixed.rate)"></span>)
               </span>
-
-              <span class="shrink-0 font-medium text-on-surface tabular-nums"
-                x-text="'- ' + formatRupiah(dpAmount)"></span>
+              <span class="value" x-text="'- ' + formatRupiah(dpAmount)"></span>
             </li>
+
             <!-- Principal -->
-            <li class="flex items-center justify-between gap-2">
-              <span class="text-on-surface-variant truncate">
-                <?= esc_html__('Pokok Pinjaman', 'karsa_start') ?>
-              </span>
+            <li class="list">
+              <span class="label"><?= esc_html__('Pokok Pinjaman', 'karsa_start') ?></span>
+              <span class="value" x-text="formatRupiah(principalAmount)"></span>
+            </li>
 
-              <span class="shrink-0 font-medium text-on-surface tabular-nums"
-                x-text="formatRupiah(principalAmount)"></span>
-            </li>
             <!-- Period -->
-            <li class="flex items-center justify-between gap-2">
-              <span class="text-on-surface-variant truncate">
-                <?= esc_html(__('Jangka waktu cicilan', 'karsa_start')) ?>
-              </span>
-              <span
-                class="shrink-0 font-medium text-on-surface text-right tabular-nums"
-                x-text="`${period} tahun (${period * 12} bulan)`">
-              </span>
+            <li class="list">
+              <span class="label"><?= esc_html(__('Jangka waktu cicilan', 'karsa_start')) ?></span>
+              <span class="value" x-text="`${period} tahun (${totalMonth} bulan)`"></span>
             </li>
+
             <!-- Scheme -->
-            <li class="flex items-center justify-between gap-2">
-              <span
-                class="text-on-surface-variant truncate">
-                <?= esc_html(__('Skema suku bunga', 'karsa_start')) ?>
-              </span>
-              <span class="shrink-0 font-medium text-on-surface tabular-nums" x-text="schemeLabel"></span>
+            <li class="list">
+              <span class="label"><?= esc_html(__('Skema suku bunga', 'karsa_start')) ?></span>
+              <span class="value" x-text="schemeLabel"></span>
             </li>
           </ul>
 
-          <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/60 text-sm">
-            <span class=" font-medium text-on-surface">
-              <?= esc_html(__('Total pinjaman', 'karsa_start')); ?>
-            </span>
-            <span
-              class="shrink-0 font-semibold text-primary tabular-nums"
-              x-text="formatRupiah(totalLoan)"></span>
+          <div class="result">
+            <span class=" label"><?= esc_html(__('Total pinjaman', 'karsa_start')); ?></span>
+            <span class="value" x-text="formatRupiah(totalLoan)"></span>
           </div>
-
         </div>
 
         <!-- Installment -->
@@ -450,17 +414,17 @@ $units = $args['items'] ?? [];
       },
 
       // Installment
-      get principalAmount() {
-        return this.price - this.dpAmount;
-      },
+      get principalAmount() { return this.price - this.dpAmount; },
 
       // Total Loan
-      get totalLoan() {
-        return this.principalAmount + (this.principalAmount * (this.fixed.rate / 100));
-      },
+      get totalLoan() { return this.principalAmount + (this.principalAmount * (this.fixed.rate / 100)); },
 
+      // 
+      get totalMonth() { return this.period * 12 },
 
       // Format
+      formatPercent(val) { return `${val}%` },
+
       formatRupiah(val) {
         return new Intl.NumberFormat('id-ID', {
           style: 'currency',
