@@ -7,12 +7,41 @@
 use KarsaStart\Core\Helpers;
 
 $wrapper_class = $args['wrapper_class'] ?? 'bg-surface';
-$units = $args['items'] ?? [];
+$raw_units = $args['items'] ?? [];
+$unit_options = [];
+foreach ($raw_units as $index => $unit) {
+  if ($unit instanceof \WP_Post) {
+    $id = (string) $unit->ID;
+    $title = get_the_title($unit);
+    $raw_price = get_post_meta($unit->ID, '_unit_price', true);
+    if ($raw_price === '') {
+      $raw_price = get_post_meta($unit->ID, 'price', true);
+    }
+  } elseif (is_array($unit)) {
+    $id = (string) ($unit['id'] ?? $index);
+    $title = $unit['title'] ?? ($unit['name'] ?? '');
+    $raw_price = $unit['price'] ?? 0;
+  } else {
+    continue;
+  }
+  $numeric_price = (int) preg_replace('/\D+/', '', (string) $raw_price);
+  if ($title !== '' && $numeric_price > 0) {
+    $unit_options[] = [
+      'id' => $id,
+      'title' => wp_strip_all_tags($title),
+      'price' => $numeric_price,
+    ];
+  }
+}
+
+$simulator_config = wp_json_encode([
+  'units' => $unit_options,
+]);
 ?>
 
 <section
   class="py-12 medium:py-16 expanded:py-20 <?= esc_attr($wrapper_class); ?>"
-  x-data="kprSimulator()">
+  x-data="kprSimulator(<?= esc_attr($simulator_config); ?>)">
   <div class="container flex flex-col gap-6">
 
     <?php Helpers::component('showcase-header', [
@@ -38,6 +67,39 @@ $units = $args['items'] ?? [];
             </span>
 
             <div class="flex flex-col gap-4">
+              <?php if (!empty($unit_options)): ?>
+                <!-- UNIT PRESET -->
+                <div class="group input-group">
+                  <label for="unitPreset" class="input-group__label">
+                    <?= esc_html__('Tipe unit', 'karsa_start') ?>
+                  </label>
+
+                  <div class="input-wrapper relative max-w-48">
+                    <select
+                      id="unitPreset"
+                      class="input-text w-full appearance-none bg-transparent pr-8 cursor-pointer truncate"
+                      x-model="selectedUnitId"
+                      @change="onUnitChange()">
+                      <option value="" class="bg-surface-container-lowest text-on-surface">
+                        <?= esc_html__('Input manual', 'karsa_start') ?>
+                      </option>
+                      <?php foreach ($unit_options as $unit): ?>
+                        <option
+                          value="<?= esc_attr($unit['id']) ?>"
+                          class="bg-surface-container-lowest text-on-surface">
+                          <?= esc_html($unit['title']) ?>
+                        </option>
+                      <?php endforeach; ?>
+                    </select>
+
+                    <i
+                      data-lucide="chevron-down"
+                      aria-hidden="true"
+                      class="size-4 text-on-surface-variant group-focus-within:text-primary pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 transition-colors">
+                    </i>
+                  </div>
+                </div>
+              <?php endif; ?>
               <!-- PRICE -->
               <div class="group input-group">
                 <label for="price" class="input-group__label">
@@ -485,11 +547,15 @@ $units = $args['items'] ?? [];
 
 <script>
   function kprSimulator(config = {}) {
+    const units = Array.isArray(config.units) ? config.units : [];
+    const defaultUnit = units[0] ?? null;
     return {
-      price: 100_000_000,
+      units,
+      selectedUnitId: defaultUnit ? String(defaultUnit.id) : '',
+      price: defaultUnit ? defaultUnit.price : 100_000_000,
       dpPercent: 10,
       period: 15,
-      scheme: 'tiered',
+      scheme: 'fixed',
 
       fixed: {
         rate: 5,
@@ -503,6 +569,15 @@ $units = $args['items'] ?? [];
           { rate: 12, years: 5 }
         ],
         floatingRate: 12,
+      },
+
+      onUnitChange() {
+        const selected = this.units.find(
+          (unit) => String(unit.id) === String(this.selectedUnitId)
+        );
+        if (selected) {
+          this.price = selected.price;
+        }
       },
 
       get tieredUsedYears() {
@@ -703,12 +778,16 @@ $units = $args['items'] ?? [];
         if (Number.isNaN(num)) return min;
         return Math.min(max, Math.max(min, num));
       },
-
       onPriceInput(event) {
         const digits = parseInt(event.target.value.replace(/\D+/g, ''), 10) || 0;
         this.price = digits;
         event.target.value = this.formattedPrice;
+
+
+        const matchedUnit = this.units.find((unit) => unit.price === digits);
+        this.selectedUnitId = matchedUnit ? String(matchedUnit.id) : '';
       },
+
 
       onPeriodChange() {
         this.period = this.clamp(this.period, 5, 30);

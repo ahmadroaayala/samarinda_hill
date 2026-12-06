@@ -115,7 +115,7 @@ Helpers::module('showcase-unit', [
 ?>
 
 <!-- KPR SIMULATOR -->
-<?php Helpers::module('kpr-simulator') ?>
+<?php Helpers::module('kpr-simulator', ['items' => $unit_items]) ?>
 
 <!-- FACILITY MODULE -->
 <?php
