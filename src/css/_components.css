@@ -109,15 +109,15 @@
     @apply bg-surface-container-low flex items-center border border-outline-variant/60 rounded-lg overflow-hidden group-hover:border-outline focus-within:border-primary;
 
     > .input-wrapper__label {
-      @apply shrink-0 inline-flex py-2 px-3.5 text-sm text-on-surface select-none;
+      @apply shrink-0 inline-flex py-1.5 px-2.5 text-sm text-on-surface select-none;
     }
 
     > .input-text {
-      @apply w-full min-w-0 bg-surface-container-lowest py-2 px-3.5 outline-none font-medium text-on-surface text-sm tabular-nums;
+      @apply w-full min-w-0 bg-surface-container-lowest py-1.5 px-2.5 outline-none font-medium text-on-surface text-sm tabular-nums;
     }
 
     > .input-number {
-      @apply w-full min-w-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none bg-surface-container-lowest py-2 px-3.5 outline-none font-medium text-on-surface text-sm tabular-nums;
+      @apply w-full min-w-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none bg-surface-container-lowest py-1.5 px-2.5 outline-none font-medium text-on-surface text-sm tabular-nums;
     }
   }
 
@@ -154,6 +154,7 @@
     @apply bg-primary-container p-4 medium:p-6 flex flex-col gap-3 rounded-2xl;
 
     > .lists {
+      @apply flex flex-col gap-2;
       > .list {
         @apply flex-1 flex gap-2 items-center justify-between;
 
