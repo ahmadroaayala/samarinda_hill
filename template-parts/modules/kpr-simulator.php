@@ -395,7 +395,7 @@ $simulator_config = wp_json_encode([
       </div>
 
       <!-- OUTPUT -->
-      <div class="min-w-0 pt-4 medium:pt-6 flex flex-col gap-6">
+      <div class="min-w-0 pt-4 medium:pt-6 flex flex-col gap-4 medium:gap-6">
         <h3 class="text-xl text-center">
           <?= esc_html(__('Hasil Simulasi', 'karsa_start')) ?>
         </h3>
@@ -503,6 +503,7 @@ $simulator_config = wp_json_encode([
               </li>
             </template>
           </ul>
+
         </div>
 
         <!-- First payment estimation -->
@@ -536,6 +537,13 @@ $simulator_config = wp_json_encode([
               x-text="formatRupiah(dpAmount + activeFirstMonthlyPayment + (principalAmount * 0.06))">
             </span>
           </div>
+        </div>
+
+        <div class="flex justify-center">
+          <a href="#" class="btn btn--primary">
+            <i class="icon" data-lucide="phone"></i>
+            <span class="label"><?= esc_html(__('Konsultasi KPR', 'karsa_start')) ?></span>
+          </a>
         </div>
       </div>
       <!-- END OUTPUT -->
