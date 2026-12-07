@@ -30,7 +30,7 @@ $cluster_map = array_column($slides, 'cluster_id');
 ?>
 
 <section
-  class="relative min-h-[80vh] py-20 flex flex-col overflow-hidden justify-end"
+  class="relative min-h-120 py-20 flex flex-col overflow-hidden justify-end"
   x-data='{
   clusterMap: <?= htmlspecialchars(wp_json_encode($cluster_map), ENT_QUOTES, 'UTF-8') ?>,
   index: 0,
@@ -64,7 +64,7 @@ $cluster_map = array_column($slides, 'cluster_id');
 
   <div class="relative z-10 container grid medium:grid-cols-12 gap-6">
 
-    <div class="medium:col-span-6 self-end ">
+    <div class="medium:col-span-7 expanded:col-span-6 self-end ">
       <div class="flex flex-col gap-2">
         <h1 class="font-serif expanded:leading-[1.125] text-on-overlay">Ruang Tumbuh Nyaman untuk Setiap
           Fase
@@ -76,7 +76,7 @@ $cluster_map = array_column($slides, 'cluster_id');
       </div>
     </div>
 
-    <div class="medium:col-span-6 items-center flex flex-col gap-4">
+    <div class="medium:col-span-5 expanded:col-span-6 items-center flex flex-col gap-4">
       <?php if (!empty($items)): ?>
         <div>
           <?php foreach ($slides as $i => $slide):
@@ -85,12 +85,12 @@ $cluster_map = array_column($slides, 'cluster_id');
             <article
               x-show="index === <?= (int) $i ?>"
               <?= $i > 0 ? 'style="display: none;"' : '' ?>
-              class="group w-full max-w-72 grid items-center bg-glass hover:bg-glass-hover backdrop-blur-md shadow-md transition-colors rounded-2xl overflow-hidden">
+              class="p-4 group w-full max-w-72 flex flex-col gap-4 bg-glass hover:bg-glass-hover backdrop-blur-md shadow-md transition-colors rounded-2xl overflow-hidden">
 
               <div
                 x-on:click="next()"
                 title="<?= esc_attr__('Klik untuk unit berikutnya', 'karsa_start') ?>"
-                class="group relative aspect-4/3 rounded-2xl overflow-hidden cursor-pointer bg-secondary">
+                class="group relative aspect-4/3 rounded-lg overflow-hidden cursor-pointer bg-secondary">
                 <!-- Image -->
                 <img
                   class="size-full object-cover transition-transform group-hover:scale-105"
@@ -99,7 +99,7 @@ $cluster_map = array_column($slides, 'cluster_id');
 
                 <!-- Badge -->
                 <?php if ($slide['cluster_title'] !== ''): ?>
-                  <div class="absolute top-2 medium:top-4 left-2 medium:left-4">
+                  <div class="absolute top-2 left-2">
                     <span class="badge badge--glass">
                       <span class="label">
                         <?= esc_html($slide['cluster_title']) ?>
@@ -109,7 +109,7 @@ $cluster_map = array_column($slides, 'cluster_id');
                 <?php endif; ?>
               </div>
 
-              <div class="p-4 medium:p-6 flex flex-col gap-4">
+              <div class="flex flex-col gap-4">
                 <div class="flex flex-col gap-1">
                   <h2 class="text-on-glass text-xl">
                     <?= esc_html($unit['title']) ?>

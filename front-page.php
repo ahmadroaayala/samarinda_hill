@@ -127,5 +127,8 @@ Helpers::module('showcase-facility', [
 ?>
 
 <!-- CTA VISIT / MARKETING GALLERY -->
+<?php Helpers::module('call-to-action', [
+  'thumbnail_url' => $cluster_items[0]['thumbnail_url']
+]) ?>
 
 <?php get_footer();

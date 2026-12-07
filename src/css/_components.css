@@ -1,7 +1,7 @@
 @layer components {
   .btn {
     @apply inline-flex items-center justify-center gap-2
-      h-9 px-4.5 rounded-lg
+      h-10 px-4 rounded-lg
       border border-transparent
       text-sm font-normal leading-none
       select-none cursor-pointer transition-colors
@@ -14,7 +14,6 @@
     }
 
     & > .label {
-      @apply font-medium;
     }
 
     /* Icon-only button */
@@ -33,6 +32,10 @@
 
       &.btn--outline {
         @apply bg-transparent hover:bg-primary/10 text-primary hover:text-primary-hover border-primary hover:border-primary-hover;
+      }
+
+      &.btn--inverse {
+        @apply bg-on-primary hover:bg-primary-hover border-on-primary hover:border-primary text-primary hover:text-on-primary;
       }
 
       &.btn--tonal {
