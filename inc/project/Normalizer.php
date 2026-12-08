@@ -6,7 +6,6 @@ use KarsaStart\Core\Taxonomy;
 
 class Normalizer
 {
-
   private static function fallback_image(): string
   {
     static $url = null;
@@ -89,6 +88,26 @@ class Normalizer
       return $cluster;
     }
 
+    $locations_term = get_the_terms($cluster_id, 'location');
+    $deepest_location = Taxonomy::get_deepest_term($locations_term);
+    $location_ancestry = self::terms(Taxonomy::get_term_ancestry($deepest_location, 'bottom_up'), 'location');
+    $format_location = Taxonomy::format_term_ancestry($deepest_location, 'bottom_up');
+
+    $address = get_field('address', $cluster_id) ?? '';
+
+
+    if ($context === 'card') {
+      return [
+        ...$cluster,
+        'locations' => [
+          'address' => $address,
+          'full_address' => "{$address}, {$format_location}",
+          'formatted_location' => $format_location,
+          'location_raw' => $location_ancestry,
+        ]
+      ];
+    }
+
     return [
       ...$cluster
     ];
@@ -124,7 +143,6 @@ class Normalizer
 
     $unit_id = $post_obj->ID;
     $cluster_id = get_field('parent_cluster', $unit_id);
-
 
     $unit = [
       'id' => $unit_id,
@@ -254,6 +272,7 @@ class Normalizer
     if ($context === 'minimal') {
       return $facility;
     }
+
 
     return $facility;
   }

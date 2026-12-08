@@ -5,83 +5,75 @@
  */
 
 use KarsaStart\Core\Format;
-use KarsaStart\Core\Helpers;
 
 $cluster = $args['cluster'] ?? [];
-$min_price = $args['min_price'] ?? 0;
+$min_price = (float) ($args['min_price'] ?? 0);
+$location = $cluster['locations']['formatted_location'] ?? '';
 
+if (empty($cluster)) {
+  return;
+}
 ?>
 
 <article
-  class="group bg-surface-bright border border-outline/20 hover:border-primary/60 shadow-sm rounded-2xl overflow-hidden">
-  <!-- Cluster image -->
-  <div class="overflow-hidden">
-    <a href="<?= esc_url($cluster['post_url']) ?>">
-      <img
-        loading="lazy"
-        class="aspect-video object-cover group-hover:scale-105 transition-transform"
-        src="<?= esc_url($cluster['thumbnail_url']) ?>"
-        alt="<?= esc_attr($cluster['title']) ?>">
-    </a>
-  </div>
+  class="group h-full flex flex-col rounded-2xl overflow-hidden bg-surface-container border border-outline-variant/60 transition-all duration-300 hover:border-outline-variant hover:shadow-md">
 
+  <!-- Cluster Image -->
+  <a
+    href="<?= esc_url($cluster['permalink']) ?>"
+    class="relative block aspect-4/3 overflow-hidden bg-surface-container">
+    <img
+      loading="lazy"
+      class="w-full h-full object-cover transition-transform group-hover:scale-105"
+      src="<?= esc_url($cluster['thumbnail_url']) ?>"
+      alt="<?= esc_attr($cluster['title']) ?>">
+  </a>
 
-  <div class="p-4 md:p-6 flex flex-col gap-4 md:gap-6">
-
+  <!-- Card Body -->
+  <div class="p-4 medium:p-6 flex flex-col flex-1 justify-between gap-4">
     <!-- Cluster Info -->
     <div class="flex flex-col gap-3">
       <div class="flex flex-col gap-1">
-        <a href="<?= esc_url($cluster['post_url']) ?>">
-          <h2 class="text-lg lg:text-xl  group-hover:underline transition-colors">
+        <h2
+          class="text-lg medium:text-xl group-hover:text-primary transition-colors line-clamp-1">
+          <a href="<?= esc_url($cluster['permalink']) ?>">
             <?= esc_html($cluster['title']) ?>
-          </h2>
-        </a>
+          </a>
+        </h2>
 
-        <span
-          class="text-xs text-on-surface-subtle truncate line-clamp-1">
-          <?= esc_html($cluster['location']) ?>
+        <?php if ($location !== ''): ?>
+
+          <span class="truncate text-xs text-on-surface-variant/80"><?= esc_html($location) ?></span>
+
+        <?php endif; ?>
+      </div>
+
+      <?php if (!empty($cluster['excerpt'])): ?>
+        <p class="text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+          <?= esc_html($cluster['excerpt']) ?>
+        </p>
+      <?php endif; ?>
+    </div>
+
+    <!-- Card Footer: Price & Action -->
+    <div class="pt-4 border-t border-outline-variant/60 flex items-end justify-between gap-3">
+      <div class="flex flex-col">
+        <span class="text-xs">
+          <?= esc_html__('Harga mulai dari', 'karsa_start') ?>
         </span>
-
+        <span class="text-lg medium:text-xl font-bold text-primary">
+          <?= $min_price > 0
+            ? esc_html(Format::rupiah($min_price))
+            : esc_html__('Hubungi Kami', 'karsa_start') ?>
+        </span>
       </div>
-      <p class="line-clamp-3 text-sm">
-        <?= esc_html($cluster['excerpt']) ?>
-      </p>
+
+      <a
+        href="<?= esc_url($cluster['permalink']) ?>"
+        aria-label="<?= esc_attr(sprintf(__('Lihat detail %s', 'karsa_start'), $cluster['title'])) ?>"
+        class="btn btn--pill btn--primary btn--tonal">
+        <i data-lucide="arrow-up-right" aria-hidden="true" class="icon"></i>
+      </a>
     </div>
-
-    <!-- Facility -->
-    <div class="flex flex-col gap-2">
-      <span class="font-semibold text-on-surface">
-        <?= __('Fasilitas Cluster', 'karsa_start') ?>
-      </span>
-
-      <div class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none">
-        <?php
-        foreach ($cluster['cluster_facility'] as $facility): ?>
-          <span
-            class="group shrink-0 snap-start inline-flex items-center border border-outline/40 hover:border-primary/60 shadow-sm rounded-lg overflow-hidden transition-colors">
-            <img
-              loading="lazy"
-              class="aspect-square h-8 object-cover"
-              src="<?= esc_url($facility['thumbnail_url']) ?>" alt="">
-
-            <span class="font-sans font-medium text-xs text-on-surface px-3">
-              <?= esc_html($facility['title']) ?>
-            </span>
-          </span>
-        <?php endforeach;
-        ?>
-      </div>
-    </div>
-
-    <!-- Price -->
-    <span class="flex flex-col gap-1">
-      <span class="text-sm text-on-surface-subtle">
-        <?= esc_html(__('Harga mulai dari ', 'karsa_start')) ?>
-      </span>
-      <span class="font-bold text-lg  text-primary">
-        <?= esc_html(Format::rupiah($min_price)) ?>
-      </span>
-    </span>
-
   </div>
 </article>

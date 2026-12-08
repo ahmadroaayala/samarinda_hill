@@ -39,7 +39,7 @@
       }
 
       &.btn--tonal {
-        @apply bg-primary-container hover:bg-primary-container/80 text-on-primary-container border-transparent;
+        @apply bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary border-transparent hover:border-primary;
       }
 
       &.btn--ghost {

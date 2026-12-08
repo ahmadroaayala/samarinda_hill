@@ -13,21 +13,19 @@ global $wp_query;
 $breadcrumb_items = Breadcrumb::archive('cluster');
 
 $cluster_ids = wp_list_pluck($wp_query->posts, 'ID');
-$units = new WP_Query(
-  [
-    'post_type' => 'unit',
-    'post_status' => 'publish',
-    'posts_per_page' => -1,
-    'fields' => 'ids',
-    'no_found_rows' => true,
-  ]
-);
+$units = new WP_Query([
+  'post_type' => 'unit',
+  'post_status' => 'publish',
+  'posts_per_page' => -1,
+  'fields' => 'ids',
+  'no_found_rows' => true,
+]);
 
-$cluster_items = Normalizer::units_by_cluster($cluster_ids, $units->posts);
+$cluster_items = Normalizer::units_by_cluster($cluster_ids, $units->posts, 'card');
 
 get_header();
 ?>
-<div id="page" class="py-8 md:py-12 bg-surface-bright">
+<div id="page" class="py-6 medium:py-8">
   <div class="container">
 
     <div class="flex flex-col gap-6">
@@ -39,7 +37,7 @@ get_header();
       <div class="flex flex-col gap-6">
         <h1>Cluster</h1>
 
-        <div class="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-4 medium:gap-6 grid-cols-1 medium:grid-cols-2 expanded:grid-cols-3">
           <?php
           foreach ($cluster_items as $cluster):
             $prices = array_filter(array_map('intval', array_column($cluster['units'] ?? [], 'price')));
