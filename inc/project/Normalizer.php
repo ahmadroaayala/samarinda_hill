@@ -90,6 +90,25 @@ class Normalizer
 
 
   // CPT
+  private static function resolve_location(int $post_id, string $address = ''): array
+  {
+    $terms = get_the_terms($post_id, 'location');
+    $deepest_term = Taxonomy::get_deepest_term($terms);
+
+    $location_raw = $deepest_term
+      ? self::terms(Taxonomy::get_term_ancestry($deepest_term, 'bottom_up'), 'location')
+      : [];
+
+    $formatted_location = implode(', ', array_column($location_raw, 'name'));
+    $full_address = implode(', ', array_filter([$address, $formatted_location]));
+
+    return [
+      'address' => $address,
+      'full_address' => $full_address,
+      'formatted_location' => $formatted_location,
+      'location_raw' => $location_raw,
+    ];
+  }
   // CLUSTER
   public static function cluster(mixed $post, string $context = 'card'): array
   {
@@ -114,28 +133,28 @@ class Normalizer
       return $cluster;
     }
 
-    $locations_term = get_the_terms($cluster_id, 'location');
-    $deepest_location = Taxonomy::get_deepest_term($locations_term);
-    $location_ancestry = self::terms(Taxonomy::get_term_ancestry($deepest_location, 'bottom_up'), 'location');
-    $format_location = Taxonomy::format_term_ancestry($deepest_location, 'bottom_up');
+    $address = (string) (get_field('address', $cluster_id) ?: '');
 
-    $address = get_field('address', $cluster_id) ?? '';
-
+    $cluster = [
+      ...$cluster,
+      'locations' => self::resolve_location($cluster_id, $address),
+    ];
 
     if ($context === 'card') {
-      return [
-        ...$cluster,
-        'locations' => [
-          'address' => $address,
-          'full_address' => "{$address}, {$format_location}",
-          'formatted_location' => $format_location,
-          'location_raw' => $location_ancestry,
-        ]
-      ];
+      return $cluster;
     }
 
+    $siteplan_id = (int) (get_field('cluster_siteplan', $cluster_id) ?: 0);
+    $facility_ids = (array) (get_field('cluster_facility', $cluster_id) ?: []);
+
     return [
-      ...$cluster
+      ...$cluster,
+      'google_maps_link' => (string) (get_field('google_maps_url', $cluster_id) ?: ''),
+      'siteplan_image_url' => $siteplan_id > 0
+        ? (string) (wp_get_attachment_image_url($siteplan_id, 'large') ?: '')
+        : '',
+      'facilities' => self::facilities($facility_ids),
+      'features' => self::post_terms($cluster_id, 'cluster_feature'),
     ];
   }
 
