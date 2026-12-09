@@ -6,31 +6,26 @@ class Breadcrumb
   // append term ancestors and the term itself into $items
   private static function append_term_hierarchy(array &$items, \WP_Term $term, bool $link_self = false): void
   {
-    if ($term->parent !== 0) {
-      $ancestors = array_reverse(get_ancestors($term->term_id, $term->taxonomy, 'taxonomy'));
 
-      foreach ($ancestors as $ancestor_id) {
-        $ancestor = get_term($ancestor_id, $term->taxonomy);
-        if ($ancestor instanceof \WP_Term && !is_wp_error($ancestor)) {
-          $ancestor_link = get_term_link($ancestor);
-          $items[] = [
-            'label' => $ancestor->name,
-            'url' => !is_wp_error($ancestor_link) ? $ancestor_link : null,
-          ];
-        }
+    $ancestry = Taxonomy::get_term_ancestry($term, 'top_down');
+    $last_index = array_key_last($ancestry);
+
+    foreach ($ancestry as $index => $item) {
+      $is_self = ($index === $last_index);
+      $url = null;
+
+      if (!$is_self || $link_self) {
+        $link = get_term_link($item);
+        $url = !is_wp_error($link) ? $link : null;
       }
+
+      $items[] = [
+        'label' => $item->name,
+        'url' => $url,
+      ];
     }
 
-    $term_url = null;
-    if ($link_self) {
-      $term_link = get_term_link($term);
-      $term_url = !is_wp_error($term_link) ? $term_link : null;
-    }
 
-    $items[] = [
-      'label' => $term->name,
-      'url' => $term_url,
-    ];
   }
 
   // compose breadcrumb items for an CPT archive page
@@ -106,14 +101,10 @@ class Breadcrumb
     // add primary taxonomy hierarchy (parent -> child)
     if ($taxonomy !== '') {
       $terms = get_the_terms(get_the_ID() ?: 0, $taxonomy);
-      if (!empty($terms) && !is_wp_error($terms)) {
-        // prioritize deepest child term so full hierarchy is displayed
-        usort($terms, fn($a, $b) => $b->parent <=> $a->parent);
-        $primary_term = $terms[0];
+      $primary_term = Taxonomy::get_deepest_term($terms);
 
-        if ($primary_term instanceof \WP_Term) {
-          self::append_term_hierarchy($items, $primary_term, true);
-        }
+      if ($primary_term instanceof \WP_Term) {
+        self::append_term_hierarchy($items, $primary_term, true);
       }
     }
 
@@ -125,5 +116,4 @@ class Breadcrumb
 
     return $items;
   }
-
 }
