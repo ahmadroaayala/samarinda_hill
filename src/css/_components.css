@@ -1,7 +1,7 @@
 @layer components {
   .btn {
     @apply inline-flex items-center justify-center gap-2
-      h-10 px-4 rounded-lg
+      h-10 px-6 rounded-full
       border border-transparent
       text-sm font-normal leading-none
       select-none cursor-pointer transition-colors
@@ -14,11 +14,12 @@
     }
 
     & > .label {
+      @apply font-medium;
     }
 
     /* Icon-only button */
     &:has(> .icon, > svg):not(:has(> .label)) {
-      @apply px-0 size-9;
+      @apply px-0 size-10;
     }
 
     /* Shape & Size Modifiers */
