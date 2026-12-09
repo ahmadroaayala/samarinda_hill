@@ -149,17 +149,17 @@
         {
           "name": "Extra Extra Small",
           "slug": "2xs",
-          "size": "0.625rem"
+          "size": "0.579rem"
         },
         {
           "name": "Extra Small",
           "slug": "xs",
-          "size": "0.75rem"
+          "size": "0.694rem"
         },
         {
           "name": "Small",
           "slug": "sm",
-          "size": "0.875rem"
+          "size": "0.833rem"
         },
         {
           "name": "Base",
@@ -169,52 +169,52 @@
         {
           "name": "Large",
           "slug": "lg",
-          "size": "1.125rem"
+          "size": "1.2rem"
         },
         {
           "name": "Extra Large",
           "slug": "xl",
-          "size": "1.25rem"
+          "size": "1.44rem"
         },
         {
           "name": "2XL",
           "slug": "2xl",
-          "size": "1.5rem"
+          "size": "1.728rem"
         },
         {
           "name": "3XL",
           "slug": "3xl",
-          "size": "1.875rem"
+          "size": "2.074rem"
         },
         {
           "name": "4XL",
           "slug": "4xl",
-          "size": "2.25rem"
+          "size": "2.488rem"
         },
         {
           "name": "5XL",
           "slug": "5xl",
-          "size": "3rem"
+          "size": "2.986rem"
         },
         {
           "name": "6XL",
           "slug": "6xl",
-          "size": "3.75rem"
+          "size": "3.583rem"
         },
         {
           "name": "7XL",
           "slug": "7xl",
-          "size": "4.5rem"
+          "size": "4.3rem"
         },
         {
           "name": "8XL",
           "slug": "8xl",
-          "size": "6rem"
+          "size": "5.16rem"
         },
         {
           "name": "9XL",
           "slug": "9xl",
-          "size": "8rem"
+          "size": "6.192rem"
         }
       ]
     }
