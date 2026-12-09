@@ -12,6 +12,31 @@ class Normalizer
     return $url ??= Helpers::get_image_placeholder_url('fallback-2-undraw');
   }
 
+
+  // normalize posts
+  private static function normalize_posts(
+    mixed $posts,
+    callable $callback,
+    string $context = 'card',
+    ?string $term_post_type = null
+  ): array {
+    if (!\is_array($posts) || empty($posts)) {
+      return [];
+    }
+
+    $ids = array_values(array_filter(array_map([Helpers::class, 'resolve_id'], $posts)));
+    if (!empty($ids)) {
+      _prime_post_caches($ids, false, true);
+      if ($term_post_type !== null) {
+        update_object_term_cache($ids, $term_post_type);
+      }
+    }
+
+    $items = array_map(static fn(mixed $post): array => $callback($post, $context), $posts);
+
+    return array_values(array_filter($items));
+  }
+
   // TAXONOMY AND TERMS
   // normalize a term
   public static function term(mixed $term, string $taxonomy = ''): array
@@ -62,6 +87,7 @@ class Normalizer
 
     return self::terms(get_the_terms($post_id, $taxonomy), $taxonomy);
   }
+
 
   // CPT
   // CLUSTER
@@ -115,23 +141,9 @@ class Normalizer
 
   public static function clusters(mixed $posts, string $context = 'card'): array
   {
-    if (empty($posts)) {
-      return [];
-    }
-
-    $cluster_ids = array_values(array_filter(array_map([Helpers::class, 'resolve_id'], $posts)));
-    if (!empty($cluster_ids)) {
-      _prime_post_caches($cluster_ids, false, true);
-      update_object_term_cache($cluster_ids, 'cluster');
-    }
-
-    $items = array_map(
-      static fn(mixed $post): array => self::cluster($post, $context),
-      $posts
-    );
-
-    return array_values(array_filter($items));
+    return self::normalize_posts($posts, [self::class, 'cluster'], $context, 'cluster');
   }
+
   // UNIT
   public static function unit(mixed $post, string $context = 'card'): array
   {
@@ -181,21 +193,7 @@ class Normalizer
 
   public static function units(array $posts, string $context = 'card'): array
   {
-    if (empty($posts)) {
-      return [];
-    }
-
-    $unit_ids = array_values(array_filter(array_map([Helpers::class, 'resolve_id'], $posts)));
-    if (!empty($unit_ids)) {
-      _prime_post_caches($unit_ids, false, true);
-    }
-
-    $items = array_map(
-      static fn(mixed $post): array => self::unit($post, $context),
-      $posts
-    );
-
-    return array_values(array_filter($items));
+    return self::normalize_posts($posts, [self::class, 'unit'], $context, 'unit');
   }
 
   public static function sort_by_price(array $units, string $order = 'asc'): array
@@ -280,20 +278,6 @@ class Normalizer
   // List of facilities
   public static function facilities(mixed $posts, string $context = 'card'): array
   {
-    if (!\is_array($posts) || empty($posts)) {
-      return [];
-    }
-
-    $ids = array_values(array_filter(array_map([Helpers::class, 'resolve_id'], $posts)));
-    if (!empty($ids)) {
-      _prime_post_caches($ids, false, true);
-    }
-
-    $normalized = array_map(
-      static fn(mixed $item): array => self::facility($item, $context),
-      $posts
-    );
-
-    return array_values(array_filter($normalized));
+    return self::normalize_posts($posts, [self::class, 'facility'], $context);
   }
 }
