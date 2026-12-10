@@ -38,7 +38,7 @@
 
   /* ON-SURFACE */
   --theme-color-on-surface: var(--wp--preset--color--neutral-950);
-  --theme-color-on-surface-variant: var(--wp--preset--color--neutral-600);
+  --theme-color-on-surface-variant: var(--wp--preset--color--neutral-700);
 
   /* PRIMARY */
   --theme-color-primary: var(--wp--preset--color--primary-600);

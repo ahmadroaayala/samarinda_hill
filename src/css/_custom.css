@@ -81,3 +81,9 @@
 
   /* COMMON */
 }
+
+.entry-content-description {
+  @apply [&>h3]:mb-2
+  [&>p]:mb-4
+  [&>ul]:list-disc [&>ul]:pl-5;
+}
