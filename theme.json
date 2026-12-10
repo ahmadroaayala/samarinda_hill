@@ -8,122 +8,34 @@
     },
     "color": {
       "palette": [
-        {
-          "slug": "neutral-0",
-          "color": "#ffffff",
-          "name": "Neutral 0 (White)"
-        },
-        {
-          "slug": "neutral-50",
-          "color": "#fafafa",
-          "name": "Neutral 50 (Zinc 50)"
-        },
-        {
-          "slug": "neutral-100",
-          "color": "#f4f4f5",
-          "name": "Neutral 100 (Zinc 100)"
-        },
-        { "slug": "neutral-150", "color": "#ececee", "name": "Neutral 150" },
-        {
-          "slug": "neutral-200",
-          "color": "#e4e4e7",
-          "name": "Neutral 200 (Zinc 200)"
-        },
-        { "slug": "neutral-250", "color": "#dcdce0", "name": "Neutral 250" },
-        {
-          "slug": "neutral-300",
-          "color": "#d4d4d8",
-          "name": "Neutral 300 (Zinc 300)"
-        },
-        {
-          "slug": "neutral-400",
-          "color": "#a1a1aa",
-          "name": "Neutral 400 (Zinc 400)"
-        },
-        {
-          "slug": "neutral-500",
-          "color": "#71717a",
-          "name": "Neutral 500 (Zinc 500)"
-        },
-        {
-          "slug": "neutral-600",
-          "color": "#52525b",
-          "name": "Neutral 600 (Zinc 600)"
-        },
-        {
-          "slug": "neutral-700",
-          "color": "#3f3f46",
-          "name": "Neutral 700 (Zinc 700)"
-        },
-        { "slug": "neutral-750", "color": "#323238", "name": "Neutral 750" },
-        {
-          "slug": "neutral-800",
-          "color": "#27272a",
-          "name": "Neutral 800 (Zinc 800)"
-        },
-        { "slug": "neutral-850", "color": "#1f1f23", "name": "Neutral 850" },
-        {
-          "slug": "neutral-900",
-          "color": "#18181b",
-          "name": "Neutral 900 (Zinc 900)"
-        },
-        {
-          "slug": "neutral-950",
-          "color": "#09090b",
-          "name": "Neutral 950 (Zinc 950)"
-        },
-        { "slug": "neutral-975", "color": "#050507", "name": "Neutral 975" },
-        {
-          "slug": "neutral-1000",
-          "color": "#000000",
-          "name": "Neutral 1000 (Black)"
-        },
+        { "slug": "neutral-0", "color": "#ffffff", "name": "Neutral 0" },
+        { "slug": "neutral-50", "color": "#fafafa", "name": "Neutral 50" },
+        { "slug": "neutral-100", "color": "#f5f5f5", "name": "Neutral 100" },
+        { "slug": "neutral-150", "color": "#ededed", "name": "Neutral 150" },
+        { "slug": "neutral-200", "color": "#e6e6e6", "name": "Neutral 200" },
+        { "slug": "neutral-250", "color": "#dedede", "name": "Neutral 250" },
+        { "slug": "neutral-300", "color": "#d6d6d6", "name": "Neutral 300" },
+        { "slug": "neutral-400", "color": "#a6a6a6", "name": "Neutral 400" },
+        { "slug": "neutral-500", "color": "#757575", "name": "Neutral 500" },
+        { "slug": "neutral-600", "color": "#575757", "name": "Neutral 600" },
+        { "slug": "neutral-700", "color": "#424242", "name": "Neutral 700" },
+        { "slug": "neutral-750", "color": "#363636", "name": "Neutral 750" },
+        { "slug": "neutral-800", "color": "#292929", "name": "Neutral 800" },
+        { "slug": "neutral-850", "color": "#212121", "name": "Neutral 850" },
+        { "slug": "neutral-900", "color": "#1a1a1a", "name": "Neutral 900" },
+        { "slug": "neutral-950", "color": "#0a0a0a", "name": "Neutral 950" },
+        { "slug": "neutral-975", "color": "#050505", "name": "Neutral 975" },
+        { "slug": "neutral-1000", "color": "#000000", "name": "Neutral 1000" },
 
-        {
-          "slug": "primary-50",
-          "color": "#eff6ff",
-          "name": "Primary 50 (Blue 50)"
-        },
-        {
-          "slug": "primary-100",
-          "color": "#dbeafe",
-          "name": "Primary 100 (Blue 100)"
-        },
-        {
-          "slug": "primary-300",
-          "color": "#93c5fd",
-          "name": "Primary 300 (Blue 300)"
-        },
-        {
-          "slug": "primary-400",
-          "color": "#60a5fa",
-          "name": "Primary 400 (Blue 400)"
-        },
-        {
-          "slug": "primary-600",
-          "color": "#2563eb",
-          "name": "Primary 600 (Blue 600)"
-        },
-        {
-          "slug": "primary-700",
-          "color": "#1d4ed8",
-          "name": "Primary 700 (Blue 700)"
-        },
-        {
-          "slug": "primary-800",
-          "color": "#1e40af",
-          "name": "Primary 800 (Blue 800)"
-        },
-        {
-          "slug": "primary-900",
-          "color": "#1e3a8a",
-          "name": "Primary 900 (Blue 900)"
-        },
-        {
-          "slug": "primary-950",
-          "color": "#172554",
-          "name": "Primary 950 (Blue 950)"
-        }
+        { "slug": "primary-50", "color": "#eff6ff", "name": "Primary 50" },
+        { "slug": "primary-100", "color": "#dbeafe", "name": "Primary 100" },
+        { "slug": "primary-300", "color": "#93c5fd", "name": "Primary 300" },
+        { "slug": "primary-400", "color": "#60a5fa", "name": "Primary 400" },
+        { "slug": "primary-600", "color": "#2563eb", "name": "Primary 600" },
+        { "slug": "primary-700", "color": "#1d4ed8", "name": "Primary 700" },
+        { "slug": "primary-800", "color": "#1e40af", "name": "Primary 800" },
+        { "slug": "primary-900", "color": "#1e3a8a", "name": "Primary 900" },
+        { "slug": "primary-950", "color": "#172554", "name": "Primary 950" }
       ]
     },
     "typography": {
