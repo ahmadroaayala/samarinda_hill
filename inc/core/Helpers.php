@@ -77,4 +77,16 @@ class Helpers
       default => 0,
     };
   }
+
+  public static function shift_headings(string $html, int $levels = 1): string
+  {
+    return preg_replace_callback(
+      '/<(\/?)h([1-6])\b([^>]*)>/i',
+      static function (array $matches) use ($levels): string {
+        $new_level = min(6, max(1, (int) $matches[2] + $levels));
+        return "<{$matches[1]}h{$new_level}{$matches[3]}>";
+      },
+      $html
+    );
+  }
 }
