@@ -51,6 +51,12 @@ class Helpers
     self::render("views/{$name}", $args);
   }
 
+  public static function template(string $path, array $args = []): void
+  {
+    $clean_path = ltrim($path, '/');
+    get_template_part("templates/{$clean_path}", null, $args);
+  }
+
   // is valid post
   public static function resolve_post(mixed $post): ?\WP_Post
   {
