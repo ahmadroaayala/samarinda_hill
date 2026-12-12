@@ -8,7 +8,7 @@ if (is_front_page()) {
   return;
 }
 
-$wrapper_classes = $args['wrapper_classes'] ?? '';
+$wrapper_class = $args['wrapper_class'] ?? '';
 $custom_items = $args['items'] ?? null;
 
 $items = [
@@ -44,9 +44,9 @@ $last_index = count($items) - 1;
 
 ?>
 
-<nav aria-label="Breadcrumb" class="<?= esc_attr($wrapper_classes) ?>">
+<nav aria-label="Breadcrumb" class="<?= esc_attr($wrapper_class) ?>">
 
-  <ol class="flex flex-wrap items-center gap-1 text-xs text-on-surface-subtle">
+  <ol class="flex flex-wrap items-center gap-2 text-sm text-on-surface-subtle">
     <?php foreach ($items as $index => $item):
       $is_last = ($index === $last_index);
       ?>
@@ -63,7 +63,8 @@ $last_index = count($items) - 1;
         <?php endif; ?>
 
         <?php if (!$is_last): ?>
-          <i data-lucide="chevron-right" class="w-3 h-3 text-outline shrink-0" aria-hidden="true"></i>
+          <!-- <i data-lucide="chevron-right" class="w-3 h-3 text-outline shrink-0" aria-hidden="true"></i> -->
+          <span>/</span>
         <?php endif; ?>
       </li>
 

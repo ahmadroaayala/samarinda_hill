@@ -9,8 +9,8 @@
 </main>
 
 <!-- Footer Template Here -->
-<footer>
-
+<footer class="py-12 medium:py-16">
+  Footer
 </footer>
 
 </div>
