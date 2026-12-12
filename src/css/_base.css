@@ -11,19 +11,18 @@
     @apply font-sans text-on-surface-variant leading-relaxed bg-surface;
   }
 
-  /* heading tracking */
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
-    @apply font-serif text-on-surface;
+    @apply text-on-surface;
   }
 
   h1,
   .h1 {
-    @apply font-bold text-2xl expanded:text-3xl;
+    @apply font-bold text-2xl expanded:text-3xl large:text-4xl;
   }
 
   h2,

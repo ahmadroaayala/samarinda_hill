@@ -26,6 +26,7 @@ import {
   X,
 } from "lucide";
 import Alpine from "alpinejs";
+import horizontalSlider from "./components/horizontal-slider.js";
 
 const initLucideIcons = () => {
   createIcons({
@@ -67,6 +68,8 @@ const initLucideIcons = () => {
 window.initLucideIcons = initLucideIcons;
 
 window.Alpine = Alpine;
+Alpine.data("horizontalSlider", horizontalSlider);
+
 Alpine.start();
 
 document.addEventListener("DOMContentLoaded", () => {
