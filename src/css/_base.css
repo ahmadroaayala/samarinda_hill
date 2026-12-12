@@ -27,22 +27,22 @@
 
   h2,
   .h2 {
-    @apply font-semibold text-xl expanded:text-2xl;
+    @apply font-semibold text-xl expanded:text-2xl large:text-3xl;
   }
 
   h3,
   .h3 {
-    @apply font-semibold text-lg expanded:text-xl;
+    @apply font-semibold text-lg expanded:text-xl large:text-2xl;
   }
 
   h4,
   .h4 {
-    @apply font-semibold text-base expanded:text-lg;
+    @apply font-semibold text-base expanded:text-lg large:text-xl;
   }
 
   h5,
   .h5 {
-    @apply font-semibold text-base;
+    @apply font-semibold text-base large:text-lg;
   }
 
   h6,
