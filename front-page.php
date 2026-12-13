@@ -78,12 +78,12 @@ $unit_items = array_slice(
 );
 $facility_items = Normalizer::facilities($facility_ids, 'minimal');
 
-get_header();
+get_header(null, ['has_hero' => true]);
 ?>
 
 <!-- HERO MODULE -->
 <?php
-Helpers::module('hero-main', [
+Helpers::template('front-page/hero', [
   'items' => $cluster_items
 ]);
 ?>
