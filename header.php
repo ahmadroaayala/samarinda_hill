@@ -46,10 +46,10 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
       @keydown.escape.window="open = false"
       :class="isTransparent
         ? 'bg-linear-to-b from-overlay/60 to-transparent border-none text-on-overlay'
-        : 'bg-surface-container-lowest border-outline-variant text-on-surface shadow-sm'"
+        : 'bg-surface-light border-outline-variant text-on-surface shadow-sm'"
       class="<?= esc_attr($has_hero ? 'fixed' : 'sticky') ?> z-100 top-0 w-full border-b transition-colors">
 
-      <div class="relative container h-16 flex items-center justify-between gap-4">
+      <div class="relative container-wide h-16 flex items-center justify-between gap-4">
 
         <!-- Left: Brand -->
         <a href="<?= esc_url(home_url('/')) ?>" class="flex items-center gap-2.5 shrink-0">
@@ -61,12 +61,12 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
 
         <!-- Center: Desktop Nav -->
         <nav aria-label="<?= esc_attr__('Navigasi Utama', 'karsa_start') ?>"
-          class="hidden expanded:flex items-center gap-2">
+          class="hidden md:flex items-center gap-2">
           <?php foreach ($nav_items as $item): ?>
             <a
               href="<?= esc_url($item['url']) ?>"
               @click="open = false"
-              class="py-1 px-2 rounded-lg font-medium text-sm transition-all <?= $item['active'] ? ' text-primary bg-primary-container' : 'hover:bg-current/10' ?>">
+              class="py-2 px-4 rounded-lg font-medium text-sm transition-all <?= $item['active'] ? ' text-primary bg-primary-container' : 'hover:bg-current/10' ?>">
               <?= esc_html($item['label']) ?>
             </a>
           <?php endforeach; ?>
@@ -76,7 +76,7 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
         <!-- Right: Desktop CTA & Mobile Trigger -->
         <div class="flex items-center gap-2">
           <a href="<?= esc_url('#') ?>"
-            class="hidden expanded:inline-flex btn btn--primary">
+            class="hidden md:inline-flex btn btn--sm btn--primary">
             <i data-lucide="calendar-plus" class="icon"></i>
             <span class="label"><?= esc_html__('Jadwalkan Survey', 'karsa_start') ?></span>
           </a>
@@ -86,7 +86,7 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
             @click="open = !open"
             :aria-expanded="open"
             aria-label="<?= esc_attr__('Toggle menu', 'karsa_start') ?>"
-            class="expanded:hidden size-10 rounded-lg flex items-center justify-center hover:bg-current/10 transition-colors cursor-pointer">
+            class="md:hidden size-10 rounded-lg flex items-center justify-center hover:bg-current/10 transition-colors cursor-pointer">
             <i x-show="!open" data-lucide="menu" class="size-5"></i>
             <i x-show="open" x-cloak data-lucide="x" class="size-5"></i>
           </button>
@@ -98,14 +98,14 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
           x-show="open"
           x-cloak
           x-transition.origin.top
-          class="expanded:hidden absolute top-full inset-x-4 mt-2 p-4 medium:p-6 rounded-xl bg-surface-container-lowest text-on-surface border border-outline-variant shadow-lg">
+          class="md:hidden absolute top-full inset-x-4 mt-2 p-4 sm:p-6 rounded-xl bg-surface-light text-on-surface border border-outline-variant shadow-lg">
           <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-2">
               <?php foreach ($nav_items as $item): ?>
                 <a
                   href="<?= esc_url($item['url']) ?>"
                   @click="open = false"
-                  class="py-2 hover:px-4 rounded-lg font-medium text-sm transition-all <?= $item['active'] ? 'px-4 text-primary bg-primary-container' : 'hover:bg-surface-container' ?>">
+                  class="py-2 hover:px-4 rounded-lg transition-all <?= $item['active'] ? 'px-4 text-primary bg-primary-container' : 'hover:bg-surface-dark' ?>">
                   <?= esc_html($item['label']) ?>
                 </a>
               <?php endforeach; ?>
