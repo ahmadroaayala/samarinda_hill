@@ -1,0 +1,32 @@
+@layer components {
+  .badge {
+    @apply self-start inline-flex items-center gap-1.5
+      py-1 px-2 rounded-full
+      border border-transparent
+      shrink-0
+      transition-colors;
+
+    & > .label {
+      @apply shrink-0 font-medium text-xs;
+    }
+
+    & > .icon,
+    & > svg {
+      @apply size-3.5 stroke-2;
+    }
+
+    &.badge--primary {
+      @apply bg-primary-container hover:bg-primary-container/80 text-on-primary-container border-transparent;
+    }
+
+    &.badge--neutral {
+    }
+
+    &.badge--secondary {
+    }
+
+    &.badge--glass {
+      @apply bg-glass hover:bg-glass-hover border-glass-border text-on-glass backdrop-blur-md saturate-150;
+    }
+  }
+}
