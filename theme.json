@@ -3,40 +3,11 @@
   "version": 3,
   "settings": {
     "layout": {
-      "contentSize": "60rem",
-      "wideSize": "75rem"
+      "contentSize": "48rem",
+      "wideSize": "80rem"
     },
     "color": {
-      "palette": [
-        { "slug": "neutral-0", "color": "#ffffff", "name": "Neutral 0" },
-        { "slug": "neutral-50", "color": "#fafafa", "name": "Neutral 50" },
-        { "slug": "neutral-100", "color": "#f5f5f5", "name": "Neutral 100" },
-        { "slug": "neutral-150", "color": "#ededed", "name": "Neutral 150" },
-        { "slug": "neutral-200", "color": "#e6e6e6", "name": "Neutral 200" },
-        { "slug": "neutral-250", "color": "#dedede", "name": "Neutral 250" },
-        { "slug": "neutral-300", "color": "#d6d6d6", "name": "Neutral 300" },
-        { "slug": "neutral-400", "color": "#a6a6a6", "name": "Neutral 400" },
-        { "slug": "neutral-500", "color": "#757575", "name": "Neutral 500" },
-        { "slug": "neutral-600", "color": "#575757", "name": "Neutral 600" },
-        { "slug": "neutral-700", "color": "#424242", "name": "Neutral 700" },
-        { "slug": "neutral-750", "color": "#363636", "name": "Neutral 750" },
-        { "slug": "neutral-800", "color": "#292929", "name": "Neutral 800" },
-        { "slug": "neutral-850", "color": "#212121", "name": "Neutral 850" },
-        { "slug": "neutral-900", "color": "#1a1a1a", "name": "Neutral 900" },
-        { "slug": "neutral-950", "color": "#0a0a0a", "name": "Neutral 950" },
-        { "slug": "neutral-975", "color": "#050505", "name": "Neutral 975" },
-        { "slug": "neutral-1000", "color": "#000000", "name": "Neutral 1000" },
-
-        { "slug": "primary-50", "color": "#eff6ff", "name": "Primary 50" },
-        { "slug": "primary-100", "color": "#dbeafe", "name": "Primary 100" },
-        { "slug": "primary-300", "color": "#93c5fd", "name": "Primary 300" },
-        { "slug": "primary-400", "color": "#60a5fa", "name": "Primary 400" },
-        { "slug": "primary-600", "color": "#2563eb", "name": "Primary 600" },
-        { "slug": "primary-700", "color": "#1d4ed8", "name": "Primary 700" },
-        { "slug": "primary-800", "color": "#1e40af", "name": "Primary 800" },
-        { "slug": "primary-900", "color": "#1e3a8a", "name": "Primary 900" },
-        { "slug": "primary-950", "color": "#172554", "name": "Primary 950" }
-      ]
+      "palette": []
     },
     "typography": {
       "fontFamilies": [
@@ -56,79 +27,7 @@
           "slug": "serif"
         }
       ],
-
-      "fontSizes": [
-        {
-          "name": "Extra Extra Small",
-          "slug": "2xs",
-          "size": "0.579rem"
-        },
-        {
-          "name": "Extra Small",
-          "slug": "xs",
-          "size": "0.694rem"
-        },
-        {
-          "name": "Small",
-          "slug": "sm",
-          "size": "0.833rem"
-        },
-        {
-          "name": "Base",
-          "slug": "base",
-          "size": "1rem"
-        },
-        {
-          "name": "Large",
-          "slug": "lg",
-          "size": "1.2rem"
-        },
-        {
-          "name": "Extra Large",
-          "slug": "xl",
-          "size": "1.44rem"
-        },
-        {
-          "name": "2XL",
-          "slug": "2xl",
-          "size": "1.728rem"
-        },
-        {
-          "name": "3XL",
-          "slug": "3xl",
-          "size": "2.074rem"
-        },
-        {
-          "name": "4XL",
-          "slug": "4xl",
-          "size": "2.488rem"
-        },
-        {
-          "name": "5XL",
-          "slug": "5xl",
-          "size": "2.986rem"
-        },
-        {
-          "name": "6XL",
-          "slug": "6xl",
-          "size": "3.583rem"
-        },
-        {
-          "name": "7XL",
-          "slug": "7xl",
-          "size": "4.3rem"
-        },
-        {
-          "name": "8XL",
-          "slug": "8xl",
-          "size": "5.16rem"
-        },
-        {
-          "name": "9XL",
-          "slug": "9xl",
-          "size": "6.192rem"
-        }
-      ]
+      "fontSizes": []
     }
   },
   "styles": {
