@@ -1,0 +1,403 @@
+/* Path: ./theme/_colors.css */
+
+:root {
+  /* HUE  */
+  /* Primary Hue */
+  --brand-l: 0.55;
+  --brand-c: 0.22;
+  --brand-h: 260;
+
+  /* Netural Hue */
+  --neutral-h: var(--brand-h);
+
+  /* Secondary Hue */
+  /* 180 = Complementary | 35 = Analogous | 150 = Split-Complementary */
+  --secondary-offset: 150;
+  --secondary-h: calc(var(--brand-h) + var(--secondary-offset));
+
+  /* Semantic Hues */
+  --success-h: 150; /* Emerald */
+  --warning-h: 98; /* Crisp Yellow */
+  --danger-h: 25; /* Red */
+  --info-h: 240; /* Azure */
+
+  /* Lightness Curve */
+  --step-50-l: 0.972;
+  --step-100-l: 0.935;
+  --step-200-l: 0.865;
+  --step-300-l: 0.77;
+  --step-400-l: 0.675;
+  --step-500-l: 0.615;
+  --step-600-l: 0.555;
+  --step-700-l: 0.48;
+  --step-800-l: 0.395;
+  --step-900-l: 0.31;
+  --step-950-l: 0.225;
+  /* END HUE */
+
+  /* PRIMITIVE */
+  /* Neutral Scale — 16 Steps (0 + half-steps 150, 250, 750, 850) */
+  --neutral-0: oklch(1 0 0);
+  --neutral-50: oklch(0.985 0.003 var(--neutral-h));
+  --neutral-100: oklch(0.965 0.005 var(--neutral-h));
+  --neutral-150: oklch(0.948 0.007 var(--neutral-h));
+  --neutral-200: oklch(0.928 0.009 var(--neutral-h));
+  --neutral-250: oklch(0.908 0.011 var(--neutral-h));
+  --neutral-300: oklch(0.888 0.013 var(--neutral-h));
+  --neutral-400: oklch(0.715 0.016 var(--neutral-h));
+  --neutral-500: oklch(0.56 0.018 var(--neutral-h));
+  --neutral-600: oklch(0.44 0.016 var(--neutral-h));
+  --neutral-700: oklch(0.335 0.014 var(--neutral-h));
+  --neutral-750: oklch(0.295 0.012 var(--neutral-h));
+  --neutral-800: oklch(0.26 0.01 var(--neutral-h));
+  --neutral-850: oklch(0.225 0.009 var(--neutral-h));
+  --neutral-900: oklch(0.19 0.007 var(--neutral-h));
+  --neutral-950: oklch(0.155 0.005 var(--neutral-h));
+
+  /* Primary Scale, anchor at 600 */
+  --primary-50: oklch(
+    var(--step-50-l) calc(var(--brand-c) * 0.07) var(--brand-h)
+  );
+  --primary-100: oklch(
+    var(--step-100-l) calc(var(--brand-c) * 0.16) var(--brand-h)
+  );
+  --primary-200: oklch(
+    var(--step-200-l) calc(var(--brand-c) * 0.34) var(--brand-h)
+  );
+  --primary-300: oklch(
+    var(--step-300-l) calc(var(--brand-c) * 0.59) var(--brand-h)
+  );
+  --primary-400: oklch(
+    var(--step-400-l) calc(var(--brand-c) * 0.82) var(--brand-h)
+  );
+  --primary-500: oklch(
+    var(--step-500-l) calc(var(--brand-c) * 0.95) var(--brand-h)
+  );
+  --primary-600: oklch(var(--brand-l) var(--brand-c) var(--brand-h));
+  --primary-700: oklch(
+    var(--step-700-l) calc(var(--brand-c) * 0.91) var(--brand-h)
+  );
+  --primary-800: oklch(
+    var(--step-800-l) calc(var(--brand-c) * 0.75) var(--brand-h)
+  );
+  --primary-900: oklch(
+    var(--step-900-l) calc(var(--brand-c) * 0.57) var(--brand-h)
+  );
+  --primary-950: oklch(
+    var(--step-950-l) calc(var(--brand-c) * 0.39) var(--brand-h)
+  );
+
+  /* Secondary Scale — Anchor at 400 */
+  --secondary-50: oklch(0.98 0.018 var(--secondary-h));
+  --secondary-100: oklch(0.95 0.045 var(--secondary-h));
+  --secondary-200: oklch(0.895 0.09 var(--secondary-h));
+  --secondary-300: oklch(0.83 0.135 var(--secondary-h));
+  --secondary-400: oklch(0.765 0.165 var(--secondary-h));
+  --secondary-500: oklch(0.695 0.16 var(--secondary-h));
+  --secondary-600: oklch(0.61 0.145 var(--secondary-h));
+  --secondary-700: oklch(0.515 0.125 var(--secondary-h));
+  --secondary-800: oklch(0.42 0.1 var(--secondary-h));
+  --secondary-900: oklch(0.32 0.075 var(--secondary-h));
+  --secondary-950: oklch(0.23 0.05 var(--secondary-h));
+
+  /* Success Scale — Anchor at 600 */
+  --success-50: oklch(var(--step-50-l) 0.015 var(--success-h));
+  --success-100: oklch(var(--step-100-l) 0.04 var(--success-h));
+  --success-200: oklch(var(--step-200-l) 0.08 var(--success-h));
+  --success-300: oklch(var(--step-300-l) 0.125 var(--success-h));
+  --success-400: oklch(var(--step-400-l) 0.155 var(--success-h));
+  --success-500: oklch(var(--step-500-l) 0.17 var(--success-h));
+  --success-600: oklch(var(--step-600-l) 0.175 var(--success-h));
+  --success-700: oklch(var(--step-700-l) 0.155 var(--success-h));
+  --success-800: oklch(var(--step-800-l) 0.125 var(--success-h));
+  --success-900: oklch(var(--step-900-l) 0.095 var(--success-h));
+  --success-950: oklch(var(--step-950-l) 0.065 var(--success-h));
+
+  /* Warning Scale — Anchor at 300 */
+  --warning-50: oklch(0.985 0.02 var(--warning-h));
+  --warning-100: oklch(0.96 0.05 var(--warning-h));
+  --warning-200: oklch(0.915 0.105 var(--warning-h));
+  --warning-300: oklch(0.855 0.155 var(--warning-h));
+  --warning-400: oklch(0.79 0.165 var(--warning-h));
+  --warning-500: oklch(0.715 0.15 var(--warning-h));
+  --warning-600: oklch(0.625 0.13 var(--warning-h));
+  --warning-700: oklch(0.525 0.11 var(--warning-h));
+  --warning-800: oklch(0.425 0.09 var(--warning-h));
+  --warning-900: oklch(0.325 0.065 var(--warning-h));
+  --warning-950: oklch(0.235 0.045 var(--warning-h));
+
+  /* Danger Scale — Anchor at 600 */
+  --danger-50: oklch(var(--step-50-l) 0.015 var(--danger-h));
+  --danger-100: oklch(var(--step-100-l) 0.04 var(--danger-h));
+  --danger-200: oklch(var(--step-200-l) 0.08 var(--danger-h));
+  --danger-300: oklch(var(--step-300-l) 0.135 var(--danger-h));
+  --danger-400: oklch(var(--step-400-l) 0.18 var(--danger-h));
+  --danger-500: oklch(var(--step-500-l) 0.205 var(--danger-h));
+  --danger-600: oklch(var(--step-600-l) 0.215 var(--danger-h));
+  --danger-700: oklch(var(--step-700-l) 0.19 var(--danger-h));
+  --danger-800: oklch(var(--step-800-l) 0.155 var(--danger-h));
+  --danger-900: oklch(var(--step-900-l) 0.12 var(--danger-h));
+  --danger-950: oklch(var(--step-950-l) 0.08 var(--danger-h));
+
+  /* Info Scale — Anchor at 600 */
+  --info-50: oklch(var(--step-50-l) 0.015 var(--info-h));
+  --info-100: oklch(var(--step-100-l) 0.038 var(--info-h));
+  --info-200: oklch(var(--step-200-l) 0.075 var(--info-h));
+  --info-300: oklch(var(--step-300-l) 0.125 var(--info-h));
+  --info-400: oklch(var(--step-400-l) 0.165 var(--info-h));
+  --info-500: oklch(var(--step-500-l) 0.18 var(--info-h));
+  --info-600: oklch(var(--step-600-l) 0.185 var(--info-h));
+  --info-700: oklch(var(--step-700-l) 0.165 var(--info-h));
+  --info-800: oklch(var(--step-800-l) 0.135 var(--info-h));
+  --info-900: oklch(var(--step-900-l) 0.105 var(--info-h));
+  --info-950: oklch(var(--step-950-l) 0.07 var(--info-h));
+  /* END PRIMITIVE */
+
+  /* SEMANTIC ON LIGHT MODE */
+  /* surface */
+  --surface-light: var(--neutral-0);
+  --surface: var(--neutral-50);
+  --surface-dark: var(--neutral-150);
+
+  /* on-surface */
+  --on-surface: var(--neutral-950);
+  --on-surface-variant: var(--neutral-600);
+
+  /* primary */
+  --primary: var(--primary-600);
+  --primary-hover: var(--primary-700);
+  --on-primary: var(--neutral-0);
+  --primary-container: var(--primary-100);
+  --on-primary-container: var(--primary-800);
+
+  /* secondary */
+  --secondary: var(--secondary-400);
+  --secondary-hover: var(--secondary-500);
+  --on-secondary: var(--neutral-950);
+  --secondary-container: var(--secondary-100);
+  --on-secondary-container: var(--secondary-900);
+
+  /* status (success, warning, danger, info) */
+  --success: var(--success-600);
+  --on-success: var(--neutral-0);
+  --success-container: var(--success-100);
+  --on-success-container: var(--success-800);
+
+  --warning: var(--warning-300);
+  --on-warning: var(--neutral-950);
+  --warning-container: var(--warning-100);
+  --on-warning-container: var(--warning-900);
+
+  --danger: var(--danger-600);
+  --on-danger: var(--neutral-0);
+  --danger-container: var(--danger-100);
+  --on-danger-container: var(--danger-800);
+
+  --info: var(--info-600);
+  --on-info: var(--neutral-0);
+  --info-container: var(--info-100);
+  --on-info-container: var(--info-800);
+
+  /* inverse */
+  --inverse-surface: var(--neutral-900);
+  --on-inverse-surface: var(--neutral-50);
+
+  /* glass */
+  --glass: color-mix(in oklch, var(--neutral-0) 75%, transparent);
+  --glass-hover: color-mix(in oklch, var(--neutral-0) 85%, transparent);
+  --glass-border: color-mix(in oklch, var(--neutral-950) 10%, transparent);
+  --on-glass: var(--neutral-950);
+  --on-glass-variant: var(--neutral-700);
+
+  /* overlay */
+  --overlay: var(--neutral-950);
+  --on-overlay: var(--neutral-50);
+
+  /* outline */
+  --outline: var(--neutral-500);
+  --outline-variant: var(--neutral-300);
+  /* END SEMANTIC ON LIGHT MODE */
+
+  /* SHADOW */
+  --shadow-color: var(--neutral-950);
+  --shadow-highlight: color-mix(in oklch, var(--neutral-0) 60%, transparent);
+
+  --shadow-sm: 0 1px 2px 0
+    color-mix(in oklch, var(--shadow-color) 6%, transparent);
+  --shadow-md:
+    0 4px 12px -2px color-mix(in oklch, var(--shadow-color) 8%, transparent),
+    0 2px 4px -2px color-mix(in oklch, var(--shadow-color) 4%, transparent);
+  --shadow-lg:
+    0 16px 32px -6px color-mix(in oklch, var(--shadow-color) 12%, transparent),
+    0 6px 12px -4px color-mix(in oklch, var(--shadow-color) 6%, transparent);
+
+  --shadow-glass:
+    0 8px 24px -4px color-mix(in oklch, var(--shadow-color) 8%, transparent),
+    inset 0 1px 0 0 var(--shadow-highlight);
+  --shadow-glass-lg:
+    0 20px 40px -8px color-mix(in oklch, var(--shadow-color) 14%, transparent),
+    inset 0 1px 0 0 var(--shadow-highlight);
+  /* END SHADOW */
+}
+
+.dark {
+  /* SEMANTIC ON DARK MODE */
+  /* surface  */
+  --surface-light: var(--neutral-850);
+  --surface: var(--neutral-950);
+  --surface-dark: var(--neutral-900);
+
+  /* on-surface */
+  --on-surface: var(--neutral-50);
+  --on-surface-variant: var(--neutral-400);
+
+  /* primary */
+  --primary: var(--primary-400);
+  --primary-hover: var(--primary-300);
+  --on-primary: var(--primary-950);
+  --primary-container: var(--primary-900);
+  --on-primary-container: var(--primary-100);
+
+  /* secondary */
+  --secondary: var(--secondary-400);
+  --secondary-hover: var(--secondary-300);
+  --on-secondary: var(--secondary-950);
+  --secondary-container: var(--secondary-900);
+  --on-secondary-container: var(--secondary-100);
+
+  /* status */
+  --success: var(--success-400);
+  --on-success: var(--success-950);
+  --success-container: var(--success-900);
+  --on-success-container: var(--success-100);
+
+  --warning: var(--warning-300);
+  --on-warning: var(--warning-950);
+  --warning-container: var(--warning-900);
+  --on-warning-container: var(--warning-100);
+
+  --danger: var(--danger-400);
+  --on-danger: var(--danger-950);
+  --danger-container: var(--danger-900);
+  --on-danger-container: var(--danger-100);
+
+  --info: var(--info-400);
+  --on-info: var(--info-950);
+  --info-container: var(--info-900);
+  --on-info-container: var(--info-100);
+
+  /* inverse */
+  --inverse-surface: var(--neutral-100);
+  --on-inverse-surface: var(--neutral-950);
+
+  /* glass */
+  --glass: color-mix(in oklch, var(--neutral-900) 68%, transparent);
+  --glass-hover: color-mix(in oklch, var(--neutral-850) 78%, transparent);
+  --glass-border: color-mix(in oklch, var(--neutral-0) 14%, transparent);
+  --on-glass: var(--neutral-50);
+  --on-glass-variant: var(--neutral-300);
+
+  /* outline */
+  --outline: var(--neutral-500);
+  --outline-variant: var(--neutral-750);
+  /* END SEMANTIC ON DARK MODE */
+
+  /* SHADOW */
+  --shadow-color: oklch(0.04 0.005 var(--neutral-h));
+  --shadow-highlight: color-mix(in oklch, var(--neutral-0) 16%, transparent);
+
+  --shadow-sm:
+    0 1px 3px 0 color-mix(in oklch, var(--shadow-color) 35%, transparent),
+    inset 0 1px 0 0 color-mix(in oklch, var(--neutral-0) 4%, transparent);
+  --shadow-md:
+    0 6px 16px -2px color-mix(in oklch, var(--shadow-color) 45%, transparent),
+    0 2px 6px -2px color-mix(in oklch, var(--shadow-color) 30%, transparent),
+    inset 0 1px 0 0 color-mix(in oklch, var(--neutral-0) 6%, transparent);
+  --shadow-lg:
+    0 20px 38px -6px color-mix(in oklch, var(--shadow-color) 60%, transparent),
+    0 8px 16px -4px color-mix(in oklch, var(--shadow-color) 40%, transparent),
+    inset 0 1px 0 0 color-mix(in oklch, var(--neutral-0) 8%, transparent);
+
+  --shadow-glass:
+    0 8px 28px -4px color-mix(in oklch, var(--shadow-color) 40%, transparent),
+    inset 0 1px 0 0 var(--shadow-highlight);
+  --shadow-glass-lg:
+    0 24px 48px -8px color-mix(in oklch, var(--shadow-color) 55%, transparent),
+    inset 0 1px 0 0 var(--shadow-highlight);
+  /* END SHADOW */
+}
+
+@theme inline {
+  /* Reset */
+  --color-*: initial;
+  --shadow-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --shadow-none: none;
+
+  /* Surface */
+  --color-surface-light: var(--surface-light);
+  --color-surface: var(--surface);
+  --color-surface-dark: var(--surface-dark);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+
+  /* Primary */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+
+  /* Secondary */
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-success-container: var(--success-container);
+  --color-on-success-container: var(--on-success-container);
+
+  --color-warning: var(--warning);
+  --color-on-warning: var(--on-warning);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
+
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-danger-container: var(--danger-container);
+  --color-on-danger-container: var(--on-danger-container);
+
+  --color-info: var(--info);
+  --color-on-info: var(--on-info);
+  --color-info-container: var(--info-container);
+  --color-on-info-container: var(--on-info-container);
+
+  /* Inverse, Glass & Overlay */
+  --color-inverse-surface: var(--inverse-surface);
+  --color-on-inverse-surface: var(--on-inverse-surface);
+
+  --color-glass: var(--glass);
+  --color-glass-hover: var(--glass-hover);
+  --color-glass-border: var(--glass-border);
+  --color-on-glass: var(--on-glass);
+  --color-on-glass-variant: var(--on-glass-variant);
+
+  --color-overlay: var(--overlay);
+  --color-on-overlay: var(--on-overlay);
+
+  /* Outline */
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-glass: var(--shadow-glass);
+  --shadow-glass-lg: var(--shadow-glass-lg);
+}
