@@ -48,43 +48,40 @@ $cluster_map = array_column($slides, 'cluster_id');
   <!-- Directional Scrim: Gelap di belakang teks, terang di sisi arsitektur -->
   <div
     aria-hidden="true"
-    class="absolute inset-0 bg-linear-to-b from-overlay/80 via-overlay/60 to-overlay/80 expanded:bg-linear-to-r expanded:from-overlay/80 expanded:via-overlay/50 expanded:to-overlay/20 pointer-events-none">
+    class="absolute inset-0 bg-linear-to-b from-overlay/80 via-overlay/60 to-overlay/80 md:bg-linear-to-r md:from-overlay/80 md:via-overlay/50 md:to-overlay/20 pointer-events-none">
   </div>
 
-  <div class="relative z-10 container grid grid-cols-1 expanded:grid-cols-12 gap-8 items-center">
+  <div class="relative z-10 container-wide site-grid items-center">
 
     <!-- Left Column: Editorial Headline + CTAs + Trust Points -->
-    <div class="expanded:col-span-7">
-      <div
-        class="badge badge--glass mb-4">
+    <div class="col-span-12 md:col-span-4 lg:col-span-7">
+      <span class="badge badge--glass mb-4">
         <i data-lucide="map-pin" class="icon"></i>
-        <span class="label">
-          <?= esc_html__('Kawasan Hunian Terpadu • Samarinda', 'karsa_start') ?>
-        </span>
-      </div>
+        <span class="label"><?= esc_html__('Kawasan Hunian Terpadu • Samarinda', 'karsa_start') ?></span>
+      </span>
 
       <h1
-        class="max-w-2xl text-on-overlay text-3xl medium:text-4xl expanded:text-5xl leading-tight expanded:leading-[1.125] mb-2">
+        class="text-on-overlay mb-2">
         <?= esc_html__('Ruang Tumbuh Nyaman untuk Setiap Fase Keluarga', 'karsa_start') ?>
       </h1>
 
-      <p class="max-w-2xl text-on-overlay/80 text-base medium:text-lg mb-4">
+      <p class="font-normal text-on-overlay/80 lg:text-h5/[1.6] mb-6">
         <?= esc_html__('Menyatukan hunian tropis kontemporer dengan taman tematik, jalur jogging track, dan sistem keamanan satu pintu 24 jam dalam satu kawasan terpadu.', 'karsa_start') ?>
       </p>
 
       <!-- Primary & Secondary Actions -->
-      <div class="flex flex-wrap items-center gap-4 mb-8">
-        <a href="#showcase-cluster" class="btn btn--inverse">
+      <div class="flex flex-col sm:flex-row items-center gap-4 mb-8">
+        <a href="#showcase-cluster" class="btn btn--inverse self-stretch sm:self-start">
           <span class="label"><?= esc_html__('Jelajahi Cluster', 'karsa_start') ?></span>
           <i data-lucide="arrow-right" class="icon"></i>
         </a>
-        <a href="#kpr-simulator" class="btn btn--inverse btn--outline">
+        <a href="#kpr-simulator" class="btn btn--inverse btn--outline self-stretch sm:self-start">
           <span class="label"><?= esc_html__('Hitung Simulasi KPR', 'karsa_start') ?></span>
         </a>
       </div>
 
       <!-- Trust Strip -->
-      <div class="py-4 border-t border-on-overlay/20 grid grid-cols-3 gap-4 max-w-lg text-on-overlay">
+      <div class="py-4 border-t border-on-overlay/20 grid grid-cols-3 gap-4 max-w-md text-on-overlay">
         <div>
           <p class="h4"><?= esc_html(count($items)) ?>
             <?= esc_html__('Cluster', 'karsa_start') ?>
@@ -105,8 +102,8 @@ $cluster_map = array_column($slides, 'cluster_id');
     </div>
 
     <!-- Right Column: Interactive Unit Spotlight Card -->
-    <div class="expanded:col-span-5 items-center">
-      <div class="w-full max-w-64 mx-auto flex flex-col gap-4 items-center">
+    <div class="col-span-12 md:col-span-4 lg:col-span-5 items-center">
+      <div class="w-full max-w-72 mx-auto flex flex-col gap-4 items-center">
 
         <?php foreach ($slides as $i => $slide):
           $unit = $slide['unit'];
@@ -114,7 +111,7 @@ $cluster_map = array_column($slides, 'cluster_id');
           <article
             x-show="index === <?= (int) $i ?>"
             <?= $i > 0 ? 'style="display: none;"' : '' ?>
-            class="p-2 group w-full bg-glass hover:bg-glass-hover border border-glass-outline-variant hover:border-glass-outline backdrop-blur-md shadow-xl transition-colors rounded-xl overflow-hidden">
+            class="group w-full bg-glass hover:bg-glass-hover border border-glass-border backdrop-blur-md saturate-150 shadow-glass-lg transition-colors rounded-xl overflow-hidden flex flex-col gap-4 p-4 ">
             <div
               x-on:click="next()"
               title="<?= esc_attr__('Klik untuk unit berikutnya', 'karsa_start') ?>"
@@ -133,17 +130,17 @@ $cluster_map = array_column($slides, 'cluster_id');
               <?php endif; ?>
             </div>
 
-            <div class="p-2">
+            <div>
 
-              <h2 class="h4 font-bold text-on-glass">
+              <h2 class="text-h4 font-bold text-on-glass">
                 <?= esc_html($unit['title']) ?>
               </h2>
 
-              <p class="text-sm text-on-glass mb-2">
+              <p class="text-sm text-on-glass mb-3">
                 <?= Format::rupiah($unit['price']) ?>
               </p>
 
-              <a href="<?= esc_url($unit['permalink']) ?>" class="btn btn--primary btn--tonal w-full justify-center">
+              <a href="<?= esc_url($unit['permalink']) ?>" class="btn btn--primary btn--outline w-full justify-center">
                 <span class="label"><?= esc_html__('Lihat Detail Unit', 'karsa_start') ?></span>
               </a>
             </div>
