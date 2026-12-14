@@ -1,14 +1,16 @@
+/* Path: ./_base.css */
+
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-outline, currentColor);
+    border-color: var(--outline-variant, currentColor);
   }
 
   body {
-    @apply font-sans text-on-surface-variant leading-relaxed bg-surface;
+    @apply bg-surface font-sans text-on-surface-variant text-base;
   }
 
   h1,
@@ -19,34 +21,27 @@
   h6 {
     @apply text-on-surface;
   }
-
-  h1,
-  .h1 {
-    @apply font-bold text-2xl expanded:text-3xl large:text-4xl;
+  h1 {
+    @apply text-h1;
   }
 
-  h2,
-  .h2 {
-    @apply font-semibold text-xl expanded:text-2xl large:text-3xl;
+  h2 {
+    @apply text-h2;
   }
 
-  h3,
-  .h3 {
-    @apply font-semibold text-lg expanded:text-xl large:text-2xl;
+  h3 {
+    @apply text-h3;
   }
 
-  h4,
-  .h4 {
-    @apply font-semibold text-base expanded:text-lg large:text-xl;
+  h4 {
+    @apply text-h4;
   }
 
-  h5,
-  .h5 {
-    @apply font-semibold text-base large:text-lg;
+  h5 {
+    @apply text-h5;
   }
 
-  h6,
-  .h6 {
-    @apply font-medium text-base;
+  h6 {
+    @apply text-h6;
   }
 }

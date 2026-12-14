@@ -1,5 +1,5 @@
 /* Path: ./theme/_colors.css */
-
+@custom-variant dark (&:where(.dark, .dark *));
 :root {
   /* HUE  */
   /* Primary Hue */
