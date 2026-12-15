@@ -36,7 +36,46 @@ $highlights = $args['highlights'] ?? [
 ];
 ?>
 
-<section class="py-12 medium:py-16 expanded:py-20 <?= esc_attr($wrapper_class) ?>">
+<section class="py-12 md:py-16 lg:py-20 <?= esc_attr($wrapper_class) ?>">
+  <div class="container-wide">
+
+    <div class="mb-8 site-grid gap-2 sm:gap-5 md:gap-8 items-end">
+      <h2 class="col-span-full sm:col-span-4 md:col-span-5 text-on-surface ">
+        <?= esc_html($title) ?>
+      </h2>
+
+      <?php if (!empty($subtitle)): ?>
+        <p class="col-span-full sm:col-span-4 md:col-span-7 text-on-surface-variant">
+          <?= esc_html($subtitle) ?>
+        </p>
+      <?php endif; ?>
+    </div>
+
+    <div class="site-grid">
+      <img
+        class="col-span-full md:col-span-4 aspect-4/3 sm:aspect-video md:aspect-square object-cover rounded-xl overflow-hidden"
+        src="<?= esc_url($img_url) ?>"
+        alt="<?= esc_attr($title) ?>"
+        loading="lazy"
+        decoding="async">
+
+      <div class="col-span-full md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <?php foreach ($highlights as $i => $highlight): ?>
+
+          <?php Helpers::template('front-page/card-value-proposition', [
+            'icon' => $highlight['icon'] ?? '',
+            'title' => $highlight['title'] ?? '',
+            'description' => $highlight['description'] ?? '',
+          ]) ?> <?php endforeach; ?>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<?php return; ?>
+<section class="py-12 md:py-16 lg:py-20 <?= esc_attr($wrapper_class) ?>">
   <div class="container-wide">
 
     <div
