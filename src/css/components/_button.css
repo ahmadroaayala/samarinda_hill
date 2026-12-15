@@ -30,8 +30,10 @@
 
     /* Variant: Neutral */
     &.btn--neutral {
+      @apply bg-surface-dark text-on-surface border-surface-dark hover:border-outline-variant;
+
       &.btn--outline {
-        @apply bg-transparent hover:bg-surface-dark border-outline-variant hover:border-surface-dark;
+        @apply bg-transparent hover:bg-surface-dark text-on-surface border-outline-variant hover:border-surface-dark;
       }
 
       &.btn--tonal {
