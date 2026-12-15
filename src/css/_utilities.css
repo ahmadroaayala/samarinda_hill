@@ -3,17 +3,16 @@
 /* BREAKPOINT */
 @theme inline {
   --breakpoint-*: initial;
-  --breakpoint-sm: 30rem; /* 480px */
-  --breakpoint-md: 48rem; /* 768px */
-  --breakpoint-lg: 64rem; /* 1024px */
-  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-sm: 33.75rem; /* 520  */
+  --breakpoint-md: 52.5rem; /* 840px  */
+  --breakpoint-lg: 75rem; /* 1200px */
 }
 /* BREAKPOINT END */
 
 /* CONTAINERS */
 @utility container-wide {
   width: 100%;
-  max-width: calc(var(--wp--style--global--wide-size, 80rem) + 3rem);
+  max-width: calc(var(--wp--style--global--wide-size, 75rem) + 3rem);
   margin-inline: auto;
   padding-inline: 1rem;
 
@@ -38,16 +37,16 @@
 @utility site-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1rem; /* 16px (base) */
 
-  @media (width >= theme(--breakpoint-md)) {
+  @media (width >= theme(--breakpoint-sm)) {
     grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 1.25rem; /* 20px (480px+) */
   }
 
-  @media (width >= theme(--breakpoint-lg)) {
+  @media (width >= theme(--breakpoint-md)) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1.5rem; /* 24px (840px+) */
   }
 }
 /* GRID END */
