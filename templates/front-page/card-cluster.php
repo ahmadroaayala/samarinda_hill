@@ -33,7 +33,7 @@ if (empty($cluster))
       <h3 class="text-h5 mb-1">
         <?= esc_html($cluster['title']) ?>
       </h3>
-      <p class="text-sm/[1.6] line-clamp-3">
+      <p class="line-clamp-3">
         <?= esc_html($cluster['excerpt']) ?>
       </p>
     </div>
