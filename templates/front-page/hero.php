@@ -54,7 +54,7 @@ $cluster_map = array_column($slides, 'cluster_id');
   <div class="relative z-10 container-wide site-grid items-center">
 
     <!-- Left Column: Editorial Headline + CTAs + Trust Points -->
-    <div class="col-span-12 md:col-span-4 lg:col-span-7">
+    <div class="col-span-full md:col-span-7">
       <span class="badge badge--glass mb-4">
         <i data-lucide="map-pin" class="icon"></i>
         <span class="label"><?= esc_html__('Kawasan Hunian Terpadu • Samarinda', 'karsa_start') ?></span>
@@ -102,7 +102,7 @@ $cluster_map = array_column($slides, 'cluster_id');
     </div>
 
     <!-- Right Column: Interactive Unit Spotlight Card -->
-    <div class="col-span-12 md:col-span-4 lg:col-span-5 items-center">
+    <div class="col-span-full md:col-span-5 items-center">
       <div class="w-full max-w-72 mx-auto flex flex-col gap-4 items-center">
 
         <?php foreach ($slides as $i => $slide):
