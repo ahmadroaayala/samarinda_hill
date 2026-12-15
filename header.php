@@ -46,7 +46,7 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
       @keydown.escape.window="open = false"
       :class="isTransparent
         ? 'bg-linear-to-b from-overlay/60 to-transparent border-none text-on-overlay'
-        : 'bg-surface-light border-outline-variant text-on-surface shadow-sm'"
+        : 'bg-glass backdrop-blur-md saturate-150 text-on-glass border-glass-border'"
       class="<?= esc_attr($has_hero ? 'fixed' : 'sticky') ?> z-100 top-0 w-full border-b transition-colors">
 
       <div class="relative container-wide h-16 flex items-center justify-between gap-4">
@@ -98,7 +98,7 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
           x-show="open"
           x-cloak
           x-transition.origin.top
-          class="md:hidden absolute top-full inset-x-4 mt-2 p-4 sm:p-6 rounded-xl bg-surface-light text-on-surface border border-outline-variant shadow-lg">
+          class="md:hidden absolute top-full inset-x-4 mt-2 p-5 rounded-xl bg-glass backdrop-blur-md saturate-150 text-on-glass border border-glass-border shadow-glass-lg">
           <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-2">
               <?php foreach ($nav_items as $item): ?>
@@ -111,18 +111,18 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
               <?php endforeach; ?>
             </div>
 
-            <div class="pt-6 border-t border-outline-variant">
 
-              <a
-                href="<?= esc_url('#') ?>"
-                @click="open = false"
-                class="btn btn--primary w-full justify-center">
-                <i data-lucide="calendar-plus" class="size-4"></i>
-                <span class="label">
-                  <?= esc_html__('Jadwalkan Survey', 'karsa_start') ?>
-                </span>
-              </a>
-            </div>
+
+            <a
+              href="<?= esc_url('#') ?>"
+              @click="open = false"
+              class="btn btn--primary w-full justify-center">
+              <i data-lucide="calendar-plus" class="size-4"></i>
+              <span class="label">
+                <?= esc_html__('Jadwalkan Survey', 'karsa_start') ?>
+              </span>
+            </a>
+
         </nav>
 
       </div>
