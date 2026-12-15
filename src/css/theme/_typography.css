@@ -1,0 +1,169 @@
+/* Path: ./theme/_typography.css */
+:root {
+  /* PRIMITIVE */
+  --ratio-min: 1.2;
+  --ratio-max: 1.25;
+
+  --fluid-min: 33.75;
+  --fluid-max: 75;
+
+  /* Scale 1.2 */
+  --scale-min-1: var(--ratio-min); /* 1.200 -> h5 */
+  --scale-min-2: calc(var(--scale-min-1) * var(--ratio-min)); /* 1.440 -> h4 */
+  --scale-min-3: calc(var(--scale-min-2) * var(--ratio-min)); /* 1.728 -> h3 */
+  --scale-min-4: calc(var(--scale-min-3) * var(--ratio-min)); /* 2.074 -> h2 */
+  --scale-min-5: calc(var(--scale-min-4) * var(--ratio-min)); /* 2.488 -> h1 */
+  --scale-min-6: calc(
+    var(--scale-min-5) * var(--ratio-min)
+  ); /* 2.986 -> display */
+
+  /* Scale 1.25 */
+  --scale-max-1: var(--ratio-max); /* 1.250 -> h5 */
+  --scale-max-2: calc(var(--scale-max-1) * var(--ratio-max)); /* 1.563 -> h4 */
+  --scale-max-3: calc(var(--scale-max-2) * var(--ratio-max)); /* 1.953 -> h3 */
+  --scale-max-4: calc(var(--scale-max-3) * var(--ratio-max)); /* 2.441 -> h2 */
+  --scale-max-5: calc(var(--scale-max-4) * var(--ratio-max)); /* 3.052 -> h1 */
+  --scale-max-6: calc(
+    var(--scale-max-5) * var(--ratio-max)
+  ); /* 3.815 -> display */
+
+  /* PRIMITIVE END */
+
+  /* FONT SIZE */
+  --font-size-2xs: 0.625rem; /* 10px */
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.875rem; /* ~13.33px */
+  --font-size-base: 1rem; /* 16px */
+  --font-size-h6: 1rem; /* 16px */
+
+  --font-size-h5: clamp(
+    calc(var(--scale-min-1) * 1rem),
+    calc(
+      var(--scale-min-1) * 1rem + (var(--scale-max-1) - var(--scale-min-1)) *
+        (
+          (100vw - var(--fluid-min) * 1rem) /
+            (var(--fluid-max) - var(--fluid-min))
+        )
+    ),
+    calc(var(--scale-max-1) * 1rem)
+  );
+
+  --font-size-h4: clamp(
+    calc(var(--scale-min-2) * 1rem),
+    calc(
+      var(--scale-min-2) * 1rem + (var(--scale-max-2) - var(--scale-min-2)) *
+        (
+          (100vw - var(--fluid-min) * 1rem) /
+            (var(--fluid-max) - var(--fluid-min))
+        )
+    ),
+    calc(var(--scale-max-2) * 1rem)
+  );
+
+  --font-size-h3: clamp(
+    calc(var(--scale-min-3) * 1rem),
+    calc(
+      var(--scale-min-3) * 1rem + (var(--scale-max-3) - var(--scale-min-3)) *
+        (
+          (100vw - var(--fluid-min) * 1rem) /
+            (var(--fluid-max) - var(--fluid-min))
+        )
+    ),
+    calc(var(--scale-max-3) * 1rem)
+  );
+
+  --font-size-h2: clamp(
+    calc(var(--scale-min-4) * 1rem),
+    calc(
+      var(--scale-min-4) * 1rem + (var(--scale-max-4) - var(--scale-min-4)) *
+        (
+          (100vw - var(--fluid-min) * 1rem) /
+            (var(--fluid-max) - var(--fluid-min))
+        )
+    ),
+    calc(var(--scale-max-4) * 1rem)
+  );
+
+  --font-size-h1: clamp(
+    calc(var(--scale-min-5) * 1rem),
+    calc(
+      var(--scale-min-5) * 1rem + (var(--scale-max-5) - var(--scale-min-5)) *
+        (
+          (100vw - var(--fluid-min) * 1rem) /
+            (var(--fluid-max) - var(--fluid-min))
+        )
+    ),
+    calc(var(--scale-max-5) * 1rem)
+  );
+
+  --font-size-display: clamp(
+    calc(var(--scale-min-6) * 1rem),
+    calc(
+      var(--scale-min-6) * 1rem + (var(--scale-max-6) - var(--scale-min-6)) *
+        (
+          (100vw - var(--fluid-min) * 1rem) /
+            (var(--fluid-max) - var(--fluid-min))
+        )
+    ),
+    calc(var(--scale-max-6) * 1rem)
+  );
+  /* FONT SIZE END */
+}
+@theme inline {
+  --text-*: initial;
+
+  --text-2xs: var(--font-size-2xs);
+  --text-2xs--line-height: 1.25;
+  --text-2xs--letter-spacing: 0.04em;
+  --text-2xs--font-weight: 400;
+
+  --text-xs: var(--font-size-xs);
+  --text-xs--line-height: 1.4;
+  --text-xs--letter-spacing: 0.01em;
+  --text-xs--font-weight: 400;
+
+  --text-sm: var(--font-size-sm);
+  --text-sm--line-height: 1.45;
+  --text-sm--letter-spacing: 0em;
+  --text-sm--font-weight: 400;
+
+  --text-base: var(--font-size-base);
+  --text-base--line-height: 1.6;
+  --text-base--letter-spacing: 0em;
+  --text-base--font-weight: 400;
+
+  --text-h6: var(--font-size-h6);
+  --text-h6--line-height: 1.4;
+  --text-h6--letter-spacing: 0em;
+  --text-h6--font-weight: 600;
+
+  --text-h5: var(--font-size-h5);
+  --text-h5--line-height: 1.45;
+  --text-h5--letter-spacing: 0em;
+  --text-h5--font-weight: 600;
+
+  --text-h4: var(--font-size-h4);
+  --text-h4--line-height: 1.35;
+  --text-h4--letter-spacing: -0.005em;
+  --text-h4--font-weight: 600;
+
+  --text-h3: var(--font-size-h3);
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
+
+  --text-h2: var(--font-size-h2);
+  --text-h2--line-height: 1.25;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 700;
+
+  --text-h1: var(--font-size-h1);
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 700;
+
+  --text-display: var(--font-size-display);
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+}
