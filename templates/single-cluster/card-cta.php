@@ -21,14 +21,14 @@ $price = $args['price'] ?? 0;
     </span>
   </div>
 
-  <div class="flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
 
-    <a class="btn btn--primary" href="#">
+    <a class="btn btn--primary self-stretch" href="#">
       <span class="label">
         <?= esc_html__('Konsultasi', 'karsa_start') ?>
       </span>
     </a>
-    <a class="btn btn--primary btn--outline" href="#units">
+    <a class="btn btn--primary btn--outline self-stretch" href="#units">
       <span class="label">
         <?= esc_html__('Lihat unit', 'karsa_start') ?>
       </span>

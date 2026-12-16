@@ -32,7 +32,7 @@ if (empty($facilities))
         @click="scrollByCard(-1)"
         :disabled="!canScrollLeft"
         aria-label="<?= esc_attr__('Geser unit ke kiri', 'karsa_start') ?>"
-        class="btn btn--sm btn--secondary btn--tonal">
+        class="btn btn--sm btn--neutral">
         <i data-lucide="chevron-left" class="icon"></i>
       </button>
 
@@ -41,7 +41,7 @@ if (empty($facilities))
         @click="scrollByCard(1)"
         :disabled="!canScrollRight"
         aria-label="<?= esc_attr__('Geser unit ke kanan', 'karsa_start') ?>"
-        class="btn btn--sm btn--secondary btn--tonal">
+        class="btn btn--sm btn--neutral">
         <i data-lucide="chevron-right" class="icon"></i>
       </button>
     </div>

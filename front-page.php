@@ -90,8 +90,8 @@ Helpers::template('front-page/hero', [
 
 <!-- CLUSTER MODULE -->
 <?php
-Helpers::module('showcase-cluster', [
-  'wrapper_class' => 'bg-surface-bright',
+Helpers::template('front-page/showcase-cluster', [
+  'wrapper_class' => 'bg-surface-light',
   'archive_url' => get_post_type_archive_link('cluster'),
   'items' => $cluster_items
 ]);
@@ -99,8 +99,8 @@ Helpers::module('showcase-cluster', [
 
 <!-- VALUE PROPOSITION & ACCESSIBILITY -->
 <?php
-Helpers::module(
-  'value-proposition',
+Helpers::template(
+  'front-page/value-proposition',
   ['img_url' => $cluster_items[1]['thumbnail_url'] ?? $cluster_items[0]['thumbnail_url']]
 );
 ?>

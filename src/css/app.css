@@ -5,6 +5,8 @@
 @import "./theme/_typography.css";
 @import "./_base.css";
 @import "./_components.css";
+@import "./components/_badge.css";
+@import "./components/_button.css";
 @import "./_utilities.css";
 @import "./_custom.css" layer(utilities);
 

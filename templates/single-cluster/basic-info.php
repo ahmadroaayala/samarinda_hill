@@ -33,7 +33,7 @@ if (empty($title))
     <?php if (!empty($features)): ?>
       <div class="flex flex-wrap gap-3">
         <?php foreach ($features as $feature): ?>
-          <span class="badge badge--secondary">
+          <span class="badge badge--neutral">
             <span class="label">
               <?= esc_html($feature['name']); ?>
             </span>

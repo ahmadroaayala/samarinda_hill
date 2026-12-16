@@ -1,132 +1,4 @@
 @layer components {
-  .btn {
-    @apply shrink-0 self-start inline-flex items-center justify-center gap-2
-      h-10 px-4 rounded-full
-      border border-transparent
-      select-none cursor-pointer transition-colors
-      disabled:opacity-60 disabled:pointer-events-none;
-
-    & > .icon,
-    & > svg {
-      @apply size-4 stroke-2 shrink-0;
-    }
-
-    & > .label {
-      @apply shrink-0 font-medium text-sm;
-    }
-
-    &.btn--sm {
-      @apply h-8;
-    }
-
-    &.btn--lg {
-      @apply h-12;
-    }
-
-    /* Variant: Neutral */
-    &.btn--neutral {
-      @apply bg-surface-container-high hover:bg-surface-container-highest text-on-surface border-outline-variant;
-
-      &.btn--outline {
-        @apply bg-transparent hover:bg-surface-container text-on-surface border-outline hover:border-on-surface;
-      }
-
-      &.btn--tonal {
-        @apply bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface border-transparent;
-      }
-
-      &.btn--ghost {
-        @apply bg-transparent hover:bg-surface-container text-on-surface-variant hover:text-on-surface border-transparent;
-      }
-    }
-
-    /* Variant: Primary */
-
-    &.btn--primary {
-      @apply bg-primary hover:bg-primary-hover text-on-primary border-primary hover:border-primary-hover;
-
-      &.btn--outline {
-        @apply bg-transparent hover:bg-primary/20 text-primary hover:text-primary-hover border-primary hover:border-primary-hover;
-      }
-
-      &.btn--tonal {
-        @apply bg-primary-container hover:bg-primary-hover text-on-primary-container hover:text-on-primary border-primary-container hover:border-primary-hover;
-      }
-
-      &.btn--ghost {
-        @apply bg-transparent hover:bg-primary/10 text-primary hover:text-primary-hover border-transparent;
-      }
-    }
-
-    /* Variant: Secondary */
-    &.btn--secondary {
-      @apply bg-secondary hover:bg-secondary-hover text-on-secondary border-secondary hover:border-secondary-hover;
-
-      &.btn--outline {
-        @apply bg-transparent hover:bg-secondary-container text-on-secondary-container border-secondary hover:border-secondary-hover;
-      }
-
-      &.btn--tonal {
-        @apply bg-secondary-container hover:bg-secondary text-on-secondary-container hover:text-on-secondary border-secondary-container hover:border-secondary;
-      }
-
-      &.btn--ghost {
-        @apply bg-transparent hover:bg-secondary-container/70 text-on-secondary-container border-transparent;
-      }
-    }
-
-    /* Variant: Inverse */
-    &.btn--inverse {
-      @apply bg-on-overlay hover:bg-surface-bright text-overlay border-on-overlay hover:border-surface-bright;
-
-      &.btn--outline {
-        @apply bg-transparent hover:bg-on-overlay/15 text-on-overlay border-on-overlay/70 hover:border-on-overlay;
-      }
-
-      &.btn--ghost {
-        @apply bg-transparent hover:bg-on-overlay/15 text-on-overlay border-transparent;
-      }
-    }
-
-    /* Variant: Transparent / Glass */
-    &.btn--glass {
-      @apply bg-glass hover:bg-glass-hover text-on-glass border-glass-outline-variant hover:border-glass-outline backdrop-blur-sm;
-    }
-  }
-
-  .badge {
-    @apply self-start inline-flex items-center gap-1.5
-      h-6 px-2 rounded-full
-      border border-transparent
-      shrink-0
-      transition-colors;
-
-    & > .label {
-      @apply shrink-0 font-medium text-xs;
-    }
-
-    & > .icon,
-    & > svg {
-      @apply size-3.5 stroke-2;
-    }
-
-    &.badge--primary {
-      @apply bg-primary-container hover:bg-primary-container/80 text-on-primary-container border-transparent;
-    }
-
-    &.badge--neutral {
-      @apply bg-surface-container-high hover:bg-surface-container-highest text-on-surface border-outline-variant;
-    }
-
-    &.badge--secondary {
-      @apply bg-secondary-container hover:bg-secondary-container/80 text-on-secondary-container border-transparent;
-    }
-
-    &.badge--glass {
-      @apply bg-glass hover:bg-glass-hover text-on-glass border-glass-outline-variant hover:border-glass-outline backdrop-blur-sm;
-    }
-  }
-
   /* FORM AND INPUT */
   .input-group {
     @apply w-full flex flex-row items-center justify-between gap-2;
@@ -137,23 +9,23 @@
   }
 
   .input-wrapper {
-    @apply bg-surface-container-low flex items-center border border-outline-variant/60 rounded-lg overflow-hidden group-hover:border-outline focus-within:border-primary;
+    @apply bg-surface flex items-center border border-outline-variant/60 rounded-lg overflow-hidden group-hover:border-outline focus-within:border-primary;
 
     > .input-wrapper__label {
       @apply shrink-0 inline-flex py-1.5 px-2.5 text-sm text-on-surface select-none;
     }
 
     > .input-text {
-      @apply w-full min-w-0 bg-surface-container-lowest py-1.5 px-2.5 outline-none font-medium text-on-surface text-sm tabular-nums;
+      @apply w-full min-w-0 bg-surface-light py-1.5 px-2.5 outline-none font-medium text-on-surface text-sm tabular-nums;
     }
 
     > .input-number {
-      @apply w-full min-w-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none bg-surface-container-lowest py-1.5 px-2.5 outline-none font-medium text-on-surface text-sm tabular-nums;
+      @apply w-full min-w-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none bg-surface-light py-1.5 px-2.5 outline-none font-medium text-on-surface text-sm tabular-nums;
     }
   }
 
   .card-simulation-review {
-    @apply border border-outline-variant p-4 medium:p-6 flex flex-col gap-3 rounded-2xl;
+    @apply border border-outline-variant p-4 md:p-6 flex flex-col gap-3 rounded-2xl;
 
     > .lists {
       @apply flex flex-col gap-2 text-sm;
@@ -182,7 +54,7 @@
   }
 
   .card-installment-review {
-    @apply bg-primary-container p-4 medium:p-6 flex flex-col gap-3 rounded-2xl;
+    @apply bg-primary-container p-4 md:p-6 flex flex-col gap-3 rounded-2xl;
 
     > .lists {
       @apply flex flex-col gap-2;
