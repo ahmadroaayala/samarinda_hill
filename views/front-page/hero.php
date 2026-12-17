@@ -9,10 +9,6 @@ use KarsaStart\Core\Format;
 $items = $args['items'] ?? [];
 $total_clusters = (int) ($args['total_clusters'] ?? 0);
 
-if (empty($items)) {
-  return;
-}
-
 $total_items = count($items);
 ?>
 
