@@ -1,5 +1,6 @@
 <?php
-// Path: app/Core/Helpers.php
+declare(strict_types=1);
+
 namespace KarsaStart\Core;
 
 class Helpers
@@ -25,9 +26,52 @@ class Helpers
     return !isset($name) ? '' : get_theme_file_uri("public/images/{$name}.{$format}");
   }
 
-  public static function view(string $path, string|null $name = null, array $args = []): void
+  public static function render(string $path, array $args = []): void
   {
     $trimmed_path = ltrim($path, '/');
-    get_template_part("views/{$trimmed_path}", $name, $args);
+    get_template_part("views/{$trimmed_path}", null, $args);
+  }
+
+  public static function baseQueryArgs(string $post_type, array $args = []): array
+  {
+    $query_args = [
+      'post_type' => $post_type,
+      'post_status' => 'publish',
+      'posts_per_page' => 6,
+    ];
+
+    // limit
+    $limit = (int) ($args['limit'] ?? 0);
+    if ($limit === -1 || $limit > 0) {
+      $query_args['posts_per_page'] = $limit;
+    }
+
+    // sort
+    $sort = $args['sort'] ?? 'latest';
+    switch ($sort) {
+      case 'price_asc':
+      case 'price_desc':
+        $meta_query['price_clause'] = [
+          'key' => 'price',
+          'type' => 'NUMERIC',
+        ];
+        $query_args['orderby'] = [
+          'price_clause' => $sort === 'price_desc' ? 'DESC' : 'ASC',
+          'title' => 'ASC',
+        ];
+        break;
+      case 'title_asc':
+      case 'title_desc':
+        $query_args['orderby'] = ['title' => $sort === 'title_asc' ? 'ASC' : 'DESC'];
+        break;
+      case 'latest':
+      case 'oldest':
+      default:
+        $query_args['orderby'] = ['date' => $sort === 'oldest' ? 'ASC' : 'DESC'];
+        break;
+    }
+
+    return $query_args;
+
   }
 }
