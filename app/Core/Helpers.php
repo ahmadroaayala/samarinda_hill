@@ -39,6 +39,7 @@ class Helpers
       'post_status' => 'publish',
       'posts_per_page' => 6,
     ];
+    $meta_query = [];
 
     // limit
     $limit = (int) ($args['limit'] ?? 0);
@@ -47,7 +48,8 @@ class Helpers
     }
 
     // sort
-    $sort = $args['sort'] ?? 'latest';
+    $sort = \is_string($args['sort'] ?? null) ? $args['sort'] : 'date_desc';
+
     switch ($sort) {
       case 'price_asc':
       case 'price_desc':
@@ -60,15 +62,25 @@ class Helpers
           'title' => 'ASC',
         ];
         break;
+
       case 'title_asc':
       case 'title_desc':
-        $query_args['orderby'] = ['title' => $sort === 'title_asc' ? 'ASC' : 'DESC'];
+        $query_args['orderby'] = [
+          'title' => $sort === 'title_asc' ? 'ASC' : 'DESC',
+        ];
         break;
-      case 'latest':
-      case 'oldest':
+
+      case 'date_desc':
+      case 'date_asc':
       default:
-        $query_args['orderby'] = ['date' => $sort === 'oldest' ? 'ASC' : 'DESC'];
+        $query_args['orderby'] = [
+          'date' => $sort === 'date_asc' ? 'ASC' : 'DESC',
+        ];
         break;
+    }
+
+    if (!empty($meta_query)) {
+      $query_args['meta_query'] = $meta_query;
     }
 
     return $query_args;
