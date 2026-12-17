@@ -1,29 +1,30 @@
 <?php
 /**
- * View: Root Header
+ * Name: Root Header
+ * File Name: header.php
  * @package KarsaStart
  */
 
 $nav_items = [
   [
-    'url' => get_post_type_archive_link('cluster'),
-    'label' => __('Cluster', 'karsa_start'),
+    'permalink' => get_post_type_archive_link('cluster'),
+    'title' => __('Cluster', 'karsa_start'),
     'active' => is_post_type_archive('cluster') || is_singular('cluster'),
   ],
   [
-    'url' => get_post_type_archive_link('unit'),
-    'label' => __('Unit', 'karsa_start'),
+    'permalink' => get_post_type_archive_link('unit'),
+    'title' => __('Unit', 'karsa_start'),
     'active' => is_post_type_archive('unit') || is_singular('unit'),
   ],
   [
-    'url' => get_post_type_archive_link('facility'),
-    'label' => __('Fasilitas', 'karsa_start'),
+    'permalink' => get_post_type_archive_link('facility'),
+    'title' => __('Fasilitas', 'karsa_start'),
     'active' => is_post_type_archive('facility') || is_singular('facility'),
   ],
 
 ];
 
-$has_hero = (bool) ($args['has_hero'] ?? is_front_page());
+$has_hero = $args['has_hero'] ?? false;
 
 ?>
 <!DOCTYPE html>
@@ -41,13 +42,12 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
   <div id="page" class="relative min-h-screen flex flex-col">
 
     <header
-      x-data="floatingHeader(<?= $has_hero ? 'true' : 'false' ?>)"
+      id="header"
+      x-data="headerMenu(<?= $has_hero ? 'true' : 'false' ?>)"
       @scroll.window.passive="checkScroll()"
       @keydown.escape.window="open = false"
-      :class="isTransparent
-        ? 'bg-linear-to-b from-overlay/60 to-transparent border-none text-on-overlay'
-        : 'bg-glass backdrop-blur-md saturate-150 text-on-glass border-glass-border'"
-      class="<?= esc_attr($has_hero ? 'fixed' : 'sticky') ?> z-100 top-0 w-full border-b transition-colors">
+      :class="scrolled ? 'bg-surface-light': 'bg-surface'"
+      class="<?= esc_attr($has_hero ? 'fixed' : 'sticky') ?> z-100 top-0 w-full border-b border-b-outline-variant transition-colors text-on-surface">
 
       <div class="relative container-wide h-16 flex items-center justify-between gap-4">
 
@@ -64,10 +64,10 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
           class="hidden md:flex items-center gap-2">
           <?php foreach ($nav_items as $item): ?>
             <a
-              href="<?= esc_url($item['url']) ?>"
+              href="<?= esc_url($item['permalink']) ?>"
               @click="open = false"
               class="py-2 px-4 rounded-lg font-medium text-sm transition-all <?= $item['active'] ? ' text-primary bg-primary-container' : 'hover:bg-current/10' ?>">
-              <?= esc_html($item['label']) ?>
+              <?= esc_html($item['title']) ?>
             </a>
           <?php endforeach; ?>
 
@@ -98,15 +98,15 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
           x-show="open"
           x-cloak
           x-transition.origin.top
-          class="md:hidden absolute top-full inset-x-4 mt-2 p-5 rounded-xl bg-glass backdrop-blur-md saturate-150 text-on-glass border border-glass-border shadow-glass-lg">
+          class="md:hidden absolute inset-x-4 top-full p-6 rounded-xl bg-surface-light text-on-surface border border-outline-varient shadow-lg">
           <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-2">
               <?php foreach ($nav_items as $item): ?>
                 <a
-                  href="<?= esc_url($item['url']) ?>"
+                  href="<?= esc_url($item['permalink']) ?>"
                   @click="open = false"
                   class="py-2 hover:px-4 rounded-lg transition-all <?= $item['active'] ? 'px-4 text-primary bg-primary-container' : 'hover:bg-surface-dark' ?>">
-                  <?= esc_html($item['label']) ?>
+                  <?= esc_html($item['title']) ?>
                 </a>
               <?php endforeach; ?>
             </div>
@@ -127,24 +127,5 @@ $has_hero = (bool) ($args['has_hero'] ?? is_front_page());
 
       </div>
     </header>
-
-    <script>
-      function floatingHeader(hasHero) {
-        return {
-          hasHero,
-          open: false,
-          scrolled: false,
-          init() {
-            this.checkScroll();
-          },
-          get isTransparent() {
-            return this.hasHero && !this.scrolled;
-          },
-          checkScroll() {
-            this.scrolled = window.scrollY > 16;
-          },
-        };
-      }
-    </script>
 
     <main id="content" class="flex-1 flex flex-col">

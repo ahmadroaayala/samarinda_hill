@@ -26,7 +26,6 @@ import {
   X,
 } from "lucide";
 import Alpine from "alpinejs";
-import horizontalSlider from "./components/horizontal-slider.js";
 
 const initLucideIcons = () => {
   createIcons({
@@ -68,7 +67,73 @@ const initLucideIcons = () => {
 window.initLucideIcons = initLucideIcons;
 
 window.Alpine = Alpine;
-Alpine.data("horizontalSlider", horizontalSlider);
+Alpine.data("horizontalSlider", () => ({
+  canScrollLeft: false,
+  canScrollRight: false,
+  ro: null,
+
+  init() {
+    const el = this.$refs.track;
+    if (!el) return;
+
+    this.updateScrollState();
+    this.ro = new ResizeObserver(() => this.updateScrollState());
+    this.ro.observe(el);
+  },
+
+  destroy() {
+    this.ro?.disconnect();
+  },
+
+  updateScrollState() {
+    const el = this.$refs.track;
+    if (!el) return;
+
+    this.canScrollLeft = el.scrollLeft > 2;
+    this.canScrollRight =
+      Math.ceil(el.scrollLeft + el.clientWidth) < el.scrollWidth - 2;
+  },
+
+  scrollByCard(direction) {
+    const el = this.$refs.track;
+    if (!el) return;
+
+    const card = el.firstElementChild;
+    const parsedGap = parseFloat(getComputedStyle(el).columnGap);
+    const gap = Number.isNaN(parsedGap) ? 16 : parsedGap;
+    const step = card ? card.offsetWidth + gap : el.clientWidth * 0.75;
+
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  },
+}));
+
+Alpine.data("headerMenu", (hasHero = false) => ({
+  hasHero,
+  open: false,
+  scrolled: false,
+  init() {
+    this.checkScroll();
+  },
+  get isFloating() {
+    return this.hasHero && !this.scrolled;
+  },
+  checkScroll() {
+    this.scrolled = window.scrollY > 16;
+  },
+}));
+
+Alpine.data("cardSlider", (total = 0) => ({
+  total,
+  index: 0,
+  next() {
+    if (this.total <= 1) return;
+    this.index = (this.index + 1) % this.total;
+  },
+  prev() {
+    if (this.total <= 1) return;
+    this.index = (this.index - 1 + this.total) % this.total;
+  },
+}));
 
 Alpine.start();
 
