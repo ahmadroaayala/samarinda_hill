@@ -3,78 +3,28 @@ declare(strict_types=1);
 
 namespace KarsaStart\Models;
 
+use KarsaStart\Core\Helpers;
 use WP_Query;
 
 class ClusterModel
 {
-  private static ?array $navCache = null;
-  public static function getNavList(): array
+  public static function getMany(array $args = []): array
   {
-    if (self::$navCache !== null) {
-      return self::$navCache;
-    }
+    $query_args = Helpers::baseQueryArgs('cluster', $args);
 
-    $query = new WP_Query([
-      'post_type' => 'cluster',
-      'posts_per_page' => -1,
-      'post_status' => 'publish',
-      'orderby' => [
-        'menu_order' => 'ASC',
-        'title' => 'ASC'
-      ],
-      'no_found_rows' => true,
-      'update_post_term_cache' => false,
-    ]);
+    $query = new WP_Query($query_args);
 
-    if (!$query->have_posts()) {
-      self::$navCache = [];
-      return self::$navCache;
-    }
-
-    $items = [];
-    while ($query->have_posts()) {
-      $query->the_post();
-      $id = get_the_ID();
-
-      $items[] = [
-        'id' => $id,
-        'title' => get_the_title($id),
-        'permalink' => (string) get_permalink($id),
-      ];
-    }
-    wp_reset_postdata();
-
-    self::$navCache = $items;
-
-    return self::$navCache;
-  }
-
-  public static function getWithUnits(int $limit = 3, int $units_per_cluster = 3): array
-  {
-    $query = new WP_Query([
-      'post_type' => 'cluster',
-      'post_status' => 'publish',
-      'posts_per_page' => $limit,
-      'orderby' => 'title',
-      'order' => 'ASC',
-      'no_found_rows' => true,
-    ]);
-
-    if (!$query->have_posts()) {
+    if (empty($query->posts)) {
       return [];
     }
 
     $items = [];
-    while ($query->have_posts()) {
-      $query->the_post();
-      $data = self::normalize(get_the_ID());
-      $data['units'] = UnitModel::getByCluster($data['id'], $units_per_cluster);
+    foreach ($query->posts as $item) {
+      $data = self::normalize($item->ID);
       $items[] = $data;
     }
-
-    wp_reset_postdata();
-
     return $items;
+
   }
 
   private static function normalize(int $id): array

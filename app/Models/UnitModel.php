@@ -3,53 +3,51 @@ declare(strict_types=1);
 
 namespace KarsaStart\Models;
 
+use KarsaStart\Core\Helpers;
 use WP_Query;
 
 class UnitModel
 {
-  public static function getByCluster(int $cluster_id, $limit = 6, string $order = 'ASC'): array
+  public static function getMany(array $args = []): array
   {
-    $order = strtoupper($order) === 'DESC' ? 'DESC' : 'ASC';
+    $query_args = Helpers::baseQueryArgs('unit', $args);
+    $meta_query = $query_args['meta_query'] ?? [];
 
-    $query = new WP_Query([
-      'post_type' => 'unit',
-      'post_status' => 'publish',
-      'posts_per_page' => $limit,
-      'no_found_rows' => true,
-      'meta_query' => [
-        [
-          'key' => 'availability_status',
-          'value' => 'ready',
-          'compare' => '=',
-        ],
-        [
-          'key' => 'parent_cluster',
-          'value' => $cluster_id,
-          'compare' => '=',
-        ],
-        'price_clause' => [
-          'key' => 'price',
-          'type' => 'NUMERIC',
-        ],
-      ],
-      'orderby' => [
-        'price_clause' => $order,
-        'title' => 'ASC',
-      ],
-    ]);
+    // in a cluster
+    $cluster_id = (int) ($args['cluster_id'] ?? 0);
+    if ($cluster_id > 0) {
+      $meta_query[] = [
+        'key' => 'parent_cluster',
+        'value' => $cluster_id,
+      ];
+    }
 
-    if (!$query->have_posts()) {
+    // status
+    $status = $args['status'] ?? '';
+    if (!empty($status)) {
+      $meta_query[] = [
+        'key' => 'availability_status',
+        'value' => $status,
+        'compare' => '=',
+      ];
+    }
+
+    // Update meta_query
+    if (!empty($meta_query)) {
+      $query_args['meta_query'] = $meta_query;
+    }
+
+    $query = new WP_Query($query_args);
+
+    if (empty($query->posts)) {
       return [];
     }
 
     $items = [];
-    while ($query->have_posts()) {
-      $query->the_post();
-      $data = self::normalize(get_the_ID());
+    foreach ($query->posts as $item) {
+      $data = self::normalize($item->ID);
       $items[] = $data;
     }
-    wp_reset_postdata();
-
     return $items;
   }
 
