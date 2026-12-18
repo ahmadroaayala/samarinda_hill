@@ -60,6 +60,12 @@ class UnitModel
       'permalink' => get_permalink($id),
       'thumbnail_url' => get_the_post_thumbnail_url($id, 'medium_large') ?: '',
       'price' => get_field('price', $id) ?: 0,
+      'specs' => [
+        'land_area' => get_field('land_area', $id),
+        'building_area' => get_field('building_area', $id),
+        'bedrooms' => get_field('bedrooms', $id),
+        'bathrooms' => get_field('bathrooms', $id),
+      ]
     ];
   }
 }
