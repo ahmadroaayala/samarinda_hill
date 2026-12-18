@@ -36,6 +36,17 @@ $has_hero = $args['has_hero'] ?? false;
   <link rel="profile" href="https://gmpg.org/xfn/11">
   <link rel="pingback" href="<?php bloginfo('pingback_url'); ?>">
   <?php wp_head(); ?>
+
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved ? saved === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+      } catch (e) { }
+    })();
+  </script>
 </head>
 
 <body <?php body_class(); ?>>
@@ -74,12 +85,26 @@ $has_hero = $args['has_hero'] ?? false;
         </nav>
 
         <!-- Right: Desktop CTA & Mobile Trigger -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-4">
           <a href="<?= esc_url('#') ?>"
-            class="hidden md:inline-flex btn btn--sm btn--primary">
+            class="hidden md:inline-flex btn btn--primary btn--outline">
             <i data-lucide="calendar-plus" class="icon"></i>
             <span class="label"><?= esc_html__('Jadwalkan Survey', 'karsa_start') ?></span>
           </a>
+
+          <button
+            type="button"
+            x-data="switchTheme"
+            x-on:click="toggle()"
+            :aria-pressed="isDark.toString()"
+            class="cursor-pointer size-10 bg-transparent hover:bg-surface-dark border border-outline-variant rounded-full inline-flex items-center justify-center">
+            <span class="inline-flex dark:hidden">
+              <i data-lucide="moon" class="size-4.5"></i>
+            </span>
+            <span class="hidden dark:inline-flex">
+              <i data-lucide="sun" class="size-4.5"></i>
+            </span>
+          </button>
 
           <button
             type="button"
@@ -110,8 +135,6 @@ $has_hero = $args['has_hero'] ?? false;
                 </a>
               <?php endforeach; ?>
             </div>
-
-
 
             <a
               href="<?= esc_url('#') ?>"

@@ -20,8 +20,10 @@ import {
   MapPin,
   Maximize2,
   Menu,
+  Moon,
   Phone,
   ShieldCheck,
+  Sun,
   Trees,
   X,
 } from "lucide";
@@ -60,6 +62,9 @@ const initLucideIcons = () => {
       Building2,
       Map,
       CalendarPlus,
+      // switchTheme
+      Sun,
+      Moon,
     },
   });
 };
@@ -67,6 +72,51 @@ const initLucideIcons = () => {
 window.initLucideIcons = initLucideIcons;
 
 window.Alpine = Alpine;
+Alpine.data("switchTheme", () => ({
+  isDark: false,
+  _media: null,
+  _onSystemChange: null,
+
+  init() {
+    this.isDark = document.documentElement.classList.contains("dark");
+
+    this._media = window.matchMedia("(prefers-color-scheme: dark)");
+    this._onSystemChange = (event) => {
+      if (!this.getSavedTheme()) {
+        this.apply(event.matches, false);
+      }
+    };
+    this._media.addEventListener("change", this._onSystemChange);
+  },
+
+  destroy() {
+    this._media?.removeEventListener("change", this._onSystemChange);
+  },
+
+  getSavedTheme() {
+    try {
+      return localStorage.getItem("theme");
+    } catch {
+      return null;
+    }
+  },
+
+  apply(dark, persist = true) {
+    this.isDark = dark;
+    document.documentElement.classList.toggle("dark", dark);
+
+    if (persist) {
+      try {
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      } catch {}
+    }
+  },
+
+  toggle() {
+    this.apply(!this.isDark);
+  },
+}));
+
 Alpine.data("horizontalSlider", () => ({
   canScrollLeft: false,
   canScrollRight: false,
