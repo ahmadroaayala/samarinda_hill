@@ -1,0 +1,195 @@
+@layer components {
+  .kpr-simulator {
+    @apply rounded-3xl overflow-clip grid md:grid-cols-[20rem_1fr] gap-4 md:gap-6 p-5 md:p-6 bg-surface border border-outline-variant/40 shadow-sm;
+
+    .form-wrapper {
+      @apply min-w-0 md:sticky md:top-16 self-start py-5 md:py-6 flex flex-col gap-6;
+    }
+
+    .wrapper__title {
+      @apply text-h4 text-center;
+    }
+
+    .separator {
+      @apply border-b border-b-outline-variant/60;
+    }
+
+    .form {
+      @apply flex flex-col gap-6;
+    }
+
+    .form-section {
+      @apply flex flex-col gap-4;
+    }
+
+    .form-section__title {
+      @apply font-semibold uppercase text-2xs text-primary;
+    }
+
+    .form-list {
+      @apply flex flex-col gap-4;
+    }
+
+    .form-group {
+      @apply w-full flex flex-row items-center justify-between gap-2;
+
+      .form-group__label {
+        @apply shrink-0 text-sm;
+      }
+    }
+
+    .input-wrapper {
+      @apply flex items-center h-9 bg-surface-light border border-outline-variant rounded-lg overflow-hidden group-hover:border-outline focus-within:border-primary;
+
+      &.price {
+        @apply w-48;
+      }
+      &.percent {
+        @apply w-20;
+      }
+      &.year {
+        @apply w-28;
+      }
+
+      > .input-wrapper__label {
+        @apply shrink-0 inline-flex items-center bg-surface-dark h-full px-3 text-xs text-on-surface select-none;
+      }
+
+      > .input {
+        @apply w-full min-w-0 h-full px-3 bg-surface-light outline-none text-on-surface text-sm tabular-nums;
+
+        &.text-number {
+          @apply text-right;
+        }
+        &.number {
+          @apply text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none;
+        }
+        &.select {
+          @apply appearance-none;
+
+          > .option {
+            @apply bg-surface-light text-on-surface;
+          }
+        }
+      }
+    }
+
+    .result-wrapper {
+      @apply min-w-0 p-5 md:p-6 bg-surface-light rounded-xl overflow-hidden border border-outline-variant/60 shadow-md flex flex-col gap-6;
+    }
+    .slider-wrapper {
+      @apply flex flex-col gap-2;
+
+      > .slider {
+        @apply block w-full;
+      }
+      > .slider-info {
+        @apply flex items-center justify-between px-1;
+
+        > .label-value {
+          @apply text-xs text-on-surface-variant/60;
+        }
+        > .current-value {
+          @apply font-medium text-sm text-on-surface tabular-nums;
+        }
+      }
+    }
+
+    .scheme {
+      @apply bg-surface-dark p-2 rounded-xl flex flex-row gap-2;
+    }
+    .btn-scheme {
+      @apply cursor-pointer flex-1 py-1 bg-transparent hover:bg-surface font-medium text-on-surface-variant hover:text-on-surface text-xs rounded-md transition-colors;
+    }
+    .btn-scheme--active {
+      @apply bg-surface-light hover:bg-surface-light text-on-surface;
+    }
+
+    .active-scheme {
+      @apply flex flex-col gap-4;
+    }
+
+    .step {
+      @apply p-4 rounded-xl bg-transparent border border-outline-variant/60 flex flex-col gap-2;
+    }
+
+    .step-header {
+      @apply flex items-baseline justify-between gap-2;
+    }
+    .step-header__title {
+      @apply font-semibold text-xs text-on-surface;
+    }
+    .step-header__btn {
+      @apply text-2xs font-medium text-danger hover:underline cursor-pointer;
+    }
+
+    .step-content {
+      @apply grid grid-cols-2 gap-4;
+    }
+  }
+
+  .result {
+  }
+  .result-section {
+  }
+  .result-section__title {
+  }
+
+  /* FORM AND INPUT */
+
+  .card-simulation-review {
+    @apply border border-outline-variant p-4 md:p-6 flex flex-col gap-3 rounded-2xl;
+
+    > .lists {
+      @apply flex flex-col gap-2 text-sm;
+
+      > .list {
+        @apply flex items-center justify-between gap-2;
+
+        > .label {
+          @apply text-on-surface-variant truncate;
+        }
+        > .value {
+          @apply shrink-0 font-medium text-on-surface tabular-nums;
+        }
+      }
+    }
+
+    > .result {
+      @apply flex items-center justify-between gap-3 pt-3 border-t border-outline-variant/60 text-sm;
+      > .label {
+        @apply font-medium text-on-surface truncate;
+      }
+      > .value {
+        @apply shrink-0 font-semibold text-primary tabular-nums;
+      }
+    }
+  }
+
+  .card-installment-review {
+    @apply bg-primary-container p-4 md:p-6 flex flex-col gap-3 rounded-2xl;
+
+    > .lists {
+      @apply flex flex-col gap-2;
+      > .list {
+        @apply flex-1 flex gap-2 items-center justify-between;
+
+        > .info {
+          @apply flex flex-col;
+
+          > .period {
+            @apply text-xs text-on-primary-container/60;
+          }
+
+          > .interest {
+            @apply font-medium text-sm text-on-primary-container;
+          }
+        }
+
+        > .monthly-payment {
+          @apply font-semibold text-sm text-on-primary-container tabular-nums;
+        }
+      }
+    }
+  }
+}
