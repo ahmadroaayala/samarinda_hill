@@ -28,8 +28,8 @@ $simulator_config = wp_json_encode([
 
     <?php Helpers::render('front-page/components/showcase-header', [
       'wrapper_class' => 'col-span-full sm:col-start-2 sm:col-span-6 md:col-start-3 md:col-span-8',
-      'title' => __('Simulasikan KPR', 'karsa_start'),
-      'subtitle' => __('Cek estimasi pembiayaan kredit rumah dengan kalkulator KPR.', 'karsa_start')
+      'title' => __('Simulasikan KPR', 'karsa-start'),
+      'subtitle' => __('Cek estimasi pembiayaan kredit rumah dengan kalkulator KPR.', 'karsa-start')
     ]); ?>
 
     <!-- INPUT-OUTPUT CONTAINER -->
@@ -37,14 +37,14 @@ $simulator_config = wp_json_encode([
 
       <!-- INPUT -->
       <div class="form-wrapper">
-        <h3 class="wrapper__title"><?= esc_html__('Isi Rencana KPR', 'karsa_start') ?></h3>
+        <h3 class="wrapper__title"><?= esc_html__('Isi Rencana KPR', 'karsa-start') ?></h3>
 
         <form @submit.prevent class="form">
 
           <!-- PRICE AND DP -->
           <div class="form-section">
             <span class="form-section__title">
-              <?= esc_html__('Harga dan Uang Muka', 'karsa_start') ?>
+              <?= esc_html__('Harga dan Uang Muka', 'karsa-start') ?>
             </span>
 
             <div class="form-list">
@@ -52,7 +52,7 @@ $simulator_config = wp_json_encode([
                 <!-- UNIT PRESET -->
                 <div class="group form-group">
                   <label for="unitPreset" class="form-group__label">
-                    <?= esc_html__('Tipe unit', 'karsa_start') ?>
+                    <?= esc_html__('Tipe unit', 'karsa-start') ?>
                   </label>
 
                   <div class="input-wrapper option relative">
@@ -62,7 +62,7 @@ $simulator_config = wp_json_encode([
                       x-model="selectedUnitId"
                       @change="onUnitChange()">
                       <option value="" class="option">
-                        <?= esc_html__('Input manual', 'karsa_start') ?>
+                        <?= esc_html__('Input manual', 'karsa-start') ?>
                       </option>
                       <?php foreach ($unit_options as $unit): ?>
                         <option
@@ -85,7 +85,7 @@ $simulator_config = wp_json_encode([
               <!-- PRICE -->
               <div class="group form-group">
                 <label for="price" class="form-group__label">
-                  <?= esc_html__('Harga', 'karsa_start') ?>
+                  <?= esc_html__('Harga', 'karsa-start') ?>
                 </label>
 
                 <div class="input-wrapper price">
@@ -104,7 +104,7 @@ $simulator_config = wp_json_encode([
               <div class="flex flex-col gap-3">
                 <div class="group form-group">
                   <label for="dp" class="form-group__label">
-                    <?= esc_html__('Uang muka', 'karsa_start') ?>
+                    <?= esc_html__('Uang muka', 'karsa-start') ?>
                   </label>
 
                   <div class="input-wrapper percent">
@@ -127,7 +127,7 @@ $simulator_config = wp_json_encode([
                   <input
                     type="range"
                     id="dpSlider"
-                    aria-label="<?= esc_attr__('Persentase uang muka', 'karsa_start') ?>"
+                    aria-label="<?= esc_attr__('Persentase uang muka', 'karsa-start') ?>"
                     min="0"
                     max="90"
                     step="5"
@@ -151,14 +151,14 @@ $simulator_config = wp_json_encode([
           <!-- SCHEME AND PERIOD -->
           <div class="form-section">
             <span class="form-section__title">
-              <?= esc_html__('Skema bunga dan Tenor Cicilan', 'karsa_start') ?>
+              <?= esc_html__('Skema bunga dan Tenor Cicilan', 'karsa-start') ?>
             </span>
 
             <div class="form-list">
               <div
                 class="scheme"
                 role="group"
-                aria-label="<?= esc_attr__('Skema bunga KPR', 'karsa_start') ?>">
+                aria-label="<?= esc_attr__('Skema bunga KPR', 'karsa-start') ?>">
 
                 <button
                   type="button"
@@ -167,7 +167,7 @@ $simulator_config = wp_json_encode([
                   :class="scheme === 'fixed' ? 'btn-scheme--active':''"
                   :aria-pressed="(scheme === 'fixed').toString()"
                   @click="scheme='fixed'">
-                  <?= esc_html__('Fix', 'karsa_start') ?>
+                  <?= esc_html__('Fix', 'karsa-start') ?>
                 </button>
 
                 <button
@@ -177,7 +177,7 @@ $simulator_config = wp_json_encode([
                   :class="scheme === 'tiered' ? 'btn-scheme--active':''"
                   :aria-pressed="(scheme === 'tiered').toString()"
                   @click="scheme = 'tiered'">
-                  <?= esc_html__('Berjenjang', 'karsa_start') ?>
+                  <?= esc_html__('Berjenjang', 'karsa-start') ?>
                 </button>
               </div>
 
@@ -186,7 +186,7 @@ $simulator_config = wp_json_encode([
                 <!-- Fix interest -->
                 <div class="group form-group">
                   <label for="fixedRate" class="form-group__label">
-                    <?= esc_html__('Bunga fix', 'karsa_start') ?>
+                    <?= esc_html__('Bunga fix', 'karsa-start') ?>
                   </label>
                   <div class="input-wrapper percent">
                     <input
@@ -205,7 +205,7 @@ $simulator_config = wp_json_encode([
                 <!-- Fix period -->
                 <div class="group form-group">
                   <label for="fixedPeriod" class="form-group__label">
-                    <?= esc_html__('Masa bunga fix', 'karsa_start') ?>
+                    <?= esc_html__('Masa bunga fix', 'karsa-start') ?>
                   </label>
                   <div class="input-wrapper year">
                     <input
@@ -218,7 +218,7 @@ $simulator_config = wp_json_encode([
                       x-model.number="fixed.years"
                       @change="fixed.years = clamp(fixed.years, 1, period)">
                     <span class="input-wrapper__label">
-                      <?= esc_html__('Tahun', 'karsa_start') ?>
+                      <?= esc_html__('Tahun', 'karsa-start') ?>
                     </span>
                   </div>
                 </div>
@@ -226,7 +226,7 @@ $simulator_config = wp_json_encode([
                 <!-- Floating interest -->
                 <div x-show="fixed.years < period" class="group form-group">
                   <label for="floatingRate" class="form-group__label">
-                    <?= esc_html__('Bunga floating', 'karsa_start') ?>
+                    <?= esc_html__('Bunga floating', 'karsa-start') ?>
                   </label>
                   <div class="input-wrapper percent">
                     <input
@@ -251,14 +251,14 @@ $simulator_config = wp_json_encode([
                       <span class="step-header__title" x-text="`Tahap ${index + 1}`"></span>
                       <button type="button" x-show="tiered.steps.length > 1" @click="removeTierStep(index)"
                         class="step-header__btn">
-                        <?= esc_html__('Hapus', 'karsa_start') ?>
+                        <?= esc_html__('Hapus', 'karsa-start') ?>
                       </button>
                     </div>
 
                     <div class="step-content">
                       <div class="group flex flex-col gap-1">
                         <label :for="`tier-rate-${index}`" class="text-2xs text-on-surface-variant">
-                          <?= esc_html__('Bunga / tahun', 'karsa_start') ?>
+                          <?= esc_html__('Bunga / tahun', 'karsa-start') ?>
                         </label>
                         <div class="input-wrapper w-full">
                           <input
@@ -276,7 +276,7 @@ $simulator_config = wp_json_encode([
 
                       <div class="group flex flex-col gap-1">
                         <label :for="`tier-years-${index}`" class="text-2xs text-on-surface-variant">
-                          <?= esc_html__('Durasi', 'karsa_start') ?>
+                          <?= esc_html__('Durasi', 'karsa-start') ?>
                         </label>
                         <div class="input-wrapper w-full">
                           <input
@@ -289,7 +289,7 @@ $simulator_config = wp_json_encode([
                             x-model.number="step.years"
                             @change="step.years = clamp(step.years, 1, period)">
                           <span class="input-wrapper__label">
-                            <?= esc_html__('Tahun', 'karsa_start') ?>
+                            <?= esc_html__('Tahun', 'karsa-start') ?>
                           </span>
                         </div>
                       </div>
@@ -302,14 +302,14 @@ $simulator_config = wp_json_encode([
                   x-show="tiered.steps.length < 5 && tieredUsedYears < period"
                   @click="addTierStep()"
                   class="py-2 px-4 rounded-lg border border-dashed border-outline-variant hover:border-primary text-xs font-medium text-primary transition-colors cursor-pointer">
-                  + <?= esc_html__('Tambah tahap', 'karsa_start') ?>
+                  + <?= esc_html__('Tambah tahap', 'karsa-start') ?>
                 </button>
 
                 <div x-show="tieredUsedYears < period"
                   class="group form-group pt-2 border-t border-outline-variant/40">
                   <div class="flex flex-col">
                     <label for="tieredFloatingRate" class="form-group__label">
-                      <?= esc_html__('Bunga floating', 'karsa_start') ?>
+                      <?= esc_html__('Bunga floating', 'karsa-start') ?>
                     </label>
                     <span
                       class="text-2xs text-on-surface-variant tabular-nums"
@@ -336,7 +336,7 @@ $simulator_config = wp_json_encode([
               <div class="flex flex-col gap-3">
                 <div class="group form-group">
                   <label for="period" class="form-group__label">
-                    <?= esc_html__('Tenor KPR', 'karsa_start') ?>
+                    <?= esc_html__('Tenor KPR', 'karsa-start') ?>
                   </label>
 
                   <div class="input-wrapper year">
@@ -350,7 +350,7 @@ $simulator_config = wp_json_encode([
                       x-model.number="period"
                       @change="onPeriodChange()">
                     <span class="input-wrapper__label">
-                      <?= esc_html__('Tahun', 'karsa_start') ?>
+                      <?= esc_html__('Tahun', 'karsa-start') ?>
                     </span>
                   </div>
                 </div>
@@ -360,7 +360,7 @@ $simulator_config = wp_json_encode([
                   <input
                     type="range"
                     id="periodSlider"
-                    aria-label="<?= esc_attr__('Tenor KPR dalam tahun', 'karsa_start') ?>"
+                    aria-label="<?= esc_attr__('Tenor KPR dalam tahun', 'karsa-start') ?>"
                     min="5"
                     max="30"
                     step="1"
@@ -384,48 +384,48 @@ $simulator_config = wp_json_encode([
       <!-- OUTPUT -->
       <div class="result-wrapper">
         <h3 class="wrapper__title">
-          <?= esc_html(__('Hasil Simulasi', 'karsa_start')) ?>
+          <?= esc_html(__('Hasil Simulasi', 'karsa-start')) ?>
         </h3>
 
         <!-- Review -->
-        <div class="card-simulation-review">
-          <h4 class="text-base">
-            <?= esc_html__('Ringkasan pembiayaan', 'karsa_start') ?>
+        <div class="review review-simulation">
+          <h4 class="review__title">
+            <?= esc_html__('Ringkasan pembiayaan', 'karsa-start') ?>
           </h4>
 
-          <ul class="lists">
+          <ul class="review__lists">
             <!-- Price -->
-            <li class="list">
-              <span class="label"><?= esc_html__('Harga properti', 'karsa_start'); ?></span>
-              <span class="value" x-text="formatRupiah(price)"></span>
+            <li class="review__list">
+              <span class="review__list-label"><?= esc_html__('Harga properti', 'karsa-start'); ?></span>
+              <span class="review__list-value" x-text="formatRupiah(price)"></span>
             </li>
 
             <!-- DP -->
-            <li class="list">
-              <span class="label">
-                <?= esc_html__('Uang muka ', 'karsa_start'); ?>(<span x-text="formatPercent(dpPercent)"></span>)
+            <li class="review__list">
+              <span class="review__list-label">
+                <?= esc_html__('Uang muka ', 'karsa-start'); ?>(<span x-text="formatPercent(dpPercent)"></span>)
               </span>
-              <span class="value" x-text="'- ' + formatRupiah(dpAmount)"></span>
+              <span class="review__list-value" x-text="'- ' + formatRupiah(dpAmount)"></span>
             </li>
 
             <!-- Principal -->
-            <li class="list">
-              <span class="label"><?= esc_html__('Pokok pinjaman', 'karsa_start') ?></span>
-              <span class="value" x-text="formatRupiah(principalAmount)"></span>
+            <li class="review__list">
+              <span class="review__list-label"><?= esc_html__('Pokok pinjaman', 'karsa-start') ?></span>
+              <span class="review__list-value" x-text="formatRupiah(principalAmount)"></span>
             </li>
 
             <!-- Period -->
-            <li class="list">
-              <span class="label"><?= esc_html__('Jangka waktu cicilan', 'karsa_start') ?></span>
-              <span class="value" x-text="`${period} tahun (${totalMonth} bulan)`"></span>
+            <li class="review__list">
+              <span class="review__list-label"><?= esc_html__('Jangka waktu cicilan', 'karsa-start') ?></span>
+              <span class="review__list-value" x-text="`${period} tahun (${totalMonth} bulan)`"></span>
             </li>
 
             <!-- Scheme -->
-            <li class="list">
-              <span class="label"><?= esc_html__('Skema suku bunga', 'karsa_start') ?></span>
+            <li class="review__list">
+              <span class="review__list-label"><?= esc_html__('Skema suku bunga', 'karsa-start') ?></span>
 
               <span
-                class="value"
+                class="review__list-value"
                 x-show="scheme === 'fixed'"
                 x-text="fixedScheme.fixPeriod.years < period
                   ? `Fix ${formatPercent(fixedScheme.fixPeriod.rate)} (${fixedScheme.fixPeriod.years} tahun) + floating ${formatPercent(fixedScheme.floatingPeriod.rate)}`
@@ -433,60 +433,64 @@ $simulator_config = wp_json_encode([
               </span>
 
               <span
-                class="value"
+                class="review__list-value"
                 x-show="scheme === 'tiered'"
                 x-text="`Berjenjang (${tieredScheme.steps.length} tahap)`">
               </span>
             </li>
           </ul>
 
-          <div class="result">
-            <span class="label"><?= esc_html__('Total pembayaran', 'karsa_start') ?></span>
-            <span class="value" x-text="formatRupiah(activeTotalPayment)"></span>
+          <div class="review__result">
+            <span class="review__result-label"><?= esc_html__('Total pembayaran', 'karsa-start') ?></span>
+            <span class="review__result-value" x-text="formatRupiah(activeTotalPayment)"></span>
           </div>
         </div>
 
         <!-- Installment -->
-        <div class="card-installment-review">
-          <h4 class="text-base text-on-primary-container">
-            <?= esc_html__('Simulasi cicilan', 'karsa_start') ?>
+        <div class="review review-installment">
+          <h4 class="review__title">
+            <?= esc_html__('Simulasi cicilan', 'karsa-start') ?>
           </h4>
 
           <!-- Fixed -->
-          <ul class="lists" x-show="scheme === 'fixed'">
-            <li class="list">
-              <div class="info">
-                <span class="period" x-text="`Tahun 1 s/d tahun ke-${fixedScheme.fixPeriod.years}`"></span>
-                <span class="interest" x-text="`Bunga ${formatPercent(fixedScheme.fixPeriod.rate)}`"></span>
+          <ul class="review__lists" x-show="scheme === 'fixed'">
+            <li class="review__list">
+              <div class="list-info">
+                <span class="list-info__period" x-text="`Tahun 1 s/d tahun ke-${fixedScheme.fixPeriod.years}`"></span>
+                <span class="list-info__interest" x-text="`Bunga ${formatPercent(fixedScheme.fixPeriod.rate)}`"></span>
               </div>
-              <span x-text="formatRupiah(fixedScheme.fixPeriod.monthlyPayment)" class="monthly-payment"></span>
+              <span x-text="formatRupiah(fixedScheme.fixPeriod.monthlyPayment)"
+                class="list-info__monthly-payment"></span>
             </li>
-            <li x-show="fixedScheme.fixPeriod.years < period" class="list">
-              <div class="info">
-                <span class="period" x-text="`Tahun ${fixedScheme.fixPeriod.years + 1} s/d tahun ke-${period}`"></span>
-                <span class="interest" x-text="`Bunga ${formatPercent(fixedScheme.floatingPeriod.rate)}`"></span>
+            <li x-show="fixedScheme.fixPeriod.years < period" class="review__list">
+              <div class="list-info">
+                <span class="list-info__period"
+                  x-text="`Tahun ${fixedScheme.fixPeriod.years + 1} s/d tahun ke-${period}`"></span>
+                <span class="list-info__interest"
+                  x-text="`Bunga ${formatPercent(fixedScheme.floatingPeriod.rate)}`"></span>
               </div>
-              <span x-text="formatRupiah(fixedScheme.floatingPeriod.monthlyPayment)" class="monthly-payment"></span>
+              <span x-text="formatRupiah(fixedScheme.floatingPeriod.monthlyPayment)"
+                class="list-info__monthly-payment"></span>
             </li>
           </ul>
 
           <!-- Tiered -->
-          <ul class="lists" x-show="scheme === 'tiered'">
+          <ul class="review__lists" x-show="scheme === 'tiered'">
             <template x-for="(step, index) in tieredScheme.steps" :key="index">
-              <li class="list">
-                <div class="info">
+              <li class="review__list">
+                <div class="list-info">
                   <span
-                    class="period"
+                    class="list-info__period"
                     x-text="step.startYear === step.endYear
                       ? `Tahun ke-${step.startYear}`
                       : `Tahun ${step.startYear} s/d tahun ke-${step.endYear}`">
                   </span>
                   <span
-                    class="interest"
+                    class="list-info__interest"
                     x-text="`${step.label} • Bunga ${formatPercent(step.rate)}`">
                   </span>
                 </div>
-                <span x-text="formatRupiah(step.monthlyPayment)" class="monthly-payment"></span>
+                <span x-text="formatRupiah(step.monthlyPayment)" class="list-info__monthly-payment"></span>
               </li>
             </template>
           </ul>
@@ -494,33 +498,34 @@ $simulator_config = wp_json_encode([
         </div>
 
         <!-- First payment estimation -->
-        <div
-          class="card-simulation-review">
-          <h4 class="text-base">
-            <?= esc_html__('Estimasi pembayaran cicilan pertama', 'karsa_start') ?>
+        <div class="review review-simulation">
+          <h4 class="review__title">
+            <?= esc_html__('Estimasi pembayaran cicilan pertama', 'karsa-start') ?>
           </h4>
 
-          <ul class="lists">
-            <li class="list">
-              <span class="label"><?= esc_html__('Uang muka', 'karsa_start') ?></span>
-              <span x-text="formatRupiah(dpAmount)" class="value"></span>
+          <ul class="review__lists">
+            <li class="review__list">
+              <span class="review__list-label"><?= esc_html__('Uang muka', 'karsa-start') ?></span>
+              <span x-text="formatRupiah(dpAmount)" class="review__list-value"></span>
             </li>
 
-            <li class="list">
-              <span class="label"><?= esc_html__('Cicilan pertama', 'karsa_start') ?></span>
-              <span x-text="formatRupiah(activeFirstMonthlyPayment)" class="value"></span>
+            <li class="review__list">
+              <span class="review__list-label"><?= esc_html__('Cicilan pertama', 'karsa-start') ?></span>
+              <span x-text="formatRupiah(activeFirstMonthlyPayment)" class="review__list-value"></span>
             </li>
 
-            <li class="list">
-              <span class="label"><?= esc_html__('Estimasi biaya lainnya (6%)', 'karsa_start') ?></span>
-              <span x-text="formatRupiah(principalAmount * 0.06)" class="value"></span>
+            <li class="review__list">
+              <span class="review__list-label"><?= esc_html__('Estimasi biaya lainnya (6%)', 'karsa-start') ?></span>
+              <span x-text="formatRupiah(principalAmount * 0.06)" class="review__list-value"></span>
             </li>
           </ul>
 
-          <div class="result">
-            <span class="label"><?= esc_html__('Estimasi pembayaran pertama', 'karsa_start') ?></span>
+          <div class="review__result">
+            <span class="review__result-label">
+              <?= esc_html__('Estimasi pembayaran pertama', 'karsa-start') ?>
+            </span>
             <span
-              class="value"
+              class="review__result-value"
               x-text="formatRupiah(dpAmount + activeFirstMonthlyPayment + (principalAmount * 0.06))">
             </span>
           </div>
@@ -529,7 +534,7 @@ $simulator_config = wp_json_encode([
         <div class="flex justify-center">
           <a href="#" class="btn btn--primary">
             <i class="icon" data-lucide="phone"></i>
-            <span class="label"><?= esc_html(__('Konsultasi KPR', 'karsa_start')) ?></span>
+            <span class="label"><?= esc_html(__('Konsultasi KPR', 'karsa-start')) ?></span>
           </a>
         </div>
       </div>

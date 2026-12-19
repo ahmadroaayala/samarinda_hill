@@ -74,9 +74,6 @@
       }
     }
 
-    .result-wrapper {
-      @apply min-w-0 p-5 md:p-6 bg-surface-light rounded-xl overflow-hidden border border-outline-variant/60 shadow-md flex flex-col gap-6;
-    }
     .slider-wrapper {
       @apply flex flex-col gap-2;
 
@@ -128,68 +125,73 @@
     }
   }
 
-  .result {
-  }
-  .result-section {
-  }
-  .result-section__title {
+  .result-wrapper {
+    @apply min-w-0 p-5 md:p-6 bg-surface-light rounded-xl overflow-hidden border border-outline-variant/60 shadow-md flex flex-col gap-6;
   }
 
-  /* FORM AND INPUT */
+  .review {
+    @apply p-5 flex flex-col gap-4 rounded-xl;
+  }
+  .review__title {
+    @apply font-medium text-base;
+  }
 
-  .card-simulation-review {
-    @apply border border-outline-variant p-4 md:p-6 flex flex-col gap-3 rounded-2xl;
+  .review__lists {
+    @apply flex flex-col gap-2;
+  }
+  .review__list {
+    @apply flex-1 flex gap-2 items-center justify-between;
+  }
+  .review__list-label {
+    @apply text-xs truncate;
+  }
+  .review__list-value {
+    @apply shrink-0 font-medium text-sm;
+  }
 
-    > .lists {
-      @apply flex flex-col gap-2 text-sm;
+  .review__result {
+    @apply flex items-center justify-between gap-3 pt-4 border-t border-outline-variant/60 text-sm;
+  }
+  .review__result-label {
+    @apply font-medium text-on-surface truncate;
+  }
+  .review__result-value {
+    @apply shrink-0 font-semibold tabular-nums;
+  }
 
-      > .list {
-        @apply flex items-center justify-between gap-2;
+  .review-simulation {
+    @apply border border-outline-variant;
 
-        > .label {
-          @apply text-on-surface-variant truncate;
-        }
-        > .value {
-          @apply shrink-0 font-medium text-on-surface tabular-nums;
-        }
-      }
+    .review__list-label {
+      @apply text-on-surface-variant;
+    }
+    .review__list-value {
+      @apply text-on-surface;
     }
 
-    > .result {
-      @apply flex items-center justify-between gap-3 pt-3 border-t border-outline-variant/60 text-sm;
-      > .label {
-        @apply font-medium text-on-surface truncate;
-      }
-      > .value {
-        @apply shrink-0 font-semibold text-primary tabular-nums;
-      }
+    .review__result-value {
+      @apply text-primary;
     }
   }
 
-  .card-installment-review {
-    @apply bg-primary-container p-4 md:p-6 flex flex-col gap-3 rounded-2xl;
+  .review-installment {
+    @apply bg-primary-container;
 
-    > .lists {
-      @apply flex flex-col gap-2;
-      > .list {
-        @apply flex-1 flex gap-2 items-center justify-between;
+    .review__title {
+      @apply text-on-primary-container;
+    }
 
-        > .info {
-          @apply flex flex-col;
-
-          > .period {
-            @apply text-xs text-on-primary-container/60;
-          }
-
-          > .interest {
-            @apply font-medium text-sm text-on-primary-container;
-          }
-        }
-
-        > .monthly-payment {
-          @apply font-semibold text-sm text-on-primary-container tabular-nums;
-        }
-      }
+    .list-info {
+      @apply flex flex-col;
+    }
+    .list-info__period {
+      @apply text-xs text-on-primary-container/60;
+    }
+    .list-info__interest {
+      @apply font-medium text-sm text-on-primary-container;
+    }
+    .list-info__monthly-payment {
+      @apply font-semibold text-sm text-on-primary-container tabular-nums;
     }
   }
 }
