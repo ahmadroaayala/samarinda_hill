@@ -531,7 +531,7 @@ $simulator_config = wp_json_encode([
           </div>
         </div>
 
-        <div class="flex justify-center">
+        <div class="flex justify-center my-auto">
           <a href="#" class="btn btn--primary">
             <i class="icon" data-lucide="phone"></i>
             <span class="label"><?= esc_html(__('Konsultasi KPR', 'karsa-start')) ?></span>
