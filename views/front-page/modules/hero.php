@@ -14,7 +14,7 @@ $total_items = count($items);
 
 <section
   id="hero-main"
-  class="relative min-h-[88svh] pt-28 md:pt-32 pb-12 md:pb-16 flex items-center">
+  class="relative min-h-[88svh] pt-16 md:pt-20 pb-12 md:pb-16 flex items-center">
   <!-- Container  -->
   <div class="container-wide site-grid items-center gap-y-10 lg:gap-x-12">
 

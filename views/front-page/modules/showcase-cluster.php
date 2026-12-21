@@ -19,9 +19,9 @@ if (empty($clusters))
   <div class="container-wide site-grid gap-y-8">
 
     <?php Helpers::render('front-page/components/showcase-header', [
+      'wrapper_class' => 'col-span-full sm:col-start-2 sm:col-span-6 md:col-start-3 md:col-span-8',
       'title' => __('Cluster pilihan untuk tumbuh bersama keluarga', 'karsa_start'),
       'subtitle' => __('Kawasan hunian asri dengan suasana aman untuk menemani setiap langkah keluargamu.', 'karsa_start'),
-      'wrapper_class' => 'col-span-full sm:col-start-2 sm:col-span-6 md:col-start-3 md:col-span-8 lg:col-start-4 lg:col-span-6'
     ]); ?>
 
     <div
@@ -38,7 +38,7 @@ if (empty($clusters))
       [
         'archive_url' => $archive_url,
         'archive_url_label' => $archive_url_label,
-        'wrapper_class' => 'col-span-full mt-4',
+        'wrapper_class' => 'col-span-full',
       ]
     ) ?>
 

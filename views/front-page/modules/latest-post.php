@@ -21,7 +21,7 @@ if (empty($posts))
 <section class="py-12 md:py-16 lg:py-20 <?= esc_attr($wrapper_class); ?>">
   <div class="container-wide">
 
-    <div class="mb-8 flex flex-col sm:flex-row gap-2 sm:align-baseline sm:justify-between">
+    <div class="mb-8 flex flex-col sm:flex-row gap-2 sm:items-baseline sm:justify-between">
       <h2><?= esc_html__('Artikel terbaru', 'karsa-start') ?></h2>
 
       <a class="group inline-flex gap-1.5 items-center text-on-surface hover:text-primary transition-colors"

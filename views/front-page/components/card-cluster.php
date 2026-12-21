@@ -30,7 +30,7 @@ if (empty($cluster))
 
   <div class="flex gap-4 px-1">
     <div>
-      <h3 class="text-h4 mb-1">
+      <h3 class="text-h5 mb-1">
         <?= esc_html($cluster['title']) ?>
       </h3>
       <p class="line-clamp-3">

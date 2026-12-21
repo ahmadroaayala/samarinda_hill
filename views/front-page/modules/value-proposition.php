@@ -40,12 +40,12 @@ $highlights = $args['highlights'] ?? [
   <div class="container-wide">
 
     <div class="mb-8 site-grid gap-2 sm:gap-5 md:gap-8 items-end">
-      <h2 class="col-span-full sm:col-span-4 md:col-span-7 lg:col-span-6 text-on-surface ">
+      <h2 class="col-span-full sm:col-span-4 md:col-span-7 lg:col-span-7 text-on-surface ">
         <?= esc_html($title) ?>
       </h2>
 
       <?php if (!empty($subtitle)): ?>
-        <p class="col-span-full sm:col-span-4 md:col-span-5 lg:col-span-6 text-on-surface-variant">
+        <p class="col-span-full sm:col-span-4 md:col-span-5 lg:col-span-5 text-on-surface-variant">
           <?= esc_html($subtitle) ?>
         </p>
       <?php endif; ?>
