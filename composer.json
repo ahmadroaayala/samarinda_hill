@@ -6,17 +6,16 @@
   "license": "MIT",
   "authors": [
     {
-      "name": "Blank",
-      "email": "blank@blank.com"
+      "name": "Ahmad Roaayala Rizky Bandhang",
+      "email": "roaayala.ahm@gmail.com"
     }
   ],
   "autoload": {
     "psr-4": {
-      "KarsaStar\\Core\\": "inc/core/",
-      "KarsaStart\\Project\\": "inc/project/"
+      "KarsaStart\\": "app/"
     },
     "files": [
-      "inc/core/TGM_PluginActivation.php"
+      "app/Core/TGM_PluginActivation.php"
     ]
   },
   "require": {
