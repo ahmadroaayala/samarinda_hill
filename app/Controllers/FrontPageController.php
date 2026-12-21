@@ -5,6 +5,8 @@ namespace KarsaStart\Controllers;
 
 use KarsaStart\Core\Helpers;
 use KarsaStart\Models\ClusterModel;
+use KarsaStart\Models\FacilityModel;
+use KarsaStart\Models\PostModel;
 use KarsaStart\Models\UnitModel;
 
 class FrontPageController
@@ -12,7 +14,7 @@ class FrontPageController
   public function index(): void
   {
     // DATA
-    $clusters = ClusterModel::getMany([
+    $featured_clusters = ClusterModel::getMany([
       'limit' => 3,
       'sort' => 'title_asc',
     ]);
@@ -24,8 +26,18 @@ class FrontPageController
     ]);
 
     $featured_units = \array_slice($all_units, 0, 6);
-    $clusters_with_units = self::prepareClustersWithUnits($clusters, $all_units);
+    $clusters_with_units = self::prepareClustersWithUnits($featured_clusters, $all_units);
     $total_clusters = (int) (wp_count_posts('cluster')->publish ?? 0);
+
+    $featured_facility = FacilityModel::getMany([
+      'limit' => 3,
+      'sort' => 'title_asc',
+    ]);
+
+    $latest_post = PostModel::getMany([
+      'limit' => 3,
+      'sort' => 'date_desc'
+    ]);
 
     // VIEW
     get_header(null, ['has_hero' => true]);
@@ -43,7 +55,8 @@ class FrontPageController
 
     Helpers::render('front-page/modules/value-proposition', [
       'wrapper_class' => 'bg-surface-dark',
-      'img_url' => $clusters[1]['thumbnail_url'] ?? $clusters[0]['thumbnail_url'],
+      'img_url' => ($featured_clusters[1]['thumbnail_url'] ?? '')
+        ?: ($featured_clusters[0]['thumbnail_url'] ?? ''),
     ]);
 
     Helpers::render('front-page/modules/showcase-unit', [
@@ -55,6 +68,22 @@ class FrontPageController
     Helpers::render('commons/modules/kpr-simulator', [
       'wrapper_class' => 'bg-surface-dark',
       'items' => $featured_units
+    ]);
+
+    Helpers::render('front-page/modules/showcase-facility', [
+      'wrapper_class' => 'bg-surface-light',
+      'archive_url' => get_post_type_archive_link('facility'),
+      'items' => $featured_facility
+    ]);
+
+    Helpers::render('front-page/modules/latest-post', [
+      'wrapper_class' => 'bg-surface-dark',
+      'archive_url' => get_post_type_archive_link('post'),
+      'posts' => $latest_post
+    ]);
+
+    Helpers::render('front-page/modules/call-to-action', [
+      'thumbnail_url' => $featured_clusters[0]['thumbnail_url'] ?? ''
     ]);
 
     get_footer();
