@@ -1,7 +1,7 @@
 @layer components {
   .btn {
-    @apply shrink-0 self-start inline-flex items-center justify-center gap-1.5
-      py-3 px-6 rounded-full
+    @apply shrink-0 self-start inline-flex items-center justify-center gap-2
+      h-12 px-6 rounded-full
       border border-transparent
       select-none cursor-pointer transition-colors
       disabled:opacity-60 disabled:pointer-events-none;
@@ -12,20 +12,15 @@
     }
 
     & > .label {
-      @apply shrink-0 font-medium text-sm;
+      @apply shrink-0 font-medium text-base;
     }
 
     &.btn--sm {
-      @apply py-2 px-4;
+      @apply h-8 px-4;
 
-      & > .icon,
-      & > svg {
-        @apply size-3.5;
+      & > .label {
+        @apply text-sm;
       }
-    }
-
-    &.btn--lg {
-      @apply py-4 px-8;
     }
 
     /* Variant: Neutral */
@@ -47,6 +42,10 @@
     &.btn--primary {
       @apply bg-primary hover:bg-primary-hover text-on-primary border-primary hover:border-primary-hover;
 
+      &.btn--ghost {
+        @apply bg-on-primary text-primary border-on-primary;
+      }
+
       &.btn--outline {
         @apply bg-transparent hover:bg-primary/20 text-primary hover:text-primary-hover border-primary hover:border-primary-hover;
       }
@@ -56,7 +55,7 @@
       }
 
       &.btn--ghost {
-        @apply bg-transparent hover:bg-primary/10 text-primary hover:text-primary-hover border-transparent;
+        @apply bg-transparent hover:bg-primary-container text-primary hover:text-primary-hover border-transparent hover:border-primary-hover;
       }
     }
 
